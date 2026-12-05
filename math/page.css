@@ -20,6 +20,9 @@
 .theory-example span{font-weight:650}
 .angle-table-wrap,.table-wrap{max-width:100%;overflow-x:auto}
 .angle-table th,.angle-table td{min-width:0;padding:6px;text-align:center}
+.horner-table tbody td{position:relative}
+.horner-table .horner-arrow{color:var(--accent);font-size:1.2em;line-height:1}
+.horner-table .horner-arrow-product{position:absolute;inset-inline-start:0;top:80%;transform:translate(-50%,-50%);pointer-events:none}
 .theory-example-trigger{border:0;padding:0;background:none;color:var(--accent);text-decoration:underline;text-align:left}
 .solid-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:12px}
 .solid-card{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
