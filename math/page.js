@@ -9,7 +9,6 @@ const practiceLink = document.getElementById('practice-link');
 const body = document.getElementById('lesson-body');
 const status = document.getElementById('status');
 
-const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 const gradeKey = 'math-landing-grade-v1';
 const lessonKey = value => 'math-landing-lesson-v1:' + value;
 function read(key) {
@@ -23,11 +22,24 @@ function init() {
   const {grades: records, dialogs} = window.MATH_LANDING_CONTENT;
   const grades = new Map(records);
   const lessonGrades = new Map();
+  const lessonTemplates = new Map();
+  const destinations = new Map();
+  const searchEntries = [];
   for (const [value, record] of grades) {
     grade.add(new Option(record.label, value));
     for (const item of record.lessons) {
       lessonGrades.set(item.id, value);
-      item.searchText = normalize(record.label + ' ' + item.title);
+      const template = document.createElement('template');
+      template.innerHTML = item.html;
+      lessonTemplates.set(item.id, template);
+      const searchKey = item.searchAliasOf ?? item.id;
+      searchEntries.push({id: item.id, title: item.title, context: record.label, keywords: item.group, searchKey, grade: value});
+      destinations.set(item.id, {lessonId: item.id});
+      for (const [index, {id, title}] of BookLayout.indexHeadings(template.content, item.id).entries()) {
+        const hash = item.id + '/' + id;
+        searchEntries.push({id: hash, title, context: record.label + ' / ' + item.title, subheading: true, searchKey: searchKey + "/" + index, grade: value});
+        destinations.set(hash, {lessonId: item.id, headingId: id});
+      }
     }
   }
   const dialogTemplate = document.createElement('template');
@@ -46,14 +58,11 @@ function init() {
 
   function renderTopics() {
     topics.replaceChildren();
-    const query = normalize(search.value.trim());
-    const currentGrade = grades.get(grade.value);
-    const records = query ? grades.values() : [currentGrade];
+    const records = [grades.get(grade.value)];
     const groups = new Map();
     for (const record of records) {
       for (const item of record.lessons) {
-        if (!item.searchText.includes(query)) continue;
-        const key = query ? record.label : item.group || '';
+        const key = item.group || '';
         if (!groups.has(key)) {
           const list = document.createElement('div');
           if (key) {
@@ -78,7 +87,7 @@ function init() {
     if (!groups.size) {
       const note = document.createElement('p');
       note.className = 'topic-group';
-      note.textContent = query ? 'Không tìm thấy chủ đề.' : 'Chưa có chủ đề.';
+      note.textContent = 'Chưa có chủ đề.';
       topics.append(note);
     }
   }
@@ -94,7 +103,7 @@ function init() {
       title.textContent = current.title;
       practiceLink.hidden = !current.practice;
 
-      body.innerHTML = current.html;
+      body.replaceChildren(lessonTemplates.get(current.id).content.cloneNode(true));
       save(lessonKey(grade.value), current.id);
     } else {
       body.replaceChildren();
@@ -108,11 +117,19 @@ function init() {
   }
 
   function restore() {
-    const id = location.hash.slice(1);
+    const destination = destinations.get(location.hash.slice(1));
     const saved = read(gradeKey);
-    grade.value = lessonGrades.get(id) || (grades.has(saved) ? saved : '11');
-    show(lessonGrades.has(id) ? id : read(lessonKey(grade.value)));
+    grade.value = lessonGrades.get(destination?.lessonId) || (grades.has(saved) ? saved : '11');
+    show(destination?.lessonId ?? read(lessonKey(grade.value)));
+    if (destination?.headingId) BookLayout.scrollToHeading(destination.headingId);
   }
+
+  const refreshSearch = BookLayout.mountSearch(searchEntries, ({id}) => {
+    const hash = '#' + id;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    restore();
+    if (!destinations.get(id).headingId) window.scrollTo(0, 0);
+  }, entry => entry.grade === grade.value);
 
   practiceLink.addEventListener('click', () => {
     if (practicing) {
@@ -126,12 +143,9 @@ function init() {
   });
   grade.addEventListener('change', () => {
     search.value = '';
+    refreshSearch();
     show(read(lessonKey(grade.value)), true);
     window.scrollTo(0, 0);
-  });
-  search.addEventListener('input', () => {
-    renderTopics();
-    if (BookLayout.isMobile()) BookLayout.setMenu(true);
   });
   topics.addEventListener('click', event => {
     const link = event.target.closest('a');

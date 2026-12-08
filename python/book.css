@@ -1,6 +1,5 @@
 /* Python handbook content and header labels. */
 .brand span{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0}
-#search-status{font-size:13px;color:var(--muted);margin:6px 0;min-height:20px}
 .quiz{display:block;border-top:1px solid var(--line);margin-top:24px;padding:20px 10px;font-size:14px;font-weight:650}
 .hero{padding:12px 0 64px;max-width:760px}
 .hero h1{font-size:clamp(38px,4.3vw,62px);line-height:1.16;letter-spacing:-2.5px;margin:22px 0}
@@ -44,7 +43,6 @@
 }
 
 .python-book #sidebar{padding-top:10px}
-.python-book #search-status:empty{display:none}
 
 .python-quiz-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin-bottom:16px}
 .python-quiz-heading .chapter-heading{margin:0}
@@ -93,3 +91,5 @@
 #chuong-12 > .chapter-heading + h4{border-top:0;padding-top:0}
 
 #chuong-13-toan-hoc + h4{border-top:0;padding-top:0}
+
+.python-book .header-search .book-search{width:100%}

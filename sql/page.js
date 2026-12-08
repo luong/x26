@@ -1,15 +1,12 @@
 'use strict';
 
 (() => {
-  const search = document.getElementById('search');
-  const status = document.getElementById('search-status');
   const topics = [...document.querySelectorAll('#sql-topics a')].map(link => {
     const heading = document.getElementById(link.hash.slice(1));
     const submenu = document.getElementById(link.getAttribute('aria-controls'));
     return { link, heading, section: heading.closest('.chapter'), submenu };
   });
   const parents = topics.filter(topic => topic.submenu);
-  const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 
   function showTopic() {
     const target = document.getElementById(location.hash.slice(1));
@@ -30,16 +27,27 @@
     }
   }
 
-  function filterTopics() {
-    const query = normalize(search.value.trim());
-    for (const { link } of topics) link.hidden = !normalize(link.textContent).includes(query);
-    for (const { link, submenu } of parents) {
-      if (submenu.querySelector('a:not([hidden])')) link.hidden = false;
-    }
-    status.hidden = topics.some(({ link }) => !link.hidden);
-  }
+  const menuIds = new Set(topics.map(({heading}) => heading.id));
+  const searchEntries = topics.flatMap(({link, heading, section}) => {
+    const context = section.querySelector('.chapter-heading').textContent.trim();
+    const entry = {id: heading.id, title: link.textContent.trim()};
+    if (link.closest('.submenu')) return [{...entry, context, subheading: true}];
+    return [entry, ...BookLayout.indexHeadings(section, heading.id)
+      .filter(child => !menuIds.has(child.id))
+      .map(child => ({...child, context, subheading: true}))];
+  });
+  BookLayout.mountSearch(searchEntries, ({id}) => {
+    const hash = '#' + id;
+    if (location.hash !== hash) history.pushState(null, '', hash);
+    restore();
+    if (!document.getElementById(id).hasAttribute('data-book-anchor')) window.scrollTo(0, 0);
+  });
 
-  search.addEventListener('input', filterTopics);
+  function restore() {
+    showTopic();
+    const heading = document.getElementById(location.hash.slice(1));
+    if (heading?.hasAttribute('data-book-anchor')) BookLayout.scrollToHeading(heading.id);
+  }
 
   for (const { link, heading, submenu } of topics) {
     link.addEventListener('click', event => {
@@ -47,14 +55,12 @@
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
       showTopic();
-      search.value = '';
-      filterTopics();
       if (!submenu) BookLayout.setMenu(false);
       if (link.closest('.submenu')) heading.scrollIntoView();
       else window.scrollTo(0, 0);
     });
   }
 
-  window.addEventListener('hashchange', showTopic);
-  showTopic();
+  window.addEventListener('hashchange', restore);
+  restore();
 })();

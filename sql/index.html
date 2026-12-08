@@ -27,7 +27,7 @@
     .topbar .tools { margin-inline-start: auto; gap: 8px 14px; }
     .search-divider { color: var(--muted); }
     .topbar a { white-space: nowrap; }
-    @media (max-width: 720px) { #search, .search-divider { display: none; } }
+    @media (max-width: 720px) { #search, .book-search, .search-divider { display: none; } }
     @media (max-width: 360px) { .topbar { padding-inline: 10px; } .topbar .tools { gap: 8px; } }
     .sample-data-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); gap: 12px 18px; margin-top: 12px; }
     .sample-data-grid > .scroll { min-width: 0; }
@@ -125,7 +125,6 @@
     <a href="#luyen-tap-3">Luyện tập 3</a>
     <a href="#luyen-tap-4">Luyện tập 4</a>
   </nav>
-  <p id="search-status" role="status" hidden>Không tìm thấy chủ đề.</p>
 </aside>
 <main>
   <section class="chapter" aria-labelledby="gioi-thieu-sql">

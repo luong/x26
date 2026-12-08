@@ -5,7 +5,6 @@
 .it-book #sidebar{padding-top:12px}
 .it-grade-picker{margin-bottom:12px}
 .it-grade-picker select{width:100%;min-width:0;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:14px/1.5 system-ui}
-#it-search-status{font-size:13px;color:var(--muted)}
 .it-topics+ .it-topics{margin-top:6px}
 .it-book .chapter{margin-top:0}
 .it-book .chapter>header{padding-bottom:12px;margin-bottom:18px}

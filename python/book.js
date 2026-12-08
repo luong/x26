@@ -2,7 +2,6 @@ const chapters = [...document.querySelectorAll('.chapter')];
 const links = [...document.querySelectorAll('nav a[data-chapter]')];
 const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
 const save = (key, value) => { try { localStorage.setItem(key, value); } catch {} };
-const normalize = text => text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 let currentId;
 let currentSectionId;
 function showChapter(id, scroll = false) {
@@ -28,10 +27,10 @@ function showChapter(id, scroll = false) {
       `${chapterLink.textContent.trim()} / ${sectionHeading.textContent.trim()}`;
   }
   document.querySelectorAll('.submenu a').forEach(link => link.classList.toggle('active', link.hash === `#${currentSectionId}`));
-  document.querySelector('#empty').hidden = true;
-  save('python-book-chapter', currentSectionId);
+  save('python-book-chapter', target?.hasAttribute('data-book-anchor') ? target.id : currentSectionId);
   BookLayout.setMenu(false);
-  if (scroll) window.scrollTo({top: 0, behavior: 'instant'});
+  if (target?.hasAttribute('data-book-anchor')) BookLayout.scrollToHeading(target.id);
+  else if (scroll) window.scrollTo({top: 0, behavior: 'instant'});
 }
 const last = read('python-book-chapter');
 const initialId = location.hash.slice(1) || last;
@@ -41,25 +40,15 @@ document.querySelectorAll('nav a').forEach(link => link.addEventListener('click'
   showChapter(link.hash.slice(1), true);
 }));
 addEventListener('hashchange', () => showChapter(location.hash.slice(1), true));
-document.querySelector('#search').addEventListener('input', event => {
-  const query = normalize(event.target.value.trim());
-  const matches = chapters.filter((chapter, i) => {
-    const match = normalize(chapter.textContent).includes(query);
-    links[i].hidden = !match;
-    return match;
-  });
-  document.querySelector('#search-status').textContent = query ? `${matches.length} chương phù hợp` : '';
-  document.querySelector('#empty').hidden = matches.length > 0;
-  if (matches.length) {
-    showChapter(matches.some(c => c.id === currentId) ? currentSectionId : matches[0].id);
-    // Keep the mobile menu open while typing a search.
-    if (BookLayout.isMobile()) BookLayout.setMenu(true);
-  } else {
-    document.querySelectorAll('.submenu').forEach(submenu => { submenu.hidden = true; });
-    links.filter(link => link.hasAttribute('aria-controls')).forEach(link => link.setAttribute('aria-expanded', 'false'));
-    chapters.forEach(chapter => { chapter.hidden = true; });
-    links.forEach(link => link.classList.remove('active'));
-  }
+const searchEntries = chapters.flatMap((chapter, index) => {
+  const title = links[index].textContent.trim();
+  return [{id: chapter.id, title}, ...BookLayout.indexHeadings(chapter, chapter.id)
+    .map(heading => ({...heading, context: title, subheading: true}))];
+});
+BookLayout.mountSearch(searchEntries, ({id}) => {
+  const hash = '#' + id;
+  if (location.hash !== hash) history.pushState(null, '', hash);
+  showChapter(id, true);
 });
 document.querySelectorAll('.copy').forEach(button => button.addEventListener('click', async () => {
   try {
