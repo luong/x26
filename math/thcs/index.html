@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toán · Đề thi THCS</title>
+  <link rel="stylesheet" href="../../shared/test/full-page/full-page.css">
+  <style>
+    main:has(#questionNav[hidden]) { padding-inline: 10px; }
+    .readonly-options { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+    .reading-solution { margin-block: 8px 16px; }
+    .reading-solution summary {
+      width: fit-content;
+      padding: 4px 10px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: #f4f7fb;
+      color: #536d86;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .reading-solution img { width: min(100%, 680px); height: auto; }
+    @media (max-width: 420px) {
+      .paper p > math:only-child { font-size: min(1.1em, 4vw); }
+    }
+  </style>
+  <script src="../../shared/test/core.js" defer></script>
+  <script src="../../shared/test/full-page/full-page.js" defer></script>
+  <script src="exams.js" defer></script>
+  <script src="ptnk-2026.js" defer></script>
+  <script src="tphcm-2025.js" defer></script>
+  <script src="ptnk-2025.js" defer></script>
+  <script src="index.js" defer></script>
+</head>
+<body>
+  <div id="fullTest"></div>
+</body>
+</html>

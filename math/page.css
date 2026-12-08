@@ -42,6 +42,7 @@
  .math-landing #search{font-size:12px}
 }
 .formula-wrap{display:inline-block;max-width:100%;vertical-align:middle;line-height:1.2}
+#lesson-body .formula-wrap,.theory-dialog .formula-wrap{vertical-align:baseline}
 
 .practice-link{color:var(--accent)}
 .landing-practice{scroll-margin-top:72px}

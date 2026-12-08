@@ -21,6 +21,16 @@ window.FullPageTest=Object.freeze({mount(config){
  const exams=config.exams,select=$('exam'),paper=$('paper');
  const header=$('examHeader'),navigation=$('questionNav');
  const submitButton=header.querySelector('.header-submit');
+ if(!exams.length){
+  const label=header.querySelector('label');
+  label.textContent=config.selectorLabel||'Đề thi';
+  select.add(new Option('Chưa có đề thi'));
+  select.disabled=true;
+  submitButton.hidden=true;
+  navigation.hidden=true;
+  paper.textContent='Chưa có đề thi.';
+  return;
+ }
  const dialog=$('testDialog'),dialogPrimary=$('dialogPrimary'),dialogCancel=$('dialogCancel');
  const path=config.storagePath??location.pathname.replace(/\/index\.html$/,'/'),key=(config.storagePrefix||'full-page-tests-v1:')+path;
  let store;try{store=JSON.parse(localStorage.getItem(key)||'null')}catch{}
@@ -32,14 +42,14 @@ window.FullPageTest=Object.freeze({mount(config){
  const validSaved=(q,value)=>q.kind==='truefalse'?Array.isArray(value)&&value.length===q.statements.length&&value.every(v=>v===null||typeof v==='boolean'):q.kind==='short'?Array.isArray(value)&&value.length===(q.fields?.length||1)&&value.every(v=>typeof v==='string'):complete(q,value);
  const answeredCount=()=>questions().filter(q=>complete(q,state().answers[q.number]?.value)).length;
  const numeric=raw=>window.TestCore.number(raw);
- const matchesShort=(field,value,answer)=>{
-  if(field?.mode==='text')return value.trim()===String(answer).trim();
+ const matchesShort=(field,value,answer,alternatives=[])=>{
+  if(field?.mode==='text'){const normalize=config.normalizeTextAnswer??(text=>text.trim());return [answer,...alternatives].some(expected=>normalize(value)===normalize(String(expected)));}
   const entered=numeric(value),expected=numeric(answer);
   return Number.isFinite(entered)&&(Math.abs(entered-expected)<1e-9||Math.abs(entered-Number(expected.toFixed(2)))<1e-9);
  };
- const matches=(q,value,answer)=>q.kind==='truefalse'
+ const matches=(q,value,answer,textAlternatives)=>q.kind==='truefalse'
   ?value.every((v,i)=>v===answer[i])
-  :q.kind==='short'&&value.every((v,i)=>matchesShort(q.fields?.[i],v,answer[i]));
+  :q.kind==='short'&&value.every((v,i)=>matchesShort(q.fields?.[i],v,answer[i],textAlternatives?.[i]));
  const state=()=>store.tests[active.id];
  function persist(){try{localStorage.setItem(key,JSON.stringify(store))}catch{}}
  function saveScroll(){if(active&&!restoring){state().scroll=window.scrollY;persist()}}
@@ -50,12 +60,14 @@ window.FullPageTest=Object.freeze({mount(config){
   const grade={correct:[],wrong:[],unanswered:[]};
   for(const question of active.blocks.filter(block=>block.type==='question')){
    const value=state().answers[question.number]?.value,accepted=key.acceptedAnswers?.[question.number]||[key.answers[question.number-1]];
-   grade[!complete(question,value)?'unanswered':(question.kind&&question.kind!=='mcq'?matches(question,value,key.answers[question.number-1]):accepted.includes(value))?'correct':'wrong'].push(question.number);
+   grade[!complete(question,value)?'unanswered':(question.kind&&question.kind!=='mcq'?matches(question,value,key.answers[question.number-1],key.acceptedTextAnswers?.[question.number]):accepted.includes(value))?'correct':'wrong'].push(question.number);
   }
   return grade;
  }
  function update(){
   const finished=state().submitted;
+  submitButton.hidden=active.count===0;
+  navigation.hidden=active.count===0;
   submitButton.type=finished?'button':'submit';
   submitButton.textContent=finished?'Làm lại':'Hoàn tất';
   for(const input of paper.querySelectorAll('input')){
@@ -138,14 +150,14 @@ window.FullPageTest=Object.freeze({mount(config){
    const prompt=document.createElement('div');prompt.className='answer-prompt';appendContent(prompt,item.content??(item.html?{html:item.html}:''));row.append(prompt);
    if(q.kind==='truefalse'){
     const group=document.createElement('div');group.className='boolean-choices';group.setAttribute('role','group');group.setAttribute('aria-label',`Ý ${i+1}`);
-    for(const [value,text] of [[true,'Đúng'],[false,'Sai']]){const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name=`q-${q.number}-${i}`;input.value=String(value);input.dataset.index=i;input.checked=values[i]===value;label.append(input,document.createTextNode(text));group.append(label);input.addEventListener('change',()=>{const next=state().answers[q.number]?.value?.slice()||items.map(()=>null);next[i]=value;recordAnswer(q,next);update();persist()});}row.append(group);
+    for(const [value,text] of [[true,config.trueLabel??'Đúng'],[false,config.falseLabel??'Sai']]){const label=document.createElement('label'),input=document.createElement('input');input.type='radio';input.name=`q-${q.number}-${i}`;input.value=String(value);input.dataset.index=i;input.checked=values[i]===value;label.append(input,document.createTextNode(text));group.append(label);input.addEventListener('change',()=>{const next=state().answers[q.number]?.value?.slice()||items.map(()=>null);next[i]=value;recordAnswer(q,next);update();persist()});}row.append(group);
    }else{
-    const input=document.createElement('input');input.type='text';input.className='short-answer';input.name=`q-${q.number}-${i}`;input.dataset.index=i;input.placeholder='Nhập kết quả';input.setAttribute('aria-label',`Câu ${q.number}, kết quả ${i+1}`);input.value=values[i];if(item.mode!=='text')input.inputMode='decimal';row.append(input);
+    const input=document.createElement('input');input.type='text';input.className='short-answer';input.name=`q-${q.number}-${i}`;input.dataset.index=i;input.placeholder=config.shortPlaceholder??'Nhập kết quả';input.setAttribute('aria-label',`Câu ${q.number}, kết quả ${i+1}`);input.value=values[i];if(item.mode!=='text')input.inputMode='decimal';row.append(input);
     input.addEventListener('input',()=>{const next=state().answers[q.number]?.value?.slice()||items.map(()=>'');next[i]=input.value;recordAnswer(q,next);update();persist()});
    }
    field.append(row);
   });
-  if(q.kind==='short'){
+  if(q.kind==='short'&&items.some(item=>item.mode!=='text')){
    const note=document.createElement('p');note.className='short-note';note.textContent=window.TestCore.shortAnswerNote;
    const input=field.querySelector('.answer-row:last-child .short-answer');
    const entry=document.createElement('div');entry.className='short-entry';
@@ -166,7 +178,14 @@ window.FullPageTest=Object.freeze({mount(config){
   for(const block of exam.blocks){
    if(block.type==='text'){
     const section=document.createElement('section');section.className='reading';
-    for(const text of block.lines){const p=paragraph(text,exam.underlinePhrases);if(typeof text==='string'&&/^(Read|Mark)\b/.test(text))p.className='instruction';section.append(p)}paper.append(section);continue;
+    for(const text of block.lines){const p=paragraph(text,exam.underlinePhrases);if(typeof text==='string'&&/^(Read|Mark)\b/.test(text))p.className='instruction';section.append(p)}
+    if(block.solution?.length){
+     const details=document.createElement('details');details.className='reading-solution';
+     const summary=document.createElement('summary');summary.textContent='Xem đáp án';details.append(summary);
+     for(const line of block.solution)details.append(paragraph(line));
+     section.append(details);
+    }
+    paper.append(section);continue;
    }
    const field=document.createElement('fieldset');field.className='question';field.id=`question-${block.number}`;field.tabIndex=-1;
    const jump=document.createElement('button');jump.type='button';jump.className='question-link';jump.textContent=block.number;jump.dataset.number=block.number;jump.setAttribute('aria-controls',field.id);
@@ -200,13 +219,17 @@ window.FullPageTest=Object.freeze({mount(config){
     if(q.kind==='short'){
      input.readOnly=true;
      const result=document.createElement('span');result.className='short-answer-key';
-     const correct=matchesShort(q.fields?.[i],input.value,answer[i]);
+     const alternatives=key.acceptedTextAnswers?.[q.number]?.[i]??[];
+     const correct=matchesShort(q.fields?.[i],input.value,answer[i],alternatives);
      const mark=document.createElement('span');
      mark.className=correct?'answer-tick':'answer-cross';
      mark.textContent=correct?'✓':'✕';
      result.setAttribute('aria-label',correct?'Trả lời đúng':`Trả lời sai. Đáp án đúng: ${answer[i]}`);
      result.append(mark);
-     if(!correct)result.append(` Đáp án đúng: ${typeof answer[i]==='number'?String(answer[i]).replace('.',','):answer[i]}`);
+     if(!correct){
+      const accepted=[answer[i],...alternatives].map(value=>typeof value==='number'?String(value).replace('.',','):value).join(' hoặc ');
+      result.append(` Đáp án đúng: ${accepted}`);
+     }
      const group=document.createElement('div');group.className='short-review';
      input.before(group);group.append(result,input);
     }else{
@@ -248,6 +271,7 @@ window.FullPageTest=Object.freeze({mount(config){
   showDialog({title:'Kết quả bài làm',stats:{correct:grade.correct.length,wrong:grade.wrong.length},singleAction:true,primary:'Xem đáp án',action:showAnswerReview});
  }
  function toggleCorrectAnswers(){
+  if(!active?.count)return;
   if(state().submitted)return;
   if(state().autoFilled){
    Object.assign(state(),{answers:{},autoFilled:false,graded:false,retryQuestions:[]});
@@ -279,7 +303,7 @@ window.FullPageTest=Object.freeze({mount(config){
  select.addEventListener('change',()=>{saveScroll();render(exams.find(e=>e.id===select.value))});
  $('examForm').addEventListener('submit',event=>{
   event.preventDefault();
-  if(state().submitted)return;
+  if(!active?.count||state().submitted)return;
   if(answeredCount()<active.count){
    state().submitted=false;persist();
    showDialog({title:'Chưa hoàn tất',message:'Bạn cần trả lời hết các câu hỏi trước khi hoàn tất.',primary:'Tiếp tục làm bài'});return;
@@ -297,7 +321,7 @@ window.FullPageTest=Object.freeze({mount(config){
   showDialog({title:'Làm lại đề',message:'Câu trả lời của đề này sẽ được xóa.',primary:'Làm lại',secondary:'Hủy',action:clearExam});
  }
  submitButton.addEventListener('click',event=>{
-  if(!state().submitted)return;
+  if(!active?.count||!state().submitted)return;
   event.preventDefault();
   resetExam();
  });
