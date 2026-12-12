@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 414 290" role="img" aria-labelledby="title desc">
+  <title id="title">Miền nghiệm của bài toán nhập máy tính</title>
+  <desc id="desc">Miền nghiệm tô xanh có các đỉnh O(0,0), A(250,0), B(100,150), C(0,200). B là giao điểm của hai đường x + y = 250 và x + 2y = 400.</desc>
+  <defs>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <path d="M54 250 H254 L134 130 L54 90 Z" fill="#d1fae5"/>
+  <path d="M54 50 L254 250" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M54 90 L374 250" fill="none" stroke="#047857" stroke-width="2"/>
+  <path d="M54 130 H134 V250" fill="none" stroke="#64748b" stroke-dasharray="4 4"/>
+  <path d="M42 250 H394 M54 262 V28" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#axis-arrow)"/>
+  <g fill="#334155" font-family="system-ui,sans-serif" font-size="14">
+    <text x="399" y="254">x</text><text x="62" y="29">y</text>
+    <text x="39" y="269">O</text><text x="122" y="269">100</text>
+    <text x="242" y="269">250</text><text x="362" y="269">400</text>
+    <text x="23" y="55">250</text><text x="23" y="95">200</text><text x="23" y="135">150</text>
+    <text x="78" y="76" fill="#2563eb">x + y = 250</text>
+    <text x="233" y="187" fill="#047857">x + 2y = 400</text>
+    <text x="77" y="214" fill="#047857">Miền nghiệm</text>
+    <text x="240" y="241">A</text><text x="144" y="126">B(100, 150)</text><text x="64" y="103">C</text>
+  </g>
+  <g fill="#334155">
+    <circle cx="54" cy="250" r="3"/><circle cx="254" cy="250" r="3"/>
+    <circle cx="134" cy="130" r="3.5"/><circle cx="54" cy="90" r="3"/>
+  </g>
+</svg>

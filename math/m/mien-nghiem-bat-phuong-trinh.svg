@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-labelledby="title desc">
+  <title id="title">Miền nghiệm của x + y ≤ 4</title>
+  <desc id="desc">Phần chứa gốc O và đường biên liền AB là miền nghiệm. Phần đối diện bị gạch chéo.</desc>
+  <defs>
+    <pattern id="excluded" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0 V8" stroke="#94a3b8" stroke-width="2"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <path d="M24 20 H48 L266 238 H24 Z" fill="#d1fae5"/>
+  <path d="M48 20 H296 V238 H266 Z" fill="url(#excluded)"/>
+  <path d="M24 190 H298 M80 238 V20" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#arrow)"/>
+  <path d="M48 20 L266 238" stroke="#047857" stroke-width="2"/>
+  <g fill="#334155" font-family="system-ui,sans-serif" font-size="13">
+    <text x="303" y="194">x</text><text x="87" y="22">y</text>
+    <text x="64" y="207">O</text><text x="198" y="208">A(4, 0)</text><text x="85" y="51">B(0, 4)</text>
+    <text x="95" y="163" fill="#047857">Miền nghiệm</text>
+  </g>
+</svg>

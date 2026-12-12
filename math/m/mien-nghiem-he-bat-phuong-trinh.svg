@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" role="img" aria-labelledby="title desc">
+  <title id="title">Miền nghiệm của hệ x ≥ 0, y ≥ 0, x + y ≤ 4</title>
+  <desc id="desc">Tam giác tô màu có ba đỉnh O(0,0), A(4,0), B(0,4). Ba cạnh đều thuộc miền nghiệm.</desc>
+  <defs>
+    <marker id="axis-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#334155"/>
+    </marker>
+  </defs>
+  <path d="M68 203 H212 L68 59 Z" fill="#d1fae5" stroke="#047857" stroke-width="2"/>
+  <path d="M30 203 H286 M68 234 V26" fill="none" stroke="#334155" stroke-width="1.4" marker-end="url(#axis-arrow)"/>
+  <path d="M47 38 L246 237" fill="none" stroke="#047857" stroke-width="2"/>
+  <g fill="#334155" font-family="system-ui, sans-serif" font-size="14">
+    <text x="291" y="207">x</text><text x="75" y="26">y</text>
+    <text x="48" y="222">O</text><text x="196" y="224">A(4, 0)</text><text x="77" y="54">B(0, 4)</text>
+    <text x="188" y="152" fill="#047857">x + y = 4</text>
+    <text x="82" y="173" fill="#047857">Miền nghiệm</text>
+  </g>
+</svg>

@@ -59,7 +59,7 @@ window.MATH_THPT_EXAMS = [
       "html": "Cho hình lập phương <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mi>A</mi><mi>B</mi><mi>C</mi><mi>D</mi><mo>&#x0002E;</mo><msup><mi>A</mi><mi>&#x02032;</mi></msup><msup><mi>B</mi><mi>&#x02032;</mi></msup><msup><mi>C</mi><mi>&#x02032;</mi></msup><msup><mi>D</mi><mi>&#x02032;</mi></msup></mrow></math> (xem hình dưới). Vectơ nào sau đây bằng vectơ <math xmlns=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mrow><mover><mrow><mi>A</mi><mi>B</mi></mrow><mo>&#x02192;</mo></mover></mrow></math>?"
      },
      {
-      "html": "<img class=\"source-image\" src=\"m/2026-de-chinh-thuc-I-2.webp\" alt=\"Hình minh họa trong đề, I-2\" loading=\"lazy\">"
+      "html": "<img class=\"source-image\" src=\"m/2026-de-chinh-thuc-I-2.webp\" width=\"280\" alt=\"Hình minh họa trong đề, I-2\" loading=\"lazy\">"
      }
     ],
     "options": {
@@ -604,7 +604,7 @@ window.MATH_THPT_EXAMS = [
       "html": "<img class=\"source-image\" src=\"m/2026-de-chinh-thuc-III-4.webp\" alt=\"Hình minh họa trong đề, III-4\" loading=\"lazy\">"
      },
      {
-      "html": "Lưu ý: Các kích thước trong hình minh họa có thể không đúng tỉ lệ thực tế."
+      "html": "Lưu ý: Hình minh họa ghi bán kính 0,1 cm. Khi tính, dùng bán kính 0,2 cm theo đề bài."
      }
     ]
    },

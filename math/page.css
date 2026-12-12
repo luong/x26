@@ -158,3 +158,5 @@
 .calculator-numeric .calc-key-blue,.calculator-numeric .calculate-key{border-color:#6d94db;background:#3563b5;color:white}
 .calculator-variable small{color:#e0e6db}
 .calculator-tool-form output{color:#f4f5ef}
+#lesson-body .applied-problem > h3{font-size:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.15em}
+#lesson-body .applied-problem th{font-weight:400}

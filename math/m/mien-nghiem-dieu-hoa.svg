@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 302" role="img" aria-labelledby="title desc">
+  <title id="title">Miền nghiệm bài toán mua điều hòa</title>
+  <desc id="desc">Miền tô xanh có các đỉnh O(0;0), A(60;0), B(20;80) và C(0;100).</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#334155"/></marker>
+  </defs>
+  <path d="M55 260 H175 L95 100 L55 60 Z" fill="#d1fae5"/>
+  <path d="M55 60 L255 260" stroke="#2563eb" stroke-width="2"/>
+  <path d="M55 20 L175 260" stroke="#047857" stroke-width="2"/>
+  <path d="M55 100 H95 V260" fill="none" stroke="#64748b" stroke-dasharray="4 4"/>
+  <path d="M38 260 H355 M55 273 V14" fill="none" stroke="#334155" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <g fill="#334155" font-family="system-ui,sans-serif" font-size="14">
+    <text x="360" y="264">x</text><text x="41" y="17">y</text>
+    <text x="40" y="279">O</text><text x="87" y="279">20</text>
+    <text x="166" y="279">60</text><text x="242" y="279">100</text>
+    <text x="24" y="104">80</text><text x="16" y="65">100</text><text x="16" y="26">120</text>
+    <text x="180" y="248">A</text><text x="102" y="95">B(20, 80)</text><text x="60" y="55">C</text>
+    <text x="202" y="194" fill="#2563eb">x + y = 100</text>
+    <text x="108" y="153" fill="#047857">2x + y = 120</text>
+    <text x="64" y="229" fill="#047857">Miền nghiệm</text>
+  </g>
+  <g fill="#334155">
+    <circle cx="55" cy="260" r="3"/><circle cx="175" cy="260" r="3"/>
+    <circle cx="95" cy="100" r="3.5"/><circle cx="55" cy="60" r="3"/>
+  </g>
+</svg>
