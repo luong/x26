@@ -54,24 +54,276 @@
 <li><strong>Ràng buộc:</strong> thời lượng và thứ tự là số nguyên dương; thứ tự (<code>thu_tu</code>) mặc định là 1. Một bài hát chỉ xuất hiện một lần trong cùng playlist; thứ tự không trùng trong cùng playlist. Playlist có thể chưa có bài hát.</li>
 <li><strong>Tra cứu, thống kê:</strong> tìm bài hát theo ca sĩ, thể loại; xem playlist theo thứ tự phát; thống kê thời lượng playlist và số lượt yêu thích.</li>
 </ul></section>
-<section aria-labelledby="design"><h2 id="design">2. Thiết kế cơ sở dữ liệu</h2><figure><div class="diagram-scroll" tabindex="0" role="region" aria-label="Sơ đồ sáu bảng, có thể cuộn ngang"><svg viewBox="0 0 1530 730" role="img" aria-labelledby="er-title er-desc" xmlns="http://www.w3.org/2000/svg"><title id="er-title">Cơ sở dữ liệu Spotify gồm sáu bảng</title><desc id="er-desc">Các quan hệ một nhiều theo khóa ngoại. Playlist và bài hát liên kết nhiều nhiều qua playlist_bai_hat.</desc><path d="M185 140 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="166">1</text><text x="195" y="350">N</text></g><path d="M920 95 H1160" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1138" y="85">1</text><text x="936" y="85">N</text></g><path d="M755 176 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="765" y="200">1</text><text x="765" y="350">N</text></g><path d="M350 470 H590" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="366" y="460">1</text><text x="564" y="460">N</text></g><path d="M1325 212 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1335" y="237">1</text><text x="1335" y="350">N</text></g><path d="M185 624 V690 H1325 V552" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="650">1</text><text x="1335" y="580">N</text></g><g transform="translate(20,20)"><rect width="330" height="120" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">ca_si</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738"></text><text x="60" y="108" font-size="14">ten_ca_si</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(1160,20)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">nguoi_dung</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b"></text><text x="60" y="108" font-size="14">ten_nguoi_dung</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">UQ</text><text x="60" y="144" font-size="14">email</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_dang_ky</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g><g transform="translate(590,20)"><rect width="330" height="156" rx="10" fill="white" stroke="#8c5c14"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#8c5c14">playlist</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#8c5c14">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#8c5c14"></text><text x="60" y="108" font-size="14">ten_playlist</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#8c5c14">FK</text><text x="60" y="144" font-size="14">nguoi_dung_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(20,360)"><rect width="330" height="264" rx="10" fill="white" stroke="#6a4386"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#f2eafa"/><text x="16" y="30" font-size="19" font-weight="700" fill="#6a4386">bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#6a4386">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#6a4386"></text><text x="60" y="108" font-size="14">ten_bai_hat</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#6a4386"></text><text x="60" y="144" font-size="14">thoi_luong</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#6a4386"></text><text x="60" y="180" font-size="14">ngay_phat_hanh</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="192" x2="330" y2="192" stroke="#e6ded4"/><text x="10" y="216" font-size="11" fill="#6a4386">FK</text><text x="60" y="216" font-size="14">ca_si_id</text><text x="320" y="216" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="228" x2="330" y2="228" stroke="#e6ded4"/><text x="10" y="252" font-size="11" fill="#6a4386"></text><text x="60" y="252" font-size="14">the_loai</text><text x="320" y="252" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(590,360)"><rect width="330" height="156" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">playlist_bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK, FK</text><text x="60" y="72" font-size="14">playlist_id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738">PK, FK</text><text x="60" y="108" font-size="14">bai_hat_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#426738"></text><text x="60" y="144" font-size="14">thu_tu</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(1160,360)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">yeu_thich</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b">FK</text><text x="60" y="108" font-size="14">nguoi_dung_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">FK</text><text x="60" y="144" font-size="14">bai_hat_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_yeu_thich</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g></svg></div></figure></section><section aria-labelledby="queries"><div class="section-head"><h2 id="queries">3. Bài tập truy vấn</h2><nav class="downloads" aria-label="Tải SQL cho bài tập"><a href="https://luong.github.io/code/sql">SQL Tool</a><a href="spotify-data.sql" download>SQL dữ liệu mẫu</a></nav></div><p>Dữ liệu minh họa là giả lập. Kết quả bên dưới được tính từ file SQL dữ liệu mẫu; thời lượng tính bằng giây.</p><ol><li>Liệt kê tất cả ca sĩ, sắp xếp theo id tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1"><table><thead><tr><th scope="col">id</th><th scope="col">ten_ca_si</th></tr></thead><tbody><tr><td>1</td><td>Minh Anh</td></tr><tr><td>2</td><td>The Waves</td></tr><tr><td>3</td><td>Luna</td></tr><tr><td>4</td><td>Hoàng Nam</td></tr></tbody></table></div></details></li>
-<li>Liệt kê tên và thời lượng các bài hát dài hơn 240 giây, sắp xếp thời lượng giảm dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>Chiều thu</td><td>300</td></tr><tr><td>Ocean Road</td><td>270</td></tr></tbody></table></div></details></li>
-<li>Liệt kê bài hát phát hành trong năm 2026, gồm id, tên và ngày phát hành; sắp xếp ngày phát hành tăng dần, cùng ngày thì theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">ngay_phat_hanh</th></tr></thead><tbody><tr><td>5</td><td>Moonlight</td><td>2026-03-01</td></tr><tr><td>6</td><td>Starry Night</td><td>2026-03-01</td></tr><tr><td>7</td><td>Chiều thu</td><td>2026-09-20</td></tr><tr><td>8</td><td>Silent Sky</td><td>2026-10-01</td></tr></tbody></table></div></details></li>
-<li>Liệt kê người dùng đăng ký trong tháng 10/2026, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4"><table><thead><tr><th scope="col">id</th><th scope="col">ten_nguoi_dung</th><th scope="col">email</th><th scope="col">ngay_dang_ky</th></tr></thead><tbody><tr><td>2</td><td>Trần Bình</td><td>binh@example.com</td><td>2026-10-02 09:00:00</td></tr><tr><td>3</td><td>Lê Chi</td><td>chi@example.com</td><td>2026-10-15 10:00:00</td></tr></tbody></table></div></details></li>
-<li>Liệt kê bài hát thuộc thể loại Acoustic, gồm id và tên; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th></tr></thead><tbody><tr><td>2</td><td>Nắng sân trường</td></tr><tr><td>7</td><td>Chiều thu</td></tr><tr><td>8</td><td>Silent Sky</td></tr></tbody></table></div></details></li>
-<li>Tìm 3 bài hát dài nhất, gồm id, tên và thời lượng; nếu cùng thời lượng, ưu tiên id nhỏ hơn.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>7</td><td>Chiều thu</td><td>300</td></tr><tr><td>4</td><td>Ocean Road</td><td>270</td></tr><tr><td>2</td><td>Nắng sân trường</td><td>240</td></tr></tbody></table></div></details></li>
-<li>Tính số bài hát, tổng thời lượng và thời lượng trung bình (làm tròn 2 chữ số thập phân).<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7"><table><thead><tr><th scope="col">so_bai_hat</th><th scope="col">tong_thoi_luong</th><th scope="col">thoi_luong_trung_binh</th></tr></thead><tbody><tr><td>8</td><td>1820</td><td>227.5</td></tr></tbody></table></div></details></li>
-<li>Liệt kê tên bài hát và tên ca sĩ của tất cả bài hát, theo id bài hát tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">ten_ca_si</th></tr></thead><tbody><tr><td>Bình minh</td><td>Minh Anh</td></tr><tr><td>Nắng sân trường</td><td>Minh Anh</td></tr><tr><td>Blue Sea</td><td>The Waves</td></tr><tr><td>Ocean Road</td><td>The Waves</td></tr><tr><td>Moonlight</td><td>Luna</td></tr><tr><td>Starry Night</td><td>Luna</td></tr><tr><td>Chiều thu</td><td>Minh Anh</td></tr><tr><td>Silent Sky</td><td>The Waves</td></tr></tbody></table></div></details></li>
-<li>Liệt kê bài hát thuộc thể loại Pop, gồm tên bài và thể loại; theo id bài hát.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">the_loai</th></tr></thead><tbody><tr><td>Bình minh</td><td>Pop</td></tr><tr><td>Moonlight</td><td>Pop</td></tr><tr><td>Starry Night</td><td>Pop</td></tr></tbody></table></div></details></li>
-<li>Liệt kê tất cả playlist kèm tên chủ sở hữu, sắp xếp theo id playlist.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10"><table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">ten_nguoi_dung</th></tr></thead><tbody><tr><td>1</td><td>Buổi sáng</td><td>Nguyễn An</td></tr><tr><td>2</td><td>Tập trung</td><td>Nguyễn An</td></tr><tr><td>3</td><td>Chuyến đi</td><td>Trần Bình</td></tr><tr><td>4</td><td>Thư giãn</td><td>Lê Chi</td></tr><tr><td>5</td><td>Khám phá</td><td>Phạm Dũng</td></tr></tbody></table></div></details></li>
-<li>Xem playlist id = 1, gồm thứ tự, tên bài hát và thời lượng; sắp xếp theo thứ tự phát.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11"><table><thead><tr><th scope="col">thu_tu</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>1</td><td>Bình minh</td><td>210</td></tr><tr><td>2</td><td>Moonlight</td><td>225</td></tr><tr><td>3</td><td>Starry Night</td><td>180</td></tr></tbody></table></div></details></li>
-<li>Thống kê số bài và tổng thời lượng của từng playlist, kể cả playlist rỗng (tổng bằng 0); sắp xếp theo id playlist.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12"><table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">so_bai_hat</th><th scope="col">tong_thoi_luong</th></tr></thead><tbody><tr><td>1</td><td>Buổi sáng</td><td>3</td><td>615</td></tr><tr><td>2</td><td>Tập trung</td><td>2</td><td>540</td></tr><tr><td>3</td><td>Chuyến đi</td><td>3</td><td>675</td></tr><tr><td>4</td><td>Thư giãn</td><td>2</td><td>525</td></tr><tr><td>5</td><td>Khám phá</td><td>0</td><td>0</td></tr></tbody></table></div></details></li>
-<li>Thống kê số bài hát của từng ca sĩ, kể cả ca sĩ chưa có bài; sắp xếp theo id ca sĩ.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13"><table><thead><tr><th scope="col">id</th><th scope="col">ten_ca_si</th><th scope="col">so_bai_hat</th></tr></thead><tbody><tr><td>1</td><td>Minh Anh</td><td>3</td></tr><tr><td>2</td><td>The Waves</td><td>3</td></tr><tr><td>3</td><td>Luna</td><td>2</td></tr><tr><td>4</td><td>Hoàng Nam</td><td>0</td></tr></tbody></table></div></details></li>
-<li>Thống kê số bài hát theo từng thể loại có bài hát; sắp xếp tên thể loại tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14"><table><thead><tr><th scope="col">the_loai</th><th scope="col">so_bai_hat</th></tr></thead><tbody><tr><td>Acoustic</td><td>3</td></tr><tr><td>Pop</td><td>3</td></tr><tr><td>Rock</td><td>2</td></tr></tbody></table></div></details></li>
-<li>Liệt kê các bài người dùng id = 1 đã yêu thích, gồm tên bài và thời điểm yêu thích; theo thời điểm tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">ngay_yeu_thich</th></tr></thead><tbody><tr><td>Bình minh</td><td>2026-10-01 08:00:00</td></tr><tr><td>Moonlight</td><td>2026-10-02 09:00:00</td></tr></tbody></table></div></details></li>
-<li>Thống kê số lượt yêu thích của mọi bài hát, kể cả bài chưa được yêu thích; giảm dần theo số lượt, cùng số lượt thì theo id bài hát.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">so_luot_yeu_thich</th></tr></thead><tbody><tr><td>1</td><td>Bình minh</td><td>2</td></tr><tr><td>5</td><td>Moonlight</td><td>2</td></tr><tr><td>3</td><td>Blue Sea</td><td>1</td></tr><tr><td>7</td><td>Chiều thu</td><td>1</td></tr><tr><td>2</td><td>Nắng sân trường</td><td>0</td></tr><tr><td>4</td><td>Ocean Road</td><td>0</td></tr><tr><td>6</td><td>Starry Night</td><td>0</td></tr><tr><td>8</td><td>Silent Sky</td><td>0</td></tr></tbody></table></div></details></li>
-<li>Tìm người dùng có ít nhất 2 playlist, gồm id, tên và số playlist; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17"><table><thead><tr><th scope="col">id</th><th scope="col">ten_nguoi_dung</th><th scope="col">so_playlist</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>2</td></tr></tbody></table></div></details></li>
-<li>Tìm các bài hát chưa nằm trong playlist nào, gồm id và tên; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th></tr></thead><tbody><tr><td>8</td><td>Silent Sky</td></tr></tbody></table></div></details></li>
-<li>Tìm bài hát dài hơn thời lượng trung bình của mọi bài hát, gồm id, tên và thời lượng; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>2</td><td>Nắng sân trường</td><td>240</td></tr><tr><td>4</td><td>Ocean Road</td><td>270</td></tr><tr><td>7</td><td>Chiều thu</td><td>300</td></tr></tbody></table></div></details></li>
-<li>Tìm bài hát có nhiều lượt yêu thích nhất, hiển thị mọi bài đồng hạng, gồm id, tên và số lượt; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">so_luot_yeu_thich</th></tr></thead><tbody><tr><td>1</td><td>Bình minh</td><td>2</td></tr><tr><td>5</td><td>Moonlight</td><td>2</td></tr></tbody></table></div></details></li>
-</ol></section></main></body></html>
+<section aria-labelledby="design"><h2 id="design">2. Thiết kế cơ sở dữ liệu</h2><figure><div class="diagram-scroll" tabindex="0" role="region" aria-label="Sơ đồ sáu bảng, có thể cuộn ngang"><svg viewBox="0 0 1530 730" role="img" aria-labelledby="er-title er-desc" xmlns="http://www.w3.org/2000/svg"><title id="er-title">Cơ sở dữ liệu Spotify gồm sáu bảng</title><desc id="er-desc">Các quan hệ một nhiều theo khóa ngoại. Playlist và bài hát liên kết nhiều nhiều qua playlist_bai_hat.</desc><path d="M185 140 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="166">1</text><text x="195" y="350">N</text></g><path d="M920 95 H1160" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1138" y="85">1</text><text x="936" y="85">N</text></g><path d="M755 176 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="765" y="200">1</text><text x="765" y="350">N</text></g><path d="M350 470 H590" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="366" y="460">1</text><text x="564" y="460">N</text></g><path d="M1325 212 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1335" y="237">1</text><text x="1335" y="350">N</text></g><path d="M185 624 V690 H1325 V552" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="650">1</text><text x="1335" y="580">N</text></g><g transform="translate(20,20)"><rect width="330" height="120" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">ca_si</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738"></text><text x="60" y="108" font-size="14">ten_ca_si</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(1160,20)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">nguoi_dung</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b"></text><text x="60" y="108" font-size="14">ten_nguoi_dung</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">UQ</text><text x="60" y="144" font-size="14">email</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_dang_ky</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g><g transform="translate(590,20)"><rect width="330" height="156" rx="10" fill="white" stroke="#8c5c14"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#8c5c14">playlist</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#8c5c14">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#8c5c14"></text><text x="60" y="108" font-size="14">ten_playlist</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#8c5c14">FK</text><text x="60" y="144" font-size="14">nguoi_dung_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(20,360)"><rect width="330" height="264" rx="10" fill="white" stroke="#6a4386"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#f2eafa"/><text x="16" y="30" font-size="19" font-weight="700" fill="#6a4386">bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#6a4386">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#6a4386"></text><text x="60" y="108" font-size="14">ten_bai_hat</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#6a4386"></text><text x="60" y="144" font-size="14">thoi_luong</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#6a4386"></text><text x="60" y="180" font-size="14">ngay_phat_hanh</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="192" x2="330" y2="192" stroke="#e6ded4"/><text x="10" y="216" font-size="11" fill="#6a4386">FK</text><text x="60" y="216" font-size="14">ca_si_id</text><text x="320" y="216" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="228" x2="330" y2="228" stroke="#e6ded4"/><text x="10" y="252" font-size="11" fill="#6a4386"></text><text x="60" y="252" font-size="14">the_loai</text><text x="320" y="252" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(590,360)"><rect width="330" height="156" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">playlist_bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK, FK</text><text x="60" y="72" font-size="14">playlist_id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738">PK, FK</text><text x="60" y="108" font-size="14">bai_hat_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#426738"></text><text x="60" y="144" font-size="14">thu_tu</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(1160,360)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">yeu_thich</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b">FK</text><text x="60" y="108" font-size="14">nguoi_dung_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">FK</text><text x="60" y="144" font-size="14">bai_hat_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_yeu_thich</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g></svg></div></figure></section><section aria-labelledby="queries"><div class="section-head"><h2 id="queries">3. Bài tập truy vấn</h2><nav class="downloads" aria-label="Tải SQL cho bài tập"><a href="https://luong.github.io/code/sql">SQL Tool</a><a href="spotify-data.sql" download>SQL dữ liệu mẫu</a></nav></div><p>Dữ liệu minh họa là giả lập. Kết quả bên dưới được tính từ file SQL dữ liệu mẫu; thời lượng tính bằng giây.</p><ol>
+      <li>Liệt kê tên các ca sĩ theo mã ca sĩ tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1">
+            <table><thead><tr><th scope="col">ten_ca_si</th></tr></thead>
+              <tbody>
+          <tr><td>Minh Anh</td></tr>
+          <tr><td>The Waves</td></tr>
+          <tr><td>Luna</td></tr>
+          <tr><td>Hoàng Nam</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Những bài hát nào dài hơn 240 giây? Hiển thị tên và thời lượng, bài dài nhất trước.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>Chiều thu</td><td>300</td></tr>
+          <tr><td>Ocean Road</td><td>270</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê tên các bài nhạc Pop theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3">
+            <table><thead><tr><th scope="col">ten_bai_hat</th></tr></thead>
+              <tbody>
+          <tr><td>Bình minh</td></tr>
+          <tr><td>Moonlight</td></tr>
+          <tr><td>Starry Night</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm tên và email của người dùng có họ Nguyễn.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4">
+            <table><thead><tr><th scope="col">ten_nguoi_dung</th><th scope="col">email</th></tr></thead>
+              <tbody>
+          <tr><td>Nguyễn An</td><td>an@example.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm ba bài hát ngắn nhất. Hiển thị tên và thời lượng, từ ngắn đến dài.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>Starry Night</td><td>180</td></tr>
+          <tr><td>Blue Sea</td><td>195</td></tr>
+          <tr><td>Silent Sky</td><td>200</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Ai trình bày từng bài hát? Liệt kê tên bài và tên ca sĩ theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">ten_ca_si</th></tr></thead>
+              <tbody>
+          <tr><td>Bình minh</td><td>Minh Anh</td></tr>
+          <tr><td>Nắng sân trường</td><td>Minh Anh</td></tr>
+          <tr><td>Blue Sea</td><td>The Waves</td></tr>
+          <tr><td>Ocean Road</td><td>The Waves</td></tr>
+          <tr><td>Moonlight</td><td>Luna</td></tr>
+          <tr><td>Starry Night</td><td>Luna</td></tr>
+          <tr><td>Chiều thu</td><td>Minh Anh</td></tr>
+          <tr><td>Silent Sky</td><td>The Waves</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Mỗi playlist do ai tạo? Liệt kê tên playlist và tên chủ sở hữu theo mã playlist tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
+            <table><thead><tr><th scope="col">ten_playlist</th><th scope="col">ten_nguoi_dung</th></tr></thead>
+              <tbody>
+          <tr><td>Buổi sáng</td><td>Nguyễn An</td></tr>
+          <tr><td>Tập trung</td><td>Nguyễn An</td></tr>
+          <tr><td>Chuyến đi</td><td>Trần Bình</td></tr>
+          <tr><td>Thư giãn</td><td>Lê Chi</td></tr>
+          <tr><td>Khám phá</td><td>Phạm Dũng</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Người dùng số 1 đã yêu thích những bài nào? Liệt kê mã và tên bài theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Bình minh</td></tr>
+          <tr><td>5</td><td>Moonlight</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Playlist số 2 phát những bài nào? Liệt kê vị trí và tên bài theo thứ tự phát.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
+            <table><thead><tr><th scope="col">thu_tu</th><th scope="col">ten_bai_hat</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Nắng sân trường</td></tr>
+          <tr><td>2</td><td>Chiều thu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Ca sĩ Luna trình bày những bài nào? Liệt kê tên và thời lượng, từ ngắn đến dài.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>Starry Night</td><td>180</td></tr>
+          <tr><td>Moonlight</td><td>225</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Playlist “Buổi sáng” có những bài nào? Liệt kê vị trí, tên bài và thời lượng theo thứ tự phát.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11">
+            <table><thead><tr><th scope="col">thu_tu</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Bình minh</td><td>210</td></tr>
+          <tr><td>2</td><td>Moonlight</td><td>225</td></tr>
+          <tr><td>3</td><td>Starry Night</td><td>180</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Những ai đã yêu thích bài “Moonlight”? Liệt kê tên và email theo mã người dùng tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12">
+            <table><thead><tr><th scope="col">ten_nguoi_dung</th><th scope="col">email</th></tr></thead>
+              <tbody>
+          <tr><td>Nguyễn An</td><td>an@example.com</td></tr>
+          <tr><td>Lê Chi</td><td>chi@example.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Nguyễn An đã yêu thích những bài nào? Liệt kê tên bài và thể loại theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">the_loai</th></tr></thead>
+              <tbody>
+          <tr><td>Bình minh</td><td>Pop</td></tr>
+          <tr><td>Moonlight</td><td>Pop</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Bài “Bình minh” nằm trong những playlist nào? Liệt kê tên playlist và vị trí phát của bài, theo mã playlist tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14">
+            <table><thead><tr><th scope="col">ten_playlist</th><th scope="col">thu_tu</th></tr></thead>
+              <tbody>
+          <tr><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>Chuyến đi</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Thêm ca sĩ “Hạ Vy”, để hệ thống tự cấp mã.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_ca_si</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Minh Anh</td></tr>
+          <tr><td>2</td><td>The Waves</td></tr>
+          <tr><td>3</td><td>Luna</td></tr>
+          <tr><td>4</td><td>Hoàng Nam</td></tr>
+          <tr><td>5</td><td>Hạ Vy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tạo playlist “Nhạc học bài” cho Nguyễn An (mã 1), để hệ thống tự cấp mã playlist.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">nguoi_dung_id</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>2</td><td>Tập trung</td><td>1</td></tr>
+          <tr><td>3</td><td>Chuyến đi</td><td>2</td></tr>
+          <tr><td>4</td><td>Thư giãn</td><td>3</td></tr>
+          <tr><td>5</td><td>Khám phá</td><td>4</td></tr>
+          <tr><td>6</td><td>Nhạc học bài</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Đổi tên playlist số 3 thành “Đi xa”.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">nguoi_dung_id</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>2</td><td>Tập trung</td><td>1</td></tr>
+          <tr><td>3</td><td>Đi xa</td><td>2</td></tr>
+          <tr><td>4</td><td>Thư giãn</td><td>3</td></tr>
+          <tr><td>5</td><td>Khám phá</td><td>4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Sửa thời lượng bài “Silent Sky” (mã 8) thành 205 giây.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Bình minh</td><td>210</td></tr>
+          <tr><td>2</td><td>Nắng sân trường</td><td>240</td></tr>
+          <tr><td>3</td><td>Blue Sea</td><td>195</td></tr>
+          <tr><td>4</td><td>Ocean Road</td><td>270</td></tr>
+          <tr><td>5</td><td>Moonlight</td><td>225</td></tr>
+          <tr><td>6</td><td>Starry Night</td><td>180</td></tr>
+          <tr><td>7</td><td>Chiều thu</td><td>300</td></tr>
+          <tr><td>8</td><td>Silent Sky</td><td>205</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Bỏ bài “Starry Night” (mã 6) khỏi playlist “Buổi sáng” (mã 1).
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+            <table><thead><tr><th scope="col">playlist_id</th><th scope="col">bai_hat_id</th><th scope="col">thu_tu</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>5</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xóa playlist rỗng “Khám phá” (mã 5).
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">nguoi_dung_id</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>2</td><td>Tập trung</td><td>1</td></tr>
+          <tr><td>3</td><td>Chuyến đi</td><td>2</td></tr>
+          <tr><td>4</td><td>Thư giãn</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+    </ol></section></main></body></html>

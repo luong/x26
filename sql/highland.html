@@ -120,12 +120,13 @@
         <a href="highland-data.sql" download>SQL dữ liệu mẫu</a>
       </nav>
     </div>
-    <ol>
+        <ol>
       <li>Liệt kê tất cả thông tin sản phẩm, sắp xếp tăng dần theo tên sản phẩm.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
@@ -139,11 +140,12 @@
           </div>
         </details>
       </li>
-      <li>Liệt kê tên và đơn giá của các sản phẩm có đơn giá lớn hơn 40000.
+      <li>Liệt kê tên và đơn giá của sản phẩm có đơn giá lớn hơn 40000; sắp xếp theo id.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">ten_san_pham</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>Trà sen vàng</td><td>45000</td></tr>
@@ -153,11 +155,12 @@
           </div>
         </details>
       </li>
-      <li>Liệt kê các sản phẩm thuộc loại “Trà”, sắp xếp đơn giá giảm dần.
+      <li>Liệt kê sản phẩm thuộc loại “Trà”, sắp xếp đơn giá giảm dần; cùng giá thì theo id tăng dần.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
@@ -167,11 +170,12 @@
           </div>
         </details>
       </li>
-      <li>Liệt kê khách hàng có họ tên chứa từ “An”.
+      <li>Liệt kê khách hàng có họ tên chứa “An”, sắp xếp theo id.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
               <tbody>
                 <tr><td>3</td><td>Đỗ An</td><td>0900000003</td></tr>
@@ -180,44 +184,12 @@
           </div>
         </details>
       </li>
-      <li>Liệt kê hóa đơn lập trong tháng 10/2026, sắp xếp ngày lập từ mới đến cũ.
+      <li>Liệt kê 3 sản phẩm có đơn giá cao nhất; nếu cùng giá, ưu tiên id nhỏ hơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">nhan_vien_id</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-              <tbody>
-                <tr><td>6</td><td>3</td><td>2</td><td>5000</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
-                <tr><td>5</td><td>3</td><td>1</td><td>0</td><td>87000</td><td>2026-10-03 08:30:00</td></tr>
-                <tr><td>4</td><td>2</td><td>2</td><td>0</td><td>80000</td><td>2026-10-02 14:00:00</td></tr>
-                <tr><td>3</td><td>1</td><td>1</td><td>10000</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
-                <tr><td>2</td><td>2</td><td>2</td><td>0</td><td>74000</td><td>2026-10-01 09:30:00</td></tr>
-                <tr><td>1</td><td>1</td><td>1</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê hóa đơn có giảm giá lớn hơn 0, sắp xếp giảm giá từ lớn đến nhỏ.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
-            <table>
-              <thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">nhan_vien_id</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-              <tbody>
-                <tr><td>3</td><td>1</td><td>1</td><td>10000</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
-                <tr><td>1</td><td>1</td><td>1</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-                <tr><td>6</td><td>3</td><td>2</td><td>5000</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê 3 sản phẩm có đơn giá cao nhất. Nếu cùng giá, ưu tiên id nhỏ hơn.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
-            <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
@@ -228,44 +200,49 @@
           </div>
         </details>
       </li>
-      <li>Tính tổng số sản phẩm trong danh mục và đơn giá trung bình, thấp nhất, cao nhất.
+      <li>Liệt kê mã hóa đơn, tên khách hàng và số tiền thanh toán của tất cả hóa đơn; sắp xếp theo mã hóa đơn tăng dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">thanh_toan</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Phạm Mai</td><td>90000</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>74000</td></tr>
+                <tr><td>3</td><td>Phạm Mai</td><td>175000</td></tr>
+                <tr><td>4</td><td>Võ Nam</td><td>80000</td></tr>
+                <tr><td>5</td><td>Đỗ An</td><td>87000</td></tr>
+                <tr><td>6</td><td>Đỗ An</td><td>110000</td></tr>
+                <tr><td>7</td><td>Phạm Mai</td><td>32000</td></tr>
+                <tr><td>8</td><td>Võ Nam</td><td>95000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Với các hóa đơn được giảm giá, cho biết mã hóa đơn, tên nhân viên lập hóa đơn, số tiền giảm giá và số tiền thanh toán; sắp xếp theo mã hóa đơn tăng dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">nhan_vien</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Nguyễn An</td><td>5000</td><td>90000</td></tr>
+                <tr><td>3</td><td>Nguyễn An</td><td>10000</td><td>175000</td></tr>
+                <tr><td>6</td><td>Trần Bình</td><td>5000</td><td>110000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xem các món trong hóa đơn số 1, gồm tên món, số lượng, giá bán và tiền từng món (số lượng × giá bán); giữ thứ tự các dòng trong hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8">
             <table>
-              <thead><tr><th scope="col">so_san_pham</th><th scope="col">gia_trung_binh</th><th scope="col">gia_thap_nhat</th><th scope="col">gia_cao_nhat</th></tr></thead>
-              <tbody>
-                <tr><td>6</td><td>36333.333333333336</td><td>25000</td><td>45000</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê hóa đơn gồm id hóa đơn, tên khách hàng, tên nhân viên, thanh toán và ngày lập.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
-            <table>
-              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">nhan_vien</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>Nguyễn An</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-                <tr><td>2</td><td>Võ Nam</td><td>Trần Bình</td><td>74000</td><td>2026-10-01 09:30:00</td></tr>
-                <tr><td>3</td><td>Phạm Mai</td><td>Nguyễn An</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
-                <tr><td>4</td><td>Võ Nam</td><td>Trần Bình</td><td>80000</td><td>2026-10-02 14:00:00</td></tr>
-                <tr><td>5</td><td>Đỗ An</td><td>Nguyễn An</td><td>87000</td><td>2026-10-03 08:30:00</td></tr>
-                <tr><td>6</td><td>Đỗ An</td><td>Trần Bình</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
-                <tr><td>7</td><td>Phạm Mai</td><td>Nguyễn An</td><td>32000</td><td>2026-11-01 09:00:00</td></tr>
-                <tr><td>8</td><td>Võ Nam</td><td>Trần Bình</td><td>95000</td><td>2026-11-02 09:00:00</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê các dòng chi tiết của hóa đơn có id = 1, gồm tên sản phẩm, số lượng, đơn giá bán và tiền dòng hàng (số lượng × đơn giá bán).
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
-            <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">ten_san_pham</th><th scope="col">so_luong</th><th scope="col">don_gia</th><th scope="col">tien_dong_hang</th></tr></thead>
               <tbody>
                 <tr><td>Phin sữa đá</td><td>2</td><td>35000</td><td>70000</td></tr>
@@ -275,153 +252,224 @@
           </div>
         </details>
       </li>
-      <li>Liệt kê từng hóa đơn gồm id, tổng số lượng sản phẩm, tổng tiền hàng trước giảm giá, giảm giá và thanh toán; sắp xếp thanh toán giảm dần.
+      <li>Với mỗi hóa đơn thanh toán từ 100.000 đồng trở lên, hãy cho biết khách đã mua những sản phẩm nào và mua bao nhiêu. Hiển thị mã hóa đơn, mã sản phẩm và số lượng, theo mã hóa đơn rồi mã sản phẩm tăng dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">hoa_don_id</th><th scope="col">san_pham_id</th><th scope="col">so_luong</th></tr></thead>
+              <tbody>
+                <tr><td>3</td><td>3</td><td>2</td></tr>
+                <tr><td>3</td><td>4</td><td>1</td></tr>
+                <tr><td>3</td><td>5</td><td>2</td></tr>
+                <tr><td>6</td><td>4</td><td>2</td></tr>
+                <tr><td>6</td><td>5</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê các hóa đơn của khách Phạm Mai, gồm mã hóa đơn, tên khách và số tiền thanh toán; sắp xếp số tiền thanh toán giảm dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">thanh_toan</th></tr></thead>
+              <tbody>
+                <tr><td>3</td><td>Phạm Mai</td><td>175000</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>90000</td></tr>
+                <tr><td>7</td><td>Phạm Mai</td><td>32000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê mã hóa đơn, tên khách hàng, tên nhân viên phục vụ và số tiền thanh toán của tất cả hóa đơn; sắp xếp theo mã hóa đơn tăng dần.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">so_luong</th><th scope="col">tien_hang</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">nhan_vien</th><th scope="col">thanh_toan</th></tr></thead>
               <tbody>
-                <tr><td>3</td><td>5</td><td>185000</td><td>10000</td><td>175000</td></tr>
-                <tr><td>6</td><td>3</td><td>115000</td><td>5000</td><td>110000</td></tr>
-                <tr><td>8</td><td>3</td><td>95000</td><td>0</td><td>95000</td></tr>
-                <tr><td>1</td><td>3</td><td>95000</td><td>5000</td><td>90000</td></tr>
-                <tr><td>5</td><td>3</td><td>87000</td><td>0</td><td>87000</td></tr>
-                <tr><td>4</td><td>2</td><td>80000</td><td>0</td><td>80000</td></tr>
-                <tr><td>2</td><td>2</td><td>74000</td><td>0</td><td>74000</td></tr>
-                <tr><td>7</td><td>1</td><td>32000</td><td>0</td><td>32000</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>Nguyễn An</td><td>90000</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>Trần Bình</td><td>74000</td></tr>
+                <tr><td>3</td><td>Phạm Mai</td><td>Nguyễn An</td><td>175000</td></tr>
+                <tr><td>4</td><td>Võ Nam</td><td>Trần Bình</td><td>80000</td></tr>
+                <tr><td>5</td><td>Đỗ An</td><td>Nguyễn An</td><td>87000</td></tr>
+                <tr><td>6</td><td>Đỗ An</td><td>Trần Bình</td><td>110000</td></tr>
+                <tr><td>7</td><td>Phạm Mai</td><td>Nguyễn An</td><td>32000</td></tr>
+                <tr><td>8</td><td>Võ Nam</td><td>Trần Bình</td><td>95000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê tổng số lượng đã bán và doanh thu tiền hàng trước giảm giá của từng sản phẩm đã bán; sắp xếp doanh thu giảm dần.
+      <li>Với các hóa đơn được giảm giá, liệt kê từng món đã mua, gồm mã hóa đơn, tên món, số lượng và tiền từng món; sắp xếp theo mã hóa đơn, rồi theo thứ tự các dòng trong hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">so_luong_ban</th><th scope="col">doanh_thu</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">hoa_don_id</th><th scope="col">ten_san_pham</th><th scope="col">so_luong</th><th scope="col">tien_dong_hang</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phin sữa đá</td><td>6</td><td>207000</td></tr>
-                <tr><td>4</td><td>Trà đào</td><td>4</td><td>180000</td></tr>
-                <tr><td>3</td><td>Trà sen vàng</td><td>3</td><td>135000</td></tr>
-                <tr><td>5</td><td>Bánh mì</td><td>5</td><td>125000</td></tr>
-                <tr><td>2</td><td>Phin đen đá</td><td>4</td><td>116000</td></tr>
+                <tr><td>1</td><td>Phin sữa đá</td><td>2</td><td>70000</td></tr>
+                <tr><td>1</td><td>Bánh mì</td><td>1</td><td>25000</td></tr>
+                <tr><td>3</td><td>Trà sen vàng</td><td>2</td><td>90000</td></tr>
+                <tr><td>3</td><td>Trà đào</td><td>1</td><td>45000</td></tr>
+                <tr><td>3</td><td>Bánh mì</td><td>2</td><td>50000</td></tr>
+                <tr><td>6</td><td>Trà đào</td><td>2</td><td>90000</td></tr>
+                <tr><td>6</td><td>Bánh mì</td><td>1</td><td>25000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê số hóa đơn và tổng tiền thanh toán theo từng ngày có phát sinh hóa đơn.
+      <li>Những hóa đơn nào có khách mua từ 2 phần của cùng một sản phẩm? Với mỗi sản phẩm đủ điều kiện, cho biết ai lập hóa đơn, mã hóa đơn, mã sản phẩm và số lượng khách mua. Sắp xếp theo mã hóa đơn tăng dần. Trong cùng một hóa đơn, xếp theo mã sản phẩm tăng dần.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13">
             <table>
-              <thead><tr><th scope="col">ngay</th><th scope="col">so_hoa_don</th><th scope="col">tong_thanh_toan</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">nhan_vien</th><th scope="col">hoa_don_id</th><th scope="col">san_pham_id</th><th scope="col">so_luong</th></tr></thead>
               <tbody>
-                <tr><td>2026-10-01</td><td>2</td><td>164000</td></tr>
-                <tr><td>2026-10-02</td><td>2</td><td>255000</td></tr>
-                <tr><td>2026-10-03</td><td>2</td><td>197000</td></tr>
-                <tr><td>2026-11-01</td><td>1</td><td>32000</td></tr>
-                <tr><td>2026-11-02</td><td>1</td><td>95000</td></tr>
+                <tr><td>Nguyễn An</td><td>1</td><td>1</td><td>2</td></tr>
+                <tr><td>Nguyễn An</td><td>3</td><td>3</td><td>2</td></tr>
+                <tr><td>Nguyễn An</td><td>3</td><td>5</td><td>2</td></tr>
+                <tr><td>Nguyễn An</td><td>5</td><td>2</td><td>3</td></tr>
+                <tr><td>Trần Bình</td><td>6</td><td>4</td><td>2</td></tr>
+                <tr><td>Trần Bình</td><td>8</td><td>1</td><td>2</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê số hóa đơn và tổng tiền thanh toán của từng nhân viên đã lập hóa đơn.
+      <li>Liệt kê các lần khách mua Phin sữa đá (mã sản phẩm 1), gồm tên khách, mã hóa đơn, số lượng và giá bán lúc mua; sắp xếp theo mã hóa đơn, rồi theo thứ tự các dòng trong hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_hoa_don</th><th scope="col">tong_thanh_toan</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">khach_hang</th><th scope="col">hoa_don_id</th><th scope="col">so_luong</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Nguyễn An</td><td>4</td><td>384000</td></tr>
-                <tr><td>2</td><td>Trần Bình</td><td>4</td><td>359000</td></tr>
+                <tr><td>Phạm Mai</td><td>1</td><td>2</td><td>35000</td></tr>
+                <tr><td>Võ Nam</td><td>4</td><td>1</td><td>35000</td></tr>
+                <tr><td>Phạm Mai</td><td>7</td><td>1</td><td>32000</td></tr>
+                <tr><td>Võ Nam</td><td>8</td><td>2</td><td>35000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê số hóa đơn và tổng chi tiêu (tiền thanh toán) của từng khách hàng đã mua hàng.
+      <li>Thêm sản phẩm “Bạc xỉu”, loại “Cà phê”, đơn giá 39000; để id tự tăng.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_hoa_don</th><th scope="col">tong_chi_tieu</th></tr></thead>
+              <caption>Dữ liệu sau khi thêm</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>3</td><td>297000</td></tr>
-                <tr><td>2</td><td>Võ Nam</td><td>3</td><td>249000</td></tr>
-                <tr><td>3</td><td>Đỗ An</td><td>2</td><td>197000</td></tr>
+                <tr><td>1</td><td>Phin sữa đá</td><td>Cà phê</td><td>35000</td></tr>
+                <tr><td>2</td><td>Phin đen đá</td><td>Cà phê</td><td>29000</td></tr>
+                <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>4</td><td>Trà đào</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
+                <tr><td>6</td><td>Bánh phô mai</td><td>Bánh</td><td>39000</td></tr>
+                <tr><td>7</td><td>Bạc xỉu</td><td>Cà phê</td><td>39000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Liệt kê khách hàng có ít nhất 2 hóa đơn, gồm id khách, họ tên và số hóa đơn.
+      <li>Thêm khách hàng “Nguyễn Lan”, số điện thoại “0900000005”; để id tự tăng.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_hoa_don</th></tr></thead>
+              <caption>Dữ liệu sau khi thêm</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>3</td></tr>
-                <tr><td>2</td><td>Võ Nam</td><td>3</td></tr>
-                <tr><td>3</td><td>Đỗ An</td><td>2</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>0900000001</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>0900000002</td></tr>
+                <tr><td>3</td><td>Đỗ An</td><td>0900000003</td></tr>
+                <tr><td>4</td><td>Bùi Hà</td><td>0900000004</td></tr>
+                <tr><td>5</td><td>Nguyễn Lan</td><td>0900000005</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Tìm hóa đơn có tổng số lượng sản phẩm từ 5 trở lên; hiển thị id hóa đơn và tổng số lượng.
+      <li>Cập nhật đơn giá hiện tại của Phin sữa đá (id = 1) thành 39000; giữ nguyên đơn giá bán trong các chi tiết hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17">
             <table>
-              <thead><tr><th scope="col">hoa_don_id</th><th scope="col">tong_so_luong</th></tr></thead>
-              <tbody>
-                <tr><td>3</td><td>5</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê các sản phẩm có đơn giá cao hơn đơn giá trung bình của toàn bộ sản phẩm.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
-            <table>
+              <caption>Dữ liệu sau khi cập nhật</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
+                <tr><td>1</td><td>Phin sữa đá</td><td>Cà phê</td><td>39000</td></tr>
+                <tr><td>2</td><td>Phin đen đá</td><td>Cà phê</td><td>29000</td></tr>
                 <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
                 <tr><td>4</td><td>Trà đào</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
                 <tr><td>6</td><td>Bánh phô mai</td><td>Bánh</td><td>39000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Tìm khách hàng có tổng chi tiêu cao nhất; hiển thị tất cả khách đồng hạng nếu có.
+      <li>Đổi số điện thoại của khách hàng Bùi Hà (id = 4) thành “0910000004”.
         <details class="exercise-result">
           <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">tong_chi_tieu</th></tr></thead>
+              <caption>Dữ liệu sau khi cập nhật</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>297000</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>0900000001</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>0900000002</td></tr>
+                <tr><td>3</td><td>Đỗ An</td><td>0900000003</td></tr>
+                <tr><td>4</td><td>Bùi Hà</td><td>0910000004</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Tìm sản phẩm có tổng số lượng bán cao nhất; hiển thị id, tên sản phẩm và tổng số lượng bán. Nếu có nhiều sản phẩm đồng hạng, liệt kê tất cả.
+      <li>Xóa sản phẩm Bánh phô mai (id = 6), chưa xuất hiện trong chi tiết hóa đơn.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+            <table>
+              <caption>Dữ liệu sau khi xóa</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Phin sữa đá</td><td>Cà phê</td><td>35000</td></tr>
+                <tr><td>2</td><td>Phin đen đá</td><td>Cà phê</td><td>29000</td></tr>
+                <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>4</td><td>Trà đào</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xóa hóa đơn id = 8 và toàn bộ chi tiết của hóa đơn đó. Xóa chi tiết trước rồi xóa hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">tong_so_luong</th></tr></thead>
+              <caption>Dữ liệu sau khi xóa</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">nhan_vien_id</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phin sữa đá</td><td>6</td></tr>
+                <tr><td>1</td><td>1</td><td>1</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
+                <tr><td>2</td><td>2</td><td>2</td><td>0</td><td>74000</td><td>2026-10-01 09:30:00</td></tr>
+                <tr><td>3</td><td>1</td><td>1</td><td>10000</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
+                <tr><td>4</td><td>2</td><td>2</td><td>0</td><td>80000</td><td>2026-10-02 14:00:00</td></tr>
+                <tr><td>5</td><td>3</td><td>1</td><td>0</td><td>87000</td><td>2026-10-03 08:30:00</td></tr>
+                <tr><td>6</td><td>3</td><td>2</td><td>5000</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
+                <tr><td>7</td><td>1</td><td>1</td><td>0</td><td>32000</td><td>2026-11-01 09:00:00</td></tr>
               </tbody>
             </table>
           </div>

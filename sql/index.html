@@ -254,8 +254,6 @@ CREATE TABLE hoa_don (
     FROM tên_bảng
     [JOIN bảng_khác ON điều_kiện_nối]
     [WHERE điều_kiện_lọc_dòng]
-    [GROUP BY cột_nhóm]
-    [HAVING điều_kiện_lọc_nhóm]
     [ORDER BY cột_sắp_xếp [ASC | DESC]];</code></pre>
       <p><span class="key-label">Ví dụ 1:</span> Lấy tên và đơn giá của các sản phẩm có giá từ 30.000 đồng trở lên.</p>
       <pre><code>SELECT ten_san_pham, don_gia
@@ -273,23 +271,6 @@ CREATE TABLE hoa_don (
         </table>
       </div>
 
-      <p><span class="key-label">Ví dụ 2:</span> Liệt kê các sản phẩm đã bán ít nhất 2 đơn vị, sắp xếp theo tổng số lượng bán giảm dần.</p>
-      <pre><code>SELECT sp.ten_san_pham, SUM(ct.so_luong) AS tong_so_luong
-    FROM san_pham AS sp
-    JOIN chi_tiet_hoa_don AS ct ON ct.san_pham_id = sp.id
-    GROUP BY sp.id, sp.ten_san_pham
-    HAVING SUM(ct.so_luong) &gt;= 2
-    ORDER BY tong_so_luong DESC, sp.ten_san_pham ASC;</code></pre>
-      <div class="scroll query-result">
-        <table>
-          <caption>Kết quả:</caption>
-          <thead><tr><th scope="col">ten_san_pham</th><th scope="col">tong_so_luong</th></tr></thead>
-          <tbody>
-            <tr><td>Bánh mì</td><td>3</td></tr>
-            <tr><td>Phin sữa đá</td><td>3</td></tr>
-          </tbody>
-        </table>
-      </div>
     </section>
     <section aria-labelledby="inner-join">
       <h3 id="inner-join">Cách JOIN bảng</h3>
@@ -440,65 +421,10 @@ CREATE TABLE hoa_don (
 
 
 
-    <section aria-labelledby="example-3">
+<section aria-labelledby="example-5">
       <div class="example-head chapter-rule">
-        <h3 id="example-3">Câu 3</h3>
+        <h3 id="example-5">Câu 3</h3>
         <nav class="example-links" aria-label="Tài liệu cho câu 3">
-          <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
-          <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
-        </nav>
-      </div>
-      <p>Liệt kê hóa đơn, sắp xếp theo ngày lập từ mới đến cũ.</p>
-      <pre><code>SELECT *
-  FROM hoa_don
-  ORDER BY ngay_lap DESC;</code></pre>
-      <div class="scroll query-result">
-        <table>
-          <caption>Kết quả trả về</caption>
-          <thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">nhan_vien_id</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-          <tbody>
-            <tr><td>3</td><td>1</td><td>1</td><td>10000</td><td>70000</td><td>2026-10-02 10:00:00</td></tr>
-            <tr><td>2</td><td>2</td><td>2</td><td>0</td><td>50000</td><td>2026-10-01 09:30:00</td></tr>
-            <tr><td>1</td><td>1</td><td>1</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section aria-labelledby="example-4">
-      <div class="example-head chapter-rule">
-        <h3 id="example-4">Câu 4</h3>
-        <nav class="example-links" aria-label="Tài liệu cho câu 4">
-          <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
-          <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
-        </nav>
-      </div>
-      <p>Liệt kê hóa đơn gồm mã hóa đơn, số sản phẩm (tổng số lượng), giảm giá, thanh toán và ngày lập; sắp xếp thanh toán từ lớn đến nhỏ.</p>
-      <pre><code>SELECT h.id AS ma_hoa_don,
-         SUM(c.so_luong) AS so_sp,
-         h.giam_gia,
-         h.thanh_toan,
-         h.ngay_lap
-  FROM hoa_don h
-  JOIN chi_tiet_hoa_don c ON c.hoa_don_id = h.id
-  GROUP BY h.id
-  ORDER BY h.thanh_toan DESC;</code></pre>
-      <div class="scroll query-result">
-        <table>
-          <caption>Kết quả trả về</caption>
-          <thead><tr><th scope="col">ma_hoa_don</th><th scope="col">so_sp</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-          <tbody>
-            <tr><td>1</td><td>3</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-            <tr><td>3</td><td>2</td><td>10000</td><td>70000</td><td>2026-10-02 10:00:00</td></tr>
-            <tr><td>2</td><td>2</td><td>0</td><td>50000</td><td>2026-10-01 09:30:00</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-    <section aria-labelledby="example-5">
-      <div class="example-head chapter-rule">
-        <h3 id="example-5">Câu 5</h3>
-        <nav class="example-links" aria-label="Tài liệu cho câu 5">
           <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
           <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
         </nav>
@@ -523,8 +449,8 @@ CREATE TABLE hoa_don (
 
     <section aria-labelledby="example-6">
       <div class="example-head chapter-rule">
-        <h3 id="example-6">Câu 6</h3>
-        <nav class="example-links" aria-label="Tài liệu cho câu 6">
+        <h3 id="example-6">Câu 4</h3>
+        <nav class="example-links" aria-label="Tài liệu cho câu 4">
           <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
           <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
         </nav>
@@ -548,8 +474,8 @@ CREATE TABLE hoa_don (
 
     <section aria-labelledby="example-7">
       <div class="example-head chapter-rule">
-        <h3 id="example-7">Câu 7</h3>
-        <nav class="example-links" aria-label="Tài liệu cho câu 7">
+        <h3 id="example-7">Câu 5</h3>
+        <nav class="example-links" aria-label="Tài liệu cho câu 5">
           <a href="#query-er-title" data-reference="diagram" aria-haspopup="dialog">Thiết kế</a>
           <a href="#sample-data" data-reference="data" aria-haspopup="dialog">Dữ liệu</a>
         </nav>
@@ -654,12 +580,13 @@ CREATE TABLE hoa_don (
         <a href="highland-data.sql" download>SQL dữ liệu mẫu</a>
       </nav>
     </div>
-    <ol>
+        <ol>
       <li>Liệt kê tất cả thông tin sản phẩm, sắp xếp tăng dần theo tên sản phẩm.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
@@ -673,11 +600,12 @@ CREATE TABLE hoa_don (
           </div>
         </details>
       </li>
-      <li>Liệt kê tên và đơn giá của các sản phẩm có đơn giá lớn hơn 40000.
+      <li>Liệt kê tên và đơn giá của sản phẩm có đơn giá lớn hơn 40000; sắp xếp theo id.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">ten_san_pham</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>Trà sen vàng</td><td>45000</td></tr>
@@ -687,11 +615,12 @@ CREATE TABLE hoa_don (
           </div>
         </details>
       </li>
-      <li>Liệt kê các sản phẩm thuộc loại “Trà”, sắp xếp đơn giá giảm dần.
+      <li>Liệt kê sản phẩm thuộc loại “Trà”, sắp xếp đơn giá giảm dần; cùng giá thì theo id tăng dần.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
@@ -701,11 +630,12 @@ CREATE TABLE hoa_don (
           </div>
         </details>
       </li>
-      <li>Liệt kê khách hàng có họ tên chứa từ “An”.
+      <li>Liệt kê khách hàng có họ tên chứa “An”, sắp xếp theo id.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4">
             <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
               <tbody>
                 <tr><td>3</td><td>Đỗ An</td><td>0900000003</td></tr>
@@ -714,44 +644,12 @@ CREATE TABLE hoa_don (
           </div>
         </details>
       </li>
-      <li>Liệt kê hóa đơn lập trong tháng 10/2026, sắp xếp ngày lập từ mới đến cũ.
+      <li>Liệt kê 3 sản phẩm có đơn giá cao nhất; nếu cùng giá, ưu tiên id nhỏ hơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">nhan_vien_id</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-              <tbody>
-                <tr><td>6</td><td>3</td><td>2</td><td>5000</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
-                <tr><td>5</td><td>3</td><td>1</td><td>0</td><td>87000</td><td>2026-10-03 08:30:00</td></tr>
-                <tr><td>4</td><td>2</td><td>2</td><td>0</td><td>80000</td><td>2026-10-02 14:00:00</td></tr>
-                <tr><td>3</td><td>1</td><td>1</td><td>10000</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
-                <tr><td>2</td><td>2</td><td>2</td><td>0</td><td>74000</td><td>2026-10-01 09:30:00</td></tr>
-                <tr><td>1</td><td>1</td><td>1</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê hóa đơn có giảm giá lớn hơn 0, sắp xếp giảm giá từ lớn đến nhỏ.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
-            <table>
-              <thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">nhan_vien_id</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-              <tbody>
-                <tr><td>3</td><td>1</td><td>1</td><td>10000</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
-                <tr><td>1</td><td>1</td><td>1</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-                <tr><td>6</td><td>3</td><td>2</td><td>5000</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê 3 sản phẩm có đơn giá cao nhất. Nếu cùng giá, ưu tiên id nhỏ hơn.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
-            <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
                 <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
@@ -762,44 +660,49 @@ CREATE TABLE hoa_don (
           </div>
         </details>
       </li>
-      <li>Tính tổng số sản phẩm trong danh mục và đơn giá trung bình, thấp nhất, cao nhất.
+      <li>Liệt kê mã hóa đơn, tên khách hàng và số tiền thanh toán của tất cả hóa đơn; sắp xếp theo mã hóa đơn tăng dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">thanh_toan</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Phạm Mai</td><td>90000</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>74000</td></tr>
+                <tr><td>3</td><td>Phạm Mai</td><td>175000</td></tr>
+                <tr><td>4</td><td>Võ Nam</td><td>80000</td></tr>
+                <tr><td>5</td><td>Đỗ An</td><td>87000</td></tr>
+                <tr><td>6</td><td>Đỗ An</td><td>110000</td></tr>
+                <tr><td>7</td><td>Phạm Mai</td><td>32000</td></tr>
+                <tr><td>8</td><td>Võ Nam</td><td>95000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Với các hóa đơn được giảm giá, cho biết mã hóa đơn, tên nhân viên lập hóa đơn, số tiền giảm giá và số tiền thanh toán; sắp xếp theo mã hóa đơn tăng dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">nhan_vien</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Nguyễn An</td><td>5000</td><td>90000</td></tr>
+                <tr><td>3</td><td>Nguyễn An</td><td>10000</td><td>175000</td></tr>
+                <tr><td>6</td><td>Trần Bình</td><td>5000</td><td>110000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xem các món trong hóa đơn số 1, gồm tên món, số lượng, giá bán và tiền từng món (số lượng × giá bán); giữ thứ tự các dòng trong hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8">
             <table>
-              <thead><tr><th scope="col">so_san_pham</th><th scope="col">gia_trung_binh</th><th scope="col">gia_thap_nhat</th><th scope="col">gia_cao_nhat</th></tr></thead>
-              <tbody>
-                <tr><td>6</td><td>36333.333333333336</td><td>25000</td><td>45000</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê hóa đơn gồm id hóa đơn, tên khách hàng, tên nhân viên, thanh toán và ngày lập.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
-            <table>
-              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">nhan_vien</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
-              <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>Nguyễn An</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
-                <tr><td>2</td><td>Võ Nam</td><td>Trần Bình</td><td>74000</td><td>2026-10-01 09:30:00</td></tr>
-                <tr><td>3</td><td>Phạm Mai</td><td>Nguyễn An</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
-                <tr><td>4</td><td>Võ Nam</td><td>Trần Bình</td><td>80000</td><td>2026-10-02 14:00:00</td></tr>
-                <tr><td>5</td><td>Đỗ An</td><td>Nguyễn An</td><td>87000</td><td>2026-10-03 08:30:00</td></tr>
-                <tr><td>6</td><td>Đỗ An</td><td>Trần Bình</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
-                <tr><td>7</td><td>Phạm Mai</td><td>Nguyễn An</td><td>32000</td><td>2026-11-01 09:00:00</td></tr>
-                <tr><td>8</td><td>Võ Nam</td><td>Trần Bình</td><td>95000</td><td>2026-11-02 09:00:00</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê các dòng chi tiết của hóa đơn có id = 1, gồm tên sản phẩm, số lượng, đơn giá bán và tiền dòng hàng (số lượng × đơn giá bán).
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
-            <table>
+              <caption>Kết quả</caption>
               <thead><tr><th scope="col">ten_san_pham</th><th scope="col">so_luong</th><th scope="col">don_gia</th><th scope="col">tien_dong_hang</th></tr></thead>
               <tbody>
                 <tr><td>Phin sữa đá</td><td>2</td><td>35000</td><td>70000</td></tr>
@@ -809,153 +712,224 @@ CREATE TABLE hoa_don (
           </div>
         </details>
       </li>
-      <li>Liệt kê từng hóa đơn gồm id, tổng số lượng sản phẩm, tổng tiền hàng trước giảm giá, giảm giá và thanh toán; sắp xếp thanh toán giảm dần.
+      <li>Với mỗi hóa đơn thanh toán từ 100.000 đồng trở lên, hãy cho biết khách đã mua những sản phẩm nào và mua bao nhiêu. Hiển thị mã hóa đơn, mã sản phẩm và số lượng, theo mã hóa đơn rồi mã sản phẩm tăng dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">hoa_don_id</th><th scope="col">san_pham_id</th><th scope="col">so_luong</th></tr></thead>
+              <tbody>
+                <tr><td>3</td><td>3</td><td>2</td></tr>
+                <tr><td>3</td><td>4</td><td>1</td></tr>
+                <tr><td>3</td><td>5</td><td>2</td></tr>
+                <tr><td>6</td><td>4</td><td>2</td></tr>
+                <tr><td>6</td><td>5</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê các hóa đơn của khách Phạm Mai, gồm mã hóa đơn, tên khách và số tiền thanh toán; sắp xếp số tiền thanh toán giảm dần.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
+            <table>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">thanh_toan</th></tr></thead>
+              <tbody>
+                <tr><td>3</td><td>Phạm Mai</td><td>175000</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>90000</td></tr>
+                <tr><td>7</td><td>Phạm Mai</td><td>32000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê mã hóa đơn, tên khách hàng, tên nhân viên phục vụ và số tiền thanh toán của tất cả hóa đơn; sắp xếp theo mã hóa đơn tăng dần.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">so_luong</th><th scope="col">tien_hang</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang</th><th scope="col">nhan_vien</th><th scope="col">thanh_toan</th></tr></thead>
               <tbody>
-                <tr><td>3</td><td>5</td><td>185000</td><td>10000</td><td>175000</td></tr>
-                <tr><td>6</td><td>3</td><td>115000</td><td>5000</td><td>110000</td></tr>
-                <tr><td>8</td><td>3</td><td>95000</td><td>0</td><td>95000</td></tr>
-                <tr><td>1</td><td>3</td><td>95000</td><td>5000</td><td>90000</td></tr>
-                <tr><td>5</td><td>3</td><td>87000</td><td>0</td><td>87000</td></tr>
-                <tr><td>4</td><td>2</td><td>80000</td><td>0</td><td>80000</td></tr>
-                <tr><td>2</td><td>2</td><td>74000</td><td>0</td><td>74000</td></tr>
-                <tr><td>7</td><td>1</td><td>32000</td><td>0</td><td>32000</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>Nguyễn An</td><td>90000</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>Trần Bình</td><td>74000</td></tr>
+                <tr><td>3</td><td>Phạm Mai</td><td>Nguyễn An</td><td>175000</td></tr>
+                <tr><td>4</td><td>Võ Nam</td><td>Trần Bình</td><td>80000</td></tr>
+                <tr><td>5</td><td>Đỗ An</td><td>Nguyễn An</td><td>87000</td></tr>
+                <tr><td>6</td><td>Đỗ An</td><td>Trần Bình</td><td>110000</td></tr>
+                <tr><td>7</td><td>Phạm Mai</td><td>Nguyễn An</td><td>32000</td></tr>
+                <tr><td>8</td><td>Võ Nam</td><td>Trần Bình</td><td>95000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê tổng số lượng đã bán và doanh thu tiền hàng trước giảm giá của từng sản phẩm đã bán; sắp xếp doanh thu giảm dần.
+      <li>Với các hóa đơn được giảm giá, liệt kê từng món đã mua, gồm mã hóa đơn, tên món, số lượng và tiền từng món; sắp xếp theo mã hóa đơn, rồi theo thứ tự các dòng trong hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">so_luong_ban</th><th scope="col">doanh_thu</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">hoa_don_id</th><th scope="col">ten_san_pham</th><th scope="col">so_luong</th><th scope="col">tien_dong_hang</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phin sữa đá</td><td>6</td><td>207000</td></tr>
-                <tr><td>4</td><td>Trà đào</td><td>4</td><td>180000</td></tr>
-                <tr><td>3</td><td>Trà sen vàng</td><td>3</td><td>135000</td></tr>
-                <tr><td>5</td><td>Bánh mì</td><td>5</td><td>125000</td></tr>
-                <tr><td>2</td><td>Phin đen đá</td><td>4</td><td>116000</td></tr>
+                <tr><td>1</td><td>Phin sữa đá</td><td>2</td><td>70000</td></tr>
+                <tr><td>1</td><td>Bánh mì</td><td>1</td><td>25000</td></tr>
+                <tr><td>3</td><td>Trà sen vàng</td><td>2</td><td>90000</td></tr>
+                <tr><td>3</td><td>Trà đào</td><td>1</td><td>45000</td></tr>
+                <tr><td>3</td><td>Bánh mì</td><td>2</td><td>50000</td></tr>
+                <tr><td>6</td><td>Trà đào</td><td>2</td><td>90000</td></tr>
+                <tr><td>6</td><td>Bánh mì</td><td>1</td><td>25000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê số hóa đơn và tổng tiền thanh toán theo từng ngày có phát sinh hóa đơn.
+      <li>Những hóa đơn nào có khách mua từ 2 phần của cùng một sản phẩm? Với mỗi sản phẩm đủ điều kiện, cho biết ai lập hóa đơn, mã hóa đơn, mã sản phẩm và số lượng khách mua. Sắp xếp theo mã hóa đơn tăng dần. Trong cùng một hóa đơn, xếp theo mã sản phẩm tăng dần.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13">
             <table>
-              <thead><tr><th scope="col">ngay</th><th scope="col">so_hoa_don</th><th scope="col">tong_thanh_toan</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">nhan_vien</th><th scope="col">hoa_don_id</th><th scope="col">san_pham_id</th><th scope="col">so_luong</th></tr></thead>
               <tbody>
-                <tr><td>2026-10-01</td><td>2</td><td>164000</td></tr>
-                <tr><td>2026-10-02</td><td>2</td><td>255000</td></tr>
-                <tr><td>2026-10-03</td><td>2</td><td>197000</td></tr>
-                <tr><td>2026-11-01</td><td>1</td><td>32000</td></tr>
-                <tr><td>2026-11-02</td><td>1</td><td>95000</td></tr>
+                <tr><td>Nguyễn An</td><td>1</td><td>1</td><td>2</td></tr>
+                <tr><td>Nguyễn An</td><td>3</td><td>3</td><td>2</td></tr>
+                <tr><td>Nguyễn An</td><td>3</td><td>5</td><td>2</td></tr>
+                <tr><td>Nguyễn An</td><td>5</td><td>2</td><td>3</td></tr>
+                <tr><td>Trần Bình</td><td>6</td><td>4</td><td>2</td></tr>
+                <tr><td>Trần Bình</td><td>8</td><td>1</td><td>2</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê số hóa đơn và tổng tiền thanh toán của từng nhân viên đã lập hóa đơn.
+      <li>Liệt kê các lần khách mua Phin sữa đá (mã sản phẩm 1), gồm tên khách, mã hóa đơn, số lượng và giá bán lúc mua; sắp xếp theo mã hóa đơn, rồi theo thứ tự các dòng trong hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_hoa_don</th><th scope="col">tong_thanh_toan</th></tr></thead>
+              <caption>Kết quả</caption>
+              <thead><tr><th scope="col">khach_hang</th><th scope="col">hoa_don_id</th><th scope="col">so_luong</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Nguyễn An</td><td>4</td><td>384000</td></tr>
-                <tr><td>2</td><td>Trần Bình</td><td>4</td><td>359000</td></tr>
+                <tr><td>Phạm Mai</td><td>1</td><td>2</td><td>35000</td></tr>
+                <tr><td>Võ Nam</td><td>4</td><td>1</td><td>35000</td></tr>
+                <tr><td>Phạm Mai</td><td>7</td><td>1</td><td>32000</td></tr>
+                <tr><td>Võ Nam</td><td>8</td><td>2</td><td>35000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Thống kê số hóa đơn và tổng chi tiêu (tiền thanh toán) của từng khách hàng đã mua hàng.
+      <li>Thêm sản phẩm “Bạc xỉu”, loại “Cà phê”, đơn giá 39000; để id tự tăng.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_hoa_don</th><th scope="col">tong_chi_tieu</th></tr></thead>
+              <caption>Dữ liệu sau khi thêm</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>3</td><td>297000</td></tr>
-                <tr><td>2</td><td>Võ Nam</td><td>3</td><td>249000</td></tr>
-                <tr><td>3</td><td>Đỗ An</td><td>2</td><td>197000</td></tr>
+                <tr><td>1</td><td>Phin sữa đá</td><td>Cà phê</td><td>35000</td></tr>
+                <tr><td>2</td><td>Phin đen đá</td><td>Cà phê</td><td>29000</td></tr>
+                <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>4</td><td>Trà đào</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
+                <tr><td>6</td><td>Bánh phô mai</td><td>Bánh</td><td>39000</td></tr>
+                <tr><td>7</td><td>Bạc xỉu</td><td>Cà phê</td><td>39000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Liệt kê khách hàng có ít nhất 2 hóa đơn, gồm id khách, họ tên và số hóa đơn.
+      <li>Thêm khách hàng “Nguyễn Lan”, số điện thoại “0900000005”; để id tự tăng.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_hoa_don</th></tr></thead>
+              <caption>Dữ liệu sau khi thêm</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>3</td></tr>
-                <tr><td>2</td><td>Võ Nam</td><td>3</td></tr>
-                <tr><td>3</td><td>Đỗ An</td><td>2</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>0900000001</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>0900000002</td></tr>
+                <tr><td>3</td><td>Đỗ An</td><td>0900000003</td></tr>
+                <tr><td>4</td><td>Bùi Hà</td><td>0900000004</td></tr>
+                <tr><td>5</td><td>Nguyễn Lan</td><td>0900000005</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Tìm hóa đơn có tổng số lượng sản phẩm từ 5 trở lên; hiển thị id hóa đơn và tổng số lượng.
+      <li>Cập nhật đơn giá hiện tại của Phin sữa đá (id = 1) thành 39000; giữ nguyên đơn giá bán trong các chi tiết hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17">
             <table>
-              <thead><tr><th scope="col">hoa_don_id</th><th scope="col">tong_so_luong</th></tr></thead>
-              <tbody>
-                <tr><td>3</td><td>5</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
-      </li>
-      <li>Liệt kê các sản phẩm có đơn giá cao hơn đơn giá trung bình của toàn bộ sản phẩm.
-        <details class="exercise-result">
-          <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
-            <table>
+              <caption>Dữ liệu sau khi cập nhật</caption>
               <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
               <tbody>
+                <tr><td>1</td><td>Phin sữa đá</td><td>Cà phê</td><td>39000</td></tr>
+                <tr><td>2</td><td>Phin đen đá</td><td>Cà phê</td><td>29000</td></tr>
                 <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
                 <tr><td>4</td><td>Trà đào</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
                 <tr><td>6</td><td>Bánh phô mai</td><td>Bánh</td><td>39000</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Tìm khách hàng có tổng chi tiêu cao nhất; hiển thị tất cả khách đồng hạng nếu có.
+      <li>Đổi số điện thoại của khách hàng Bùi Hà (id = 4) thành “0910000004”.
         <details class="exercise-result">
           <summary>Kết quả</summary>
-          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">tong_chi_tieu</th></tr></thead>
+              <caption>Dữ liệu sau khi cập nhật</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phạm Mai</td><td>297000</td></tr>
+                <tr><td>1</td><td>Phạm Mai</td><td>0900000001</td></tr>
+                <tr><td>2</td><td>Võ Nam</td><td>0900000002</td></tr>
+                <tr><td>3</td><td>Đỗ An</td><td>0900000003</td></tr>
+                <tr><td>4</td><td>Bùi Hà</td><td>0910000004</td></tr>
               </tbody>
             </table>
           </div>
         </details>
       </li>
-      <li>Tìm sản phẩm có tổng số lượng bán cao nhất; hiển thị id, tên sản phẩm và tổng số lượng bán. Nếu có nhiều sản phẩm đồng hạng, liệt kê tất cả.
+      <li>Xóa sản phẩm Bánh phô mai (id = 6), chưa xuất hiện trong chi tiết hóa đơn.
+        <details class="exercise-result">
+          <summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+            <table>
+              <caption>Dữ liệu sau khi xóa</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">loai</th><th scope="col">don_gia</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td>Phin sữa đá</td><td>Cà phê</td><td>35000</td></tr>
+                <tr><td>2</td><td>Phin đen đá</td><td>Cà phê</td><td>29000</td></tr>
+                <tr><td>3</td><td>Trà sen vàng</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>4</td><td>Trà đào</td><td>Trà</td><td>45000</td></tr>
+                <tr><td>5</td><td>Bánh mì</td><td>Bánh</td><td>25000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xóa hóa đơn id = 8 và toàn bộ chi tiết của hóa đơn đó. Xóa chi tiết trước rồi xóa hóa đơn.
         <details class="exercise-result">
           <summary>Kết quả</summary>
           <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20">
             <table>
-              <thead><tr><th scope="col">id</th><th scope="col">ten_san_pham</th><th scope="col">tong_so_luong</th></tr></thead>
+              <caption>Dữ liệu sau khi xóa</caption>
+              <thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">nhan_vien_id</th><th scope="col">giam_gia</th><th scope="col">thanh_toan</th><th scope="col">ngay_lap</th></tr></thead>
               <tbody>
-                <tr><td>1</td><td>Phin sữa đá</td><td>6</td></tr>
+                <tr><td>1</td><td>1</td><td>1</td><td>5000</td><td>90000</td><td>2026-10-01 08:00:00</td></tr>
+                <tr><td>2</td><td>2</td><td>2</td><td>0</td><td>74000</td><td>2026-10-01 09:30:00</td></tr>
+                <tr><td>3</td><td>1</td><td>1</td><td>10000</td><td>175000</td><td>2026-10-02 10:00:00</td></tr>
+                <tr><td>4</td><td>2</td><td>2</td><td>0</td><td>80000</td><td>2026-10-02 14:00:00</td></tr>
+                <tr><td>5</td><td>3</td><td>1</td><td>0</td><td>87000</td><td>2026-10-03 08:30:00</td></tr>
+                <tr><td>6</td><td>3</td><td>2</td><td>5000</td><td>110000</td><td>2026-10-03 16:00:00</td></tr>
+                <tr><td>7</td><td>1</td><td>1</td><td>0</td><td>32000</td><td>2026-11-01 09:00:00</td></tr>
               </tbody>
             </table>
           </div>
@@ -980,27 +954,279 @@ CREATE TABLE hoa_don (
 <li><strong>Ràng buộc:</strong> thời lượng và thứ tự là số nguyên dương; thứ tự (<code>thu_tu</code>) mặc định là 1. Một bài hát chỉ xuất hiện một lần trong cùng playlist; thứ tự không trùng trong cùng playlist. Playlist có thể chưa có bài hát.</li>
 <li><strong>Tra cứu, thống kê:</strong> tìm bài hát theo ca sĩ, thể loại; xem playlist theo thứ tự phát; thống kê thời lượng playlist và số lượt yêu thích.</li>
 </ul></section>
-<section aria-labelledby="spotify-design"><h3 id="spotify-design">2. Thiết kế cơ sở dữ liệu</h3><figure><div class="diagram-scroll" tabindex="0" role="region" aria-label="Sơ đồ sáu bảng, có thể cuộn ngang"><svg viewBox="0 0 1530 730" role="img" aria-labelledby="spotify-er-title spotify-er-desc" xmlns="http://www.w3.org/2000/svg"><title id="spotify-er-title">Cơ sở dữ liệu Spotify gồm sáu bảng</title><desc id="spotify-er-desc">Các quan hệ một nhiều theo khóa ngoại. Playlist và bài hát liên kết nhiều nhiều qua playlist_bai_hat.</desc><path d="M185 140 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="166">1</text><text x="195" y="350">N</text></g><path d="M920 95 H1160" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1138" y="85">1</text><text x="936" y="85">N</text></g><path d="M755 176 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="765" y="200">1</text><text x="765" y="350">N</text></g><path d="M350 470 H590" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="366" y="460">1</text><text x="564" y="460">N</text></g><path d="M1325 212 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1335" y="237">1</text><text x="1335" y="350">N</text></g><path d="M185 624 V690 H1325 V552" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="650">1</text><text x="1335" y="580">N</text></g><g transform="translate(20,20)"><rect width="330" height="120" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">ca_si</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738"></text><text x="60" y="108" font-size="14">ten_ca_si</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(1160,20)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">nguoi_dung</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b"></text><text x="60" y="108" font-size="14">ten_nguoi_dung</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">UQ</text><text x="60" y="144" font-size="14">email</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_dang_ky</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g><g transform="translate(590,20)"><rect width="330" height="156" rx="10" fill="white" stroke="#8c5c14"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#8c5c14">playlist</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#8c5c14">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#8c5c14"></text><text x="60" y="108" font-size="14">ten_playlist</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#8c5c14">FK</text><text x="60" y="144" font-size="14">nguoi_dung_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(20,360)"><rect width="330" height="264" rx="10" fill="white" stroke="#6a4386"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#f2eafa"/><text x="16" y="30" font-size="19" font-weight="700" fill="#6a4386">bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#6a4386">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#6a4386"></text><text x="60" y="108" font-size="14">ten_bai_hat</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#6a4386"></text><text x="60" y="144" font-size="14">thoi_luong</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#6a4386"></text><text x="60" y="180" font-size="14">ngay_phat_hanh</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="192" x2="330" y2="192" stroke="#e6ded4"/><text x="10" y="216" font-size="11" fill="#6a4386">FK</text><text x="60" y="216" font-size="14">ca_si_id</text><text x="320" y="216" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="228" x2="330" y2="228" stroke="#e6ded4"/><text x="10" y="252" font-size="11" fill="#6a4386"></text><text x="60" y="252" font-size="14">the_loai</text><text x="320" y="252" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(590,360)"><rect width="330" height="156" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">playlist_bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK, FK</text><text x="60" y="72" font-size="14">playlist_id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738">PK, FK</text><text x="60" y="108" font-size="14">bai_hat_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#426738"></text><text x="60" y="144" font-size="14">thu_tu</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(1160,360)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">yeu_thich</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b">FK</text><text x="60" y="108" font-size="14">nguoi_dung_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">FK</text><text x="60" y="144" font-size="14">bai_hat_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_yeu_thich</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g></svg></div></figure></section><section aria-labelledby="spotify-queries"><div class="section-head"><h3 id="spotify-queries">3. Bài tập truy vấn</h3><nav class="downloads" aria-label="Tải SQL cho bài tập"><a href="https://luong.github.io/code/sql">SQL Tool</a><a href="spotify-data.sql" download>SQL dữ liệu mẫu</a></nav></div><p>Dữ liệu minh họa là giả lập. Kết quả bên dưới được tính từ file SQL dữ liệu mẫu; thời lượng tính bằng giây.</p><ol><li>Liệt kê tất cả ca sĩ, sắp xếp theo id tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1"><table><thead><tr><th scope="col">id</th><th scope="col">ten_ca_si</th></tr></thead><tbody><tr><td>1</td><td>Minh Anh</td></tr><tr><td>2</td><td>The Waves</td></tr><tr><td>3</td><td>Luna</td></tr><tr><td>4</td><td>Hoàng Nam</td></tr></tbody></table></div></details></li>
-<li>Liệt kê tên và thời lượng các bài hát dài hơn 240 giây, sắp xếp thời lượng giảm dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>Chiều thu</td><td>300</td></tr><tr><td>Ocean Road</td><td>270</td></tr></tbody></table></div></details></li>
-<li>Liệt kê bài hát phát hành trong năm 2026, gồm id, tên và ngày phát hành; sắp xếp ngày phát hành tăng dần, cùng ngày thì theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">ngay_phat_hanh</th></tr></thead><tbody><tr><td>5</td><td>Moonlight</td><td>2026-03-01</td></tr><tr><td>6</td><td>Starry Night</td><td>2026-03-01</td></tr><tr><td>7</td><td>Chiều thu</td><td>2026-09-20</td></tr><tr><td>8</td><td>Silent Sky</td><td>2026-10-01</td></tr></tbody></table></div></details></li>
-<li>Liệt kê người dùng đăng ký trong tháng 10/2026, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4"><table><thead><tr><th scope="col">id</th><th scope="col">ten_nguoi_dung</th><th scope="col">email</th><th scope="col">ngay_dang_ky</th></tr></thead><tbody><tr><td>2</td><td>Trần Bình</td><td>binh@example.com</td><td>2026-10-02 09:00:00</td></tr><tr><td>3</td><td>Lê Chi</td><td>chi@example.com</td><td>2026-10-15 10:00:00</td></tr></tbody></table></div></details></li>
-<li>Liệt kê bài hát thuộc thể loại Acoustic, gồm id và tên; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th></tr></thead><tbody><tr><td>2</td><td>Nắng sân trường</td></tr><tr><td>7</td><td>Chiều thu</td></tr><tr><td>8</td><td>Silent Sky</td></tr></tbody></table></div></details></li>
-<li>Tìm 3 bài hát dài nhất, gồm id, tên và thời lượng; nếu cùng thời lượng, ưu tiên id nhỏ hơn.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>7</td><td>Chiều thu</td><td>300</td></tr><tr><td>4</td><td>Ocean Road</td><td>270</td></tr><tr><td>2</td><td>Nắng sân trường</td><td>240</td></tr></tbody></table></div></details></li>
-<li>Tính số bài hát, tổng thời lượng và thời lượng trung bình (làm tròn 2 chữ số thập phân).<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7"><table><thead><tr><th scope="col">so_bai_hat</th><th scope="col">tong_thoi_luong</th><th scope="col">thoi_luong_trung_binh</th></tr></thead><tbody><tr><td>8</td><td>1820</td><td>227.5</td></tr></tbody></table></div></details></li>
-<li>Liệt kê tên bài hát và tên ca sĩ của tất cả bài hát, theo id bài hát tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">ten_ca_si</th></tr></thead><tbody><tr><td>Bình minh</td><td>Minh Anh</td></tr><tr><td>Nắng sân trường</td><td>Minh Anh</td></tr><tr><td>Blue Sea</td><td>The Waves</td></tr><tr><td>Ocean Road</td><td>The Waves</td></tr><tr><td>Moonlight</td><td>Luna</td></tr><tr><td>Starry Night</td><td>Luna</td></tr><tr><td>Chiều thu</td><td>Minh Anh</td></tr><tr><td>Silent Sky</td><td>The Waves</td></tr></tbody></table></div></details></li>
-<li>Liệt kê bài hát thuộc thể loại Pop, gồm tên bài và thể loại; theo id bài hát.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">the_loai</th></tr></thead><tbody><tr><td>Bình minh</td><td>Pop</td></tr><tr><td>Moonlight</td><td>Pop</td></tr><tr><td>Starry Night</td><td>Pop</td></tr></tbody></table></div></details></li>
-<li>Liệt kê tất cả playlist kèm tên chủ sở hữu, sắp xếp theo id playlist.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10"><table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">ten_nguoi_dung</th></tr></thead><tbody><tr><td>1</td><td>Buổi sáng</td><td>Nguyễn An</td></tr><tr><td>2</td><td>Tập trung</td><td>Nguyễn An</td></tr><tr><td>3</td><td>Chuyến đi</td><td>Trần Bình</td></tr><tr><td>4</td><td>Thư giãn</td><td>Lê Chi</td></tr><tr><td>5</td><td>Khám phá</td><td>Phạm Dũng</td></tr></tbody></table></div></details></li>
-<li>Xem playlist id = 1, gồm thứ tự, tên bài hát và thời lượng; sắp xếp theo thứ tự phát.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11"><table><thead><tr><th scope="col">thu_tu</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>1</td><td>Bình minh</td><td>210</td></tr><tr><td>2</td><td>Moonlight</td><td>225</td></tr><tr><td>3</td><td>Starry Night</td><td>180</td></tr></tbody></table></div></details></li>
-<li>Thống kê số bài và tổng thời lượng của từng playlist, kể cả playlist rỗng (tổng bằng 0); sắp xếp theo id playlist.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12"><table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">so_bai_hat</th><th scope="col">tong_thoi_luong</th></tr></thead><tbody><tr><td>1</td><td>Buổi sáng</td><td>3</td><td>615</td></tr><tr><td>2</td><td>Tập trung</td><td>2</td><td>540</td></tr><tr><td>3</td><td>Chuyến đi</td><td>3</td><td>675</td></tr><tr><td>4</td><td>Thư giãn</td><td>2</td><td>525</td></tr><tr><td>5</td><td>Khám phá</td><td>0</td><td>0</td></tr></tbody></table></div></details></li>
-<li>Thống kê số bài hát của từng ca sĩ, kể cả ca sĩ chưa có bài; sắp xếp theo id ca sĩ.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13"><table><thead><tr><th scope="col">id</th><th scope="col">ten_ca_si</th><th scope="col">so_bai_hat</th></tr></thead><tbody><tr><td>1</td><td>Minh Anh</td><td>3</td></tr><tr><td>2</td><td>The Waves</td><td>3</td></tr><tr><td>3</td><td>Luna</td><td>2</td></tr><tr><td>4</td><td>Hoàng Nam</td><td>0</td></tr></tbody></table></div></details></li>
-<li>Thống kê số bài hát theo từng thể loại có bài hát; sắp xếp tên thể loại tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14"><table><thead><tr><th scope="col">the_loai</th><th scope="col">so_bai_hat</th></tr></thead><tbody><tr><td>Acoustic</td><td>3</td></tr><tr><td>Pop</td><td>3</td></tr><tr><td>Rock</td><td>2</td></tr></tbody></table></div></details></li>
-<li>Liệt kê các bài người dùng id = 1 đã yêu thích, gồm tên bài và thời điểm yêu thích; theo thời điểm tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15"><table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">ngay_yeu_thich</th></tr></thead><tbody><tr><td>Bình minh</td><td>2026-10-01 08:00:00</td></tr><tr><td>Moonlight</td><td>2026-10-02 09:00:00</td></tr></tbody></table></div></details></li>
-<li>Thống kê số lượt yêu thích của mọi bài hát, kể cả bài chưa được yêu thích; giảm dần theo số lượt, cùng số lượt thì theo id bài hát.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">so_luot_yeu_thich</th></tr></thead><tbody><tr><td>1</td><td>Bình minh</td><td>2</td></tr><tr><td>5</td><td>Moonlight</td><td>2</td></tr><tr><td>3</td><td>Blue Sea</td><td>1</td></tr><tr><td>7</td><td>Chiều thu</td><td>1</td></tr><tr><td>2</td><td>Nắng sân trường</td><td>0</td></tr><tr><td>4</td><td>Ocean Road</td><td>0</td></tr><tr><td>6</td><td>Starry Night</td><td>0</td></tr><tr><td>8</td><td>Silent Sky</td><td>0</td></tr></tbody></table></div></details></li>
-<li>Tìm người dùng có ít nhất 2 playlist, gồm id, tên và số playlist; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17"><table><thead><tr><th scope="col">id</th><th scope="col">ten_nguoi_dung</th><th scope="col">so_playlist</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>2</td></tr></tbody></table></div></details></li>
-<li>Tìm các bài hát chưa nằm trong playlist nào, gồm id và tên; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th></tr></thead><tbody><tr><td>8</td><td>Silent Sky</td></tr></tbody></table></div></details></li>
-<li>Tìm bài hát dài hơn thời lượng trung bình của mọi bài hát, gồm id, tên và thời lượng; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead><tbody><tr><td>2</td><td>Nắng sân trường</td><td>240</td></tr><tr><td>4</td><td>Ocean Road</td><td>270</td></tr><tr><td>7</td><td>Chiều thu</td><td>300</td></tr></tbody></table></div></details></li>
-<li>Tìm bài hát có nhiều lượt yêu thích nhất, hiển thị mọi bài đồng hạng, gồm id, tên và số lượt; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20"><table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">so_luot_yeu_thich</th></tr></thead><tbody><tr><td>1</td><td>Bình minh</td><td>2</td></tr><tr><td>5</td><td>Moonlight</td><td>2</td></tr></tbody></table></div></details></li>
-</ol></section>
+<section aria-labelledby="spotify-design"><h3 id="spotify-design">2. Thiết kế cơ sở dữ liệu</h3><figure><div class="diagram-scroll" tabindex="0" role="region" aria-label="Sơ đồ sáu bảng, có thể cuộn ngang"><svg viewBox="0 0 1530 730" role="img" aria-labelledby="spotify-er-title spotify-er-desc" xmlns="http://www.w3.org/2000/svg"><title id="spotify-er-title">Cơ sở dữ liệu Spotify gồm sáu bảng</title><desc id="spotify-er-desc">Các quan hệ một nhiều theo khóa ngoại. Playlist và bài hát liên kết nhiều nhiều qua playlist_bai_hat.</desc><path d="M185 140 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="166">1</text><text x="195" y="350">N</text></g><path d="M920 95 H1160" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1138" y="85">1</text><text x="936" y="85">N</text></g><path d="M755 176 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="765" y="200">1</text><text x="765" y="350">N</text></g><path d="M350 470 H590" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="366" y="460">1</text><text x="564" y="460">N</text></g><path d="M1325 212 V360" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="1335" y="237">1</text><text x="1335" y="350">N</text></g><path d="M185 624 V690 H1325 V552" fill="none" stroke="#75877b" stroke-width="2"/><g font-size="16" fill="#526557"><text x="195" y="650">1</text><text x="1335" y="580">N</text></g><g transform="translate(20,20)"><rect width="330" height="120" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">ca_si</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738"></text><text x="60" y="108" font-size="14">ten_ca_si</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(1160,20)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">nguoi_dung</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b"></text><text x="60" y="108" font-size="14">ten_nguoi_dung</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">UQ</text><text x="60" y="144" font-size="14">email</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_dang_ky</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g><g transform="translate(590,20)"><rect width="330" height="156" rx="10" fill="white" stroke="#8c5c14"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#8c5c14">playlist</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#8c5c14">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#8c5c14"></text><text x="60" y="108" font-size="14">ten_playlist</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#8c5c14">FK</text><text x="60" y="144" font-size="14">nguoi_dung_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(20,360)"><rect width="330" height="264" rx="10" fill="white" stroke="#6a4386"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#f2eafa"/><text x="16" y="30" font-size="19" font-weight="700" fill="#6a4386">bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#6a4386">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#6a4386"></text><text x="60" y="108" font-size="14">ten_bai_hat</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(200)</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#6a4386"></text><text x="60" y="144" font-size="14">thoi_luong</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#6a4386"></text><text x="60" y="180" font-size="14">ngay_phat_hanh</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="192" x2="330" y2="192" stroke="#e6ded4"/><text x="10" y="216" font-size="11" fill="#6a4386">FK</text><text x="60" y="216" font-size="14">ca_si_id</text><text x="320" y="216" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="228" x2="330" y2="228" stroke="#e6ded4"/><text x="10" y="252" font-size="11" fill="#6a4386"></text><text x="60" y="252" font-size="14">the_loai</text><text x="320" y="252" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(590,360)"><rect width="330" height="156" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">playlist_bai_hat</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#426738">PK, FK</text><text x="60" y="72" font-size="14">playlist_id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#426738">PK, FK</text><text x="60" y="108" font-size="14">bai_hat_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#426738"></text><text x="60" y="144" font-size="14">thu_tu</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(1160,360)"><rect width="330" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H320 Q330 0 330 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">yeu_thich</text><line x1="0" y1="48" x2="330" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="11" fill="#28567b">PK</text><text x="60" y="72" font-size="14">id</text><text x="320" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="330" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="11" fill="#28567b">FK</text><text x="60" y="108" font-size="14">nguoi_dung_id</text><text x="320" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="330" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="11" fill="#28567b">FK</text><text x="60" y="144" font-size="14">bai_hat_id</text><text x="320" y="144" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="156" x2="330" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="11" fill="#28567b"></text><text x="60" y="180" font-size="14">ngay_yeu_thich</text><text x="320" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATETIME</text></g></svg></div></figure></section><section aria-labelledby="spotify-queries"><div class="section-head"><h3 id="spotify-queries">3. Bài tập truy vấn</h3><nav class="downloads" aria-label="Tải SQL cho bài tập"><a href="https://luong.github.io/code/sql">SQL Tool</a><a href="spotify-data.sql" download>SQL dữ liệu mẫu</a></nav></div><p>Dữ liệu minh họa là giả lập. Kết quả bên dưới được tính từ file SQL dữ liệu mẫu; thời lượng tính bằng giây.</p><ol>
+      <li>Liệt kê tên các ca sĩ theo mã ca sĩ tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1">
+            <table><thead><tr><th scope="col">ten_ca_si</th></tr></thead>
+              <tbody>
+          <tr><td>Minh Anh</td></tr>
+          <tr><td>The Waves</td></tr>
+          <tr><td>Luna</td></tr>
+          <tr><td>Hoàng Nam</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Những bài hát nào dài hơn 240 giây? Hiển thị tên và thời lượng, bài dài nhất trước.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>Chiều thu</td><td>300</td></tr>
+          <tr><td>Ocean Road</td><td>270</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê tên các bài nhạc Pop theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3">
+            <table><thead><tr><th scope="col">ten_bai_hat</th></tr></thead>
+              <tbody>
+          <tr><td>Bình minh</td></tr>
+          <tr><td>Moonlight</td></tr>
+          <tr><td>Starry Night</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm tên và email của người dùng có họ Nguyễn.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4">
+            <table><thead><tr><th scope="col">ten_nguoi_dung</th><th scope="col">email</th></tr></thead>
+              <tbody>
+          <tr><td>Nguyễn An</td><td>an@example.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm ba bài hát ngắn nhất. Hiển thị tên và thời lượng, từ ngắn đến dài.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>Starry Night</td><td>180</td></tr>
+          <tr><td>Blue Sea</td><td>195</td></tr>
+          <tr><td>Silent Sky</td><td>200</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Ai trình bày từng bài hát? Liệt kê tên bài và tên ca sĩ theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">ten_ca_si</th></tr></thead>
+              <tbody>
+          <tr><td>Bình minh</td><td>Minh Anh</td></tr>
+          <tr><td>Nắng sân trường</td><td>Minh Anh</td></tr>
+          <tr><td>Blue Sea</td><td>The Waves</td></tr>
+          <tr><td>Ocean Road</td><td>The Waves</td></tr>
+          <tr><td>Moonlight</td><td>Luna</td></tr>
+          <tr><td>Starry Night</td><td>Luna</td></tr>
+          <tr><td>Chiều thu</td><td>Minh Anh</td></tr>
+          <tr><td>Silent Sky</td><td>The Waves</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Mỗi playlist do ai tạo? Liệt kê tên playlist và tên chủ sở hữu theo mã playlist tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
+            <table><thead><tr><th scope="col">ten_playlist</th><th scope="col">ten_nguoi_dung</th></tr></thead>
+              <tbody>
+          <tr><td>Buổi sáng</td><td>Nguyễn An</td></tr>
+          <tr><td>Tập trung</td><td>Nguyễn An</td></tr>
+          <tr><td>Chuyến đi</td><td>Trần Bình</td></tr>
+          <tr><td>Thư giãn</td><td>Lê Chi</td></tr>
+          <tr><td>Khám phá</td><td>Phạm Dũng</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Người dùng số 1 đã yêu thích những bài nào? Liệt kê mã và tên bài theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Bình minh</td></tr>
+          <tr><td>5</td><td>Moonlight</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Playlist số 2 phát những bài nào? Liệt kê vị trí và tên bài theo thứ tự phát.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
+            <table><thead><tr><th scope="col">thu_tu</th><th scope="col">ten_bai_hat</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Nắng sân trường</td></tr>
+          <tr><td>2</td><td>Chiều thu</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Ca sĩ Luna trình bày những bài nào? Liệt kê tên và thời lượng, từ ngắn đến dài.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>Starry Night</td><td>180</td></tr>
+          <tr><td>Moonlight</td><td>225</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Playlist “Buổi sáng” có những bài nào? Liệt kê vị trí, tên bài và thời lượng theo thứ tự phát.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11">
+            <table><thead><tr><th scope="col">thu_tu</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Bình minh</td><td>210</td></tr>
+          <tr><td>2</td><td>Moonlight</td><td>225</td></tr>
+          <tr><td>3</td><td>Starry Night</td><td>180</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Những ai đã yêu thích bài “Moonlight”? Liệt kê tên và email theo mã người dùng tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12">
+            <table><thead><tr><th scope="col">ten_nguoi_dung</th><th scope="col">email</th></tr></thead>
+              <tbody>
+          <tr><td>Nguyễn An</td><td>an@example.com</td></tr>
+          <tr><td>Lê Chi</td><td>chi@example.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Nguyễn An đã yêu thích những bài nào? Liệt kê tên bài và thể loại theo mã bài tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13">
+            <table><thead><tr><th scope="col">ten_bai_hat</th><th scope="col">the_loai</th></tr></thead>
+              <tbody>
+          <tr><td>Bình minh</td><td>Pop</td></tr>
+          <tr><td>Moonlight</td><td>Pop</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Bài “Bình minh” nằm trong những playlist nào? Liệt kê tên playlist và vị trí phát của bài, theo mã playlist tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14">
+            <table><thead><tr><th scope="col">ten_playlist</th><th scope="col">thu_tu</th></tr></thead>
+              <tbody>
+          <tr><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>Chuyến đi</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Thêm ca sĩ “Hạ Vy”, để hệ thống tự cấp mã.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_ca_si</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Minh Anh</td></tr>
+          <tr><td>2</td><td>The Waves</td></tr>
+          <tr><td>3</td><td>Luna</td></tr>
+          <tr><td>4</td><td>Hoàng Nam</td></tr>
+          <tr><td>5</td><td>Hạ Vy</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tạo playlist “Nhạc học bài” cho Nguyễn An (mã 1), để hệ thống tự cấp mã playlist.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">nguoi_dung_id</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>2</td><td>Tập trung</td><td>1</td></tr>
+          <tr><td>3</td><td>Chuyến đi</td><td>2</td></tr>
+          <tr><td>4</td><td>Thư giãn</td><td>3</td></tr>
+          <tr><td>5</td><td>Khám phá</td><td>4</td></tr>
+          <tr><td>6</td><td>Nhạc học bài</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Đổi tên playlist số 3 thành “Đi xa”.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">nguoi_dung_id</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>2</td><td>Tập trung</td><td>1</td></tr>
+          <tr><td>3</td><td>Đi xa</td><td>2</td></tr>
+          <tr><td>4</td><td>Thư giãn</td><td>3</td></tr>
+          <tr><td>5</td><td>Khám phá</td><td>4</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Sửa thời lượng bài “Silent Sky” (mã 8) thành 205 giây.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_bai_hat</th><th scope="col">thoi_luong</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Bình minh</td><td>210</td></tr>
+          <tr><td>2</td><td>Nắng sân trường</td><td>240</td></tr>
+          <tr><td>3</td><td>Blue Sea</td><td>195</td></tr>
+          <tr><td>4</td><td>Ocean Road</td><td>270</td></tr>
+          <tr><td>5</td><td>Moonlight</td><td>225</td></tr>
+          <tr><td>6</td><td>Starry Night</td><td>180</td></tr>
+          <tr><td>7</td><td>Chiều thu</td><td>300</td></tr>
+          <tr><td>8</td><td>Silent Sky</td><td>205</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Bỏ bài “Starry Night” (mã 6) khỏi playlist “Buổi sáng” (mã 1).
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+            <table><thead><tr><th scope="col">playlist_id</th><th scope="col">bai_hat_id</th><th scope="col">thu_tu</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>1</td><td>1</td></tr>
+          <tr><td>1</td><td>5</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xóa playlist rỗng “Khám phá” (mã 5).
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_playlist</th><th scope="col">nguoi_dung_id</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Buổi sáng</td><td>1</td></tr>
+          <tr><td>2</td><td>Tập trung</td><td>1</td></tr>
+          <tr><td>3</td><td>Chuyến đi</td><td>2</td></tr>
+          <tr><td>4</td><td>Thư giãn</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+    </ol></section>
   </section>
 
   <section class="chapter sql-practice" aria-labelledby="luyen-tap-3">
@@ -1022,27 +1248,268 @@ CREATE TABLE hoa_don (
 <g fill="#6b635d" font-size="16" font-weight="700"><text x="350" y="82">1</text><text x="600" y="82">N</text><text x="810" y="239">1</text><text x="640" y="416">N</text><text x="350" y="458">1</text><text x="635" y="458">N</text></g>
 <g transform="translate(20,20)"><rect width="320" height="156" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H310 Q320 0 320 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" fill="#426738" font-size="19" font-weight="700">loai_phong</text><line x1="0" y1="48" x2="320" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="12" fill="#426738">PK</text><text x="40" y="72" font-size="14">id</text><text x="310" y="72" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(10)</text><line x1="0" y1="84" x2="320" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="12" fill="#426738"></text><text x="40" y="108" font-size="14">ten_phong</text><text x="310" y="108" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(100)</text><line x1="0" y1="120" x2="320" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="12" fill="#426738"></text><text x="40" y="144" font-size="14">gia_phong</text><text x="310" y="144" text-anchor="end" fill="#6b635d" font-size="12">INTEGER</text></g><g transform="translate(640,20)"><rect width="320" height="192" rx="10" fill="white" stroke="#8c5c14"/><path d="M10 0 H310 Q320 0 320 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" fill="#8c5c14" font-size="19" font-weight="700">phong</text><line x1="0" y1="48" x2="320" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="12" fill="#8c5c14">PK</text><text x="40" y="72" font-size="14">id</text><text x="310" y="72" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(10)</text><line x1="0" y1="84" x2="320" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="12" fill="#8c5c14">FK</text><text x="40" y="108" font-size="14">loai_phong_id</text><text x="310" y="108" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(10)</text><line x1="0" y1="120" x2="320" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="12" fill="#8c5c14"></text><text x="40" y="144" font-size="14">tang</text><text x="310" y="144" text-anchor="end" fill="#6b635d" font-size="12">INTEGER</text><line x1="0" y1="156" x2="320" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="12" fill="#8c5c14"></text><text x="40" y="180" font-size="14">trang_thai</text><text x="310" y="180" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(20)</text></g><g transform="translate(20,360)"><rect width="320" height="156" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H310 Q320 0 320 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" fill="#28567b" font-size="19" font-weight="700">khach_hang</text><line x1="0" y1="48" x2="320" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="12" fill="#28567b">PK</text><text x="40" y="72" font-size="14">cccd</text><text x="310" y="72" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(12)</text><line x1="0" y1="84" x2="320" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="12" fill="#28567b"></text><text x="40" y="108" font-size="14">ho_ten</text><text x="310" y="108" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(100)</text><line x1="0" y1="120" x2="320" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="12" fill="#28567b">UQ</text><text x="40" y="144" font-size="14">so_dien_thoai</text><text x="310" y="144" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(15)</text></g><g transform="translate(680,320)"><rect width="320" height="300" rx="10" fill="white" stroke="#6a4386"/><path d="M10 0 H310 Q320 0 320 10 V48 H0 V10 Q0 0 10 0" fill="#f2eafa"/><text x="16" y="30" fill="#6a4386" font-size="19" font-weight="700">thue_phong</text><line x1="0" y1="48" x2="320" y2="48" stroke="#e6ded4"/><text x="10" y="72" font-size="12" fill="#6a4386">PK</text><text x="40" y="72" font-size="14">id</text><text x="310" y="72" text-anchor="end" fill="#6b635d" font-size="12">INTEGER</text><line x1="0" y1="84" x2="320" y2="84" stroke="#e6ded4"/><text x="10" y="108" font-size="12" fill="#6a4386">FK</text><text x="40" y="108" font-size="14">phong_id</text><text x="310" y="108" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(10)</text><line x1="0" y1="120" x2="320" y2="120" stroke="#e6ded4"/><text x="10" y="144" font-size="12" fill="#6a4386">FK</text><text x="40" y="144" font-size="14">cccd</text><text x="310" y="144" text-anchor="end" fill="#6b635d" font-size="12">VARCHAR(12)</text><line x1="0" y1="156" x2="320" y2="156" stroke="#e6ded4"/><text x="10" y="180" font-size="12" fill="#6a4386"></text><text x="40" y="180" font-size="14">ngay_nhan</text><text x="310" y="180" text-anchor="end" fill="#6b635d" font-size="12">DATE</text><line x1="0" y1="192" x2="320" y2="192" stroke="#e6ded4"/><text x="10" y="216" font-size="12" fill="#6a4386"></text><text x="40" y="216" font-size="14">ngay_tra</text><text x="310" y="216" text-anchor="end" fill="#6b635d" font-size="12">DATE</text><line x1="0" y1="228" x2="320" y2="228" stroke="#e6ded4"/><text x="10" y="252" font-size="12" fill="#6a4386"></text><text x="40" y="252" font-size="14">gia_phong</text><text x="310" y="252" text-anchor="end" fill="#6b635d" font-size="12">INTEGER</text><line x1="0" y1="264" x2="320" y2="264" stroke="#e6ded4"/><text x="10" y="288" font-size="12" fill="#6a4386"></text><text x="40" y="288" font-size="14">tong_tien</text><text x="310" y="288" text-anchor="end" fill="#6b635d" font-size="12">INTEGER</text></g></svg></div></figure></section>
 <section aria-labelledby="hotel-queries"><div class="section-head"><h3 id="hotel-queries">3. Bài tập truy vấn</h3><nav class="downloads" aria-label="Tải SQL cho bài tập"><a href="https://luong.github.io/code/sql">SQL Tool</a><a href="hotel-data.sql" download>SQL dữ liệu mẫu</a></nav></div><ol>
-<li>Liệt kê tất cả loại phòng, sắp xếp giá thuê theo ngày tăng dần, cùng giá thì theo mã loại.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1"><table><thead><tr><th scope="col">id</th><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead><tbody><tr><td>single</td><td>Phòng đơn</td><td>400000</td></tr><tr><td>double</td><td>Phòng đôi</td><td>700000</td></tr><tr><td>family</td><td>Phòng gia đình</td><td>1200000</td></tr></tbody></table></div></details></li>
-<li>Liệt kê số phòng, tầng và trạng thái các phòng ở tầng 1, sắp xếp theo số phòng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2"><table><thead><tr><th scope="col">id</th><th scope="col">tang</th><th scope="col">trang_thai</th></tr></thead><tbody><tr><td>101</td><td>1</td><td>Trống</td></tr><tr><td>102</td><td>1</td><td>Đang thuê</td></tr><tr><td>103</td><td>1</td><td>Trống</td></tr><tr><td>104</td><td>1</td><td>Trống</td></tr></tbody></table></div></details></li>
-<li>Liệt kê các phòng có trạng thái “Trống”, sắp xếp theo số phòng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3"><table><thead><tr><th scope="col">id</th><th scope="col">loai_phong_id</th><th scope="col">tang</th><th scope="col">trang_thai</th></tr></thead><tbody><tr><td>101</td><td>single</td><td>1</td><td>Trống</td></tr><tr><td>103</td><td>single</td><td>1</td><td>Trống</td></tr><tr><td>104</td><td>single</td><td>1</td><td>Trống</td></tr><tr><td>201</td><td>double</td><td>2</td><td>Trống</td></tr><tr><td>203</td><td>double</td><td>2</td><td>Trống</td></tr><tr><td>302</td><td>family</td><td>3</td><td>Trống</td></tr><tr><td>305</td><td>family</td><td>3</td><td>Trống</td></tr></tbody></table></div></details></li>
-<li>Liệt kê tên và giá các loại phòng có giá thuê theo ngày từ 700000 đồng trở lên, sắp xếp theo mã loại.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4"><table><thead><tr><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead><tbody><tr><td>Phòng đôi</td><td>700000</td></tr><tr><td>Phòng gia đình</td><td>1200000</td></tr></tbody></table></div></details></li>
-<li>Tìm khách hàng có họ tên chứa “An”, sắp xếp theo CCCD.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5"><table><thead><tr><th scope="col">cccd</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead><tbody><tr><td>001000000001</td><td>Nguyễn An</td><td>0900000001</td></tr></tbody></table></div></details></li>
-<li>Liệt kê các lượt nhận phòng trong tháng 10/2026, sắp xếp ngày nhận giảm dần, cùng ngày thì theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6"><table><thead><tr><th scope="col">id</th><th scope="col">phong_id</th><th scope="col">cccd</th><th scope="col">ngay_nhan</th><th scope="col">ngay_tra</th><th scope="col">gia_phong</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>7</td><td>103</td><td>001000000004</td><td>2026-10-20</td><td>2026-10-22</td><td>400000</td><td>800000</td></tr><tr><td>4</td><td>301</td><td>001000000003</td><td>2026-10-15</td><td>2026-10-18</td><td>1100000</td><td>3300000</td></tr><tr><td>3</td><td>201</td><td>001000000001</td><td>2026-10-10</td><td>2026-10-12</td><td>700000</td><td>1400000</td></tr><tr><td>2</td><td>101</td><td>001000000002</td><td>2026-10-03</td><td>2026-10-06</td><td>400000</td><td>1200000</td></tr><tr><td>1</td><td>101</td><td>001000000001</td><td>2026-10-01</td><td>2026-10-03</td><td>400000</td><td>800000</td></tr></tbody></table></div></details></li>
-<li>Liệt kê 2 loại phòng có giá cao nhất; nếu cùng giá, ưu tiên mã loại nhỏ hơn.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7"><table><thead><tr><th scope="col">id</th><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead><tbody><tr><td>family</td><td>Phòng gia đình</td><td>1200000</td></tr><tr><td>double</td><td>Phòng đôi</td><td>700000</td></tr></tbody></table></div></details></li>
-<li>Thống kê tổng số phòng và tổng số loại phòng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8"><table><thead><tr><th scope="col">so_phong</th><th scope="col">so_loai</th></tr></thead><tbody><tr><td>10</td><td>3</td></tr></tbody></table></div></details></li>
-<li>Liệt kê số phòng, tên loại, tầng, giá thuê hiện tại và trạng thái, sắp xếp theo số phòng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9"><table><thead><tr><th scope="col">id</th><th scope="col">ten_phong</th><th scope="col">tang</th><th scope="col">gia_phong</th><th scope="col">trang_thai</th></tr></thead><tbody><tr><td>101</td><td>Phòng đơn</td><td>1</td><td>400000</td><td>Trống</td></tr><tr><td>102</td><td>Phòng đơn</td><td>1</td><td>400000</td><td>Đang thuê</td></tr><tr><td>103</td><td>Phòng đơn</td><td>1</td><td>400000</td><td>Trống</td></tr><tr><td>104</td><td>Phòng đơn</td><td>1</td><td>400000</td><td>Trống</td></tr><tr><td>201</td><td>Phòng đôi</td><td>2</td><td>700000</td><td>Trống</td></tr><tr><td>202</td><td>Phòng đôi</td><td>2</td><td>700000</td><td>Đang bảo trì</td></tr><tr><td>203</td><td>Phòng đôi</td><td>2</td><td>700000</td><td>Trống</td></tr><tr><td>301</td><td>Phòng gia đình</td><td>3</td><td>1200000</td><td>Đang thuê</td></tr><tr><td>302</td><td>Phòng gia đình</td><td>3</td><td>1200000</td><td>Trống</td></tr><tr><td>305</td><td>Phòng gia đình</td><td>3</td><td>1200000</td><td>Trống</td></tr></tbody></table></div></details></li>
-<li>Liệt kê id lượt thuê, tên khách, số phòng, ngày nhận, ngày trả và tổng tiền, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10"><table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">phong_id</th><th scope="col">ngay_nhan</th><th scope="col">ngay_tra</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>101</td><td>2026-10-01</td><td>2026-10-03</td><td>800000</td></tr><tr><td>2</td><td>Trần Bình</td><td>101</td><td>2026-10-03</td><td>2026-10-06</td><td>1200000</td></tr><tr><td>3</td><td>Nguyễn An</td><td>201</td><td>2026-10-10</td><td>2026-10-12</td><td>1400000</td></tr><tr><td>4</td><td>Lê Chi</td><td>301</td><td>2026-10-15</td><td>2026-10-18</td><td>3300000</td></tr><tr><td>5</td><td>Trần Bình</td><td>102</td><td>2026-11-25</td><td>2026-11-28</td><td>1200000</td></tr><tr><td>6</td><td>Lê Chi</td><td>301</td><td>2026-11-26</td><td>2026-11-29</td><td>3600000</td></tr><tr><td>7</td><td>Phạm Mai</td><td>103</td><td>2026-10-20</td><td>2026-10-22</td><td>800000</td></tr><tr><td>8</td><td>Nguyễn An</td><td>203</td><td>2026-11-10</td><td>2026-11-13</td><td>2100000</td></tr><tr><td>9</td><td>Phạm Mai</td><td>302</td><td>2026-11-15</td><td>2026-11-18</td><td>3600000</td></tr></tbody></table></div></details></li>
-<li>Tính số ngày thuê và tổng tiền của từng lượt thuê, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11"><table><thead><tr><th scope="col">id</th><th scope="col">so_ngay</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>1</td><td>2</td><td>800000</td></tr><tr><td>2</td><td>3</td><td>1200000</td></tr><tr><td>3</td><td>2</td><td>1400000</td></tr><tr><td>4</td><td>3</td><td>3300000</td></tr><tr><td>5</td><td>3</td><td>1200000</td></tr><tr><td>6</td><td>3</td><td>3600000</td></tr><tr><td>7</td><td>2</td><td>800000</td></tr><tr><td>8</td><td>3</td><td>2100000</td></tr><tr><td>9</td><td>3</td><td>3600000</td></tr></tbody></table></div></details></li>
-<li>Thống kê số phòng của từng loại, kể cả loại chưa có phòng, sắp xếp theo mã loại.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12"><table><thead><tr><th scope="col">id</th><th scope="col">ten_phong</th><th scope="col">so_phong</th></tr></thead><tbody><tr><td>double</td><td>Phòng đôi</td><td>3</td></tr><tr><td>family</td><td>Phòng gia đình</td><td>3</td></tr><tr><td>single</td><td>Phòng đơn</td><td>4</td></tr></tbody></table></div></details></li>
-<li>Thống kê số lượt thuê và tổng tiền của từng khách, kể cả khách chưa thuê, sắp xếp theo CCCD.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13"><table><thead><tr><th scope="col">cccd</th><th scope="col">ho_ten</th><th scope="col">so_luot</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>001000000001</td><td>Nguyễn An</td><td>3</td><td>4300000</td></tr><tr><td>001000000002</td><td>Trần Bình</td><td>2</td><td>2400000</td></tr><tr><td>001000000003</td><td>Lê Chi</td><td>2</td><td>6900000</td></tr><tr><td>001000000004</td><td>Phạm Mai</td><td>2</td><td>4400000</td></tr></tbody></table></div></details></li>
-<li>Thống kê tổng số ngày thuê và tổng tiền theo từng phòng đã được thuê, sắp xếp theo số phòng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14"><table><thead><tr><th scope="col">phong_id</th><th scope="col">so_ngay</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>101</td><td>5</td><td>2000000</td></tr><tr><td>102</td><td>3</td><td>1200000</td></tr><tr><td>103</td><td>2</td><td>800000</td></tr><tr><td>201</td><td>2</td><td>1400000</td></tr><tr><td>203</td><td>3</td><td>2100000</td></tr><tr><td>301</td><td>6</td><td>6900000</td></tr><tr><td>302</td><td>3</td><td>3600000</td></tr></tbody></table></div></details></li>
-<li>Thống kê số lượt và tổng tiền theo tháng nhận phòng (không phải tháng thu tiền), sắp xếp theo tháng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15"><table><thead><tr><th scope="col">thang</th><th scope="col">so_luot</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>2026-10</td><td>5</td><td>7500000</td></tr><tr><td>2026-11</td><td>4</td><td>10500000</td></tr></tbody></table></div></details></li>
-<li>Liệt kê CCCD, họ tên và số lượt thuê của khách đã thuê ít nhất 2 lần, sắp xếp theo CCCD.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16"><table><thead><tr><th scope="col">cccd</th><th scope="col">ho_ten</th><th scope="col">so_luot</th></tr></thead><tbody><tr><td>001000000001</td><td>Nguyễn An</td><td>3</td></tr><tr><td>001000000002</td><td>Trần Bình</td><td>2</td></tr><tr><td>001000000003</td><td>Lê Chi</td><td>2</td></tr><tr><td>001000000004</td><td>Phạm Mai</td><td>2</td></tr></tbody></table></div></details></li>
-<li>Tìm các phòng chưa từng được thuê, sắp xếp theo số phòng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17"><table><thead><tr><th scope="col">id</th><th scope="col">loai_phong_id</th><th scope="col">tang</th><th scope="col">trang_thai</th></tr></thead><tbody><tr><td>104</td><td>single</td><td>1</td><td>Trống</td></tr><tr><td>202</td><td>double</td><td>2</td><td>Đang bảo trì</td></tr><tr><td>305</td><td>family</td><td>3</td><td>Trống</td></tr></tbody></table></div></details></li>
-<li>Tìm khách có tổng tiền thuê cao nhất, liệt kê tất cả người đồng hạng, sắp xếp theo CCCD.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18"><table><thead><tr><th scope="col">cccd</th><th scope="col">ho_ten</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>001000000003</td><td>Lê Chi</td><td>6900000</td></tr></tbody></table></div></details></li>
-<li>Tìm phòng không bảo trì và không có lượt thuê giao với khoảng từ 2026-10-03 đến trước 2026-10-05, sắp xếp theo số phòng. Dùng lịch thuê, không lọc trạng thái “Đang thuê” hiện tại.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19"><table><thead><tr><th scope="col">id</th></tr></thead><tbody><tr><td>102</td></tr><tr><td>103</td></tr><tr><td>104</td></tr><tr><td>201</td></tr><tr><td>203</td></tr><tr><td>301</td></tr><tr><td>302</td></tr><tr><td>305</td></tr></tbody></table></div></details></li>
-<li>Tìm lượt thuê có giá theo ngày tại thời điểm thuê khác giá hiện tại của loại phòng, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20"><table><thead><tr><th scope="col">id</th><th scope="col">phong_id</th><th scope="col">gia_khi_thue</th><th scope="col">gia_hien_tai</th></tr></thead><tbody><tr><td>4</td><td>301</td><td>1100000</td><td>1200000</td></tr></tbody></table></div></details></li>
-</ol></section>
+      <li>Liệt kê tên loại phòng và giá thuê một ngày, từ rẻ đến đắt.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1">
+            <table><thead><tr><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead>
+              <tbody>
+          <tr><td>Phòng đơn</td><td>400000</td></tr>
+          <tr><td>Phòng đôi</td><td>700000</td></tr>
+          <tr><td>Phòng gia đình</td><td>1200000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Những phòng nào ở tầng 1? Liệt kê số phòng và trạng thái theo số phòng tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2">
+            <table><thead><tr><th scope="col">id</th><th scope="col">trang_thai</th></tr></thead>
+              <tbody>
+          <tr><td>101</td><td>Trống</td></tr>
+          <tr><td>102</td><td>Đang thuê</td></tr>
+          <tr><td>103</td><td>Trống</td></tr>
+          <tr><td>104</td><td>Trống</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê số phòng và tầng của các phòng trống, theo số phòng tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3">
+            <table><thead><tr><th scope="col">id</th><th scope="col">tang</th></tr></thead>
+              <tbody>
+          <tr><td>101</td><td>1</td></tr>
+          <tr><td>103</td><td>1</td></tr>
+          <tr><td>104</td><td>1</td></tr>
+          <tr><td>201</td><td>2</td></tr>
+          <tr><td>203</td><td>2</td></tr>
+          <tr><td>302</td><td>3</td></tr>
+          <tr><td>305</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm họ tên và số điện thoại của khách có tên chứa “An”.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4">
+            <table><thead><tr><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
+              <tbody>
+          <tr><td>Nguyễn An</td><td>0900000001</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm hai loại phòng có giá thuê cao nhất. Hiển thị tên loại và giá, từ cao đến thấp.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5">
+            <table><thead><tr><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead>
+              <tbody>
+          <tr><td>Phòng gia đình</td><td>1200000</td></tr>
+          <tr><td>Phòng đôi</td><td>700000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Mỗi phòng thuộc loại nào? Liệt kê số phòng, tên loại và giá thuê hiện tại theo số phòng tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
+            <table><thead><tr><th scope="col">so_phong</th><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead>
+              <tbody>
+          <tr><td>101</td><td>Phòng đơn</td><td>400000</td></tr>
+          <tr><td>102</td><td>Phòng đơn</td><td>400000</td></tr>
+          <tr><td>103</td><td>Phòng đơn</td><td>400000</td></tr>
+          <tr><td>104</td><td>Phòng đơn</td><td>400000</td></tr>
+          <tr><td>201</td><td>Phòng đôi</td><td>700000</td></tr>
+          <tr><td>202</td><td>Phòng đôi</td><td>700000</td></tr>
+          <tr><td>203</td><td>Phòng đôi</td><td>700000</td></tr>
+          <tr><td>301</td><td>Phòng gia đình</td><td>1200000</td></tr>
+          <tr><td>302</td><td>Phòng gia đình</td><td>1200000</td></tr>
+          <tr><td>305</td><td>Phòng gia đình</td><td>1200000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Ai đã thuê phòng 101? Liệt kê mã lượt thuê, tên khách và số tiền của lượt thuê theo mã lượt thuê tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">tong_tien</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Nguyễn An</td><td>800000</td></tr>
+          <tr><td>2</td><td>Trần Bình</td><td>1200000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Những phòng đôi nào đang trống? Liệt kê số phòng và tầng theo số phòng tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8">
+            <table><thead><tr><th scope="col">so_phong</th><th scope="col">tang</th></tr></thead>
+              <tbody>
+          <tr><td>201</td><td>2</td></tr>
+          <tr><td>203</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê mã lượt thuê, số phòng và tổng tiền của các lượt thuê phòng ở tầng 3, theo mã lượt thuê tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
+            <table><thead><tr><th scope="col">id</th><th scope="col">phong_id</th><th scope="col">tong_tien</th></tr></thead>
+              <tbody>
+          <tr><td>4</td><td>301</td><td>3300000</td></tr>
+          <tr><td>6</td><td>301</td><td>3600000</td></tr>
+          <tr><td>9</td><td>302</td><td>3600000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Khách Lê Chi đã thuê những phòng nào? Liệt kê mã lượt thuê, số phòng và giá thuê đã áp dụng theo mã lượt thuê tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
+            <table><thead><tr><th scope="col">id</th><th scope="col">phong_id</th><th scope="col">gia_phong</th></tr></thead>
+              <tbody>
+          <tr><td>4</td><td>301</td><td>1100000</td></tr>
+          <tr><td>6</td><td>301</td><td>1200000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Khách nào đã thuê phòng ở tầng 2? Liệt kê mã lượt thuê, tên khách và số phòng theo mã lượt thuê tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_phong</th></tr></thead>
+              <tbody>
+          <tr><td>3</td><td>Nguyễn An</td><td>201</td></tr>
+          <tr><td>8</td><td>Nguyễn An</td><td>203</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê mã lượt thuê, số phòng và tổng tiền của các lượt thuê phòng gia đình, theo mã lượt thuê tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12">
+            <table><thead><tr><th scope="col">id</th><th scope="col">phong_id</th><th scope="col">tong_tien</th></tr></thead>
+              <tbody>
+          <tr><td>4</td><td>301</td><td>3300000</td></tr>
+          <tr><td>6</td><td>301</td><td>3600000</td></tr>
+          <tr><td>9</td><td>302</td><td>3600000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Lượt thuê nào có giá thuê khác giá hiện tại của loại phòng? Liệt kê mã lượt thuê, số phòng, giá đã áp dụng và giá hiện tại theo mã lượt thuê tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13">
+            <table><thead><tr><th scope="col">id</th><th scope="col">phong_id</th><th scope="col">gia_da_ap_dung</th><th scope="col">gia_hien_tai</th></tr></thead>
+              <tbody>
+          <tr><td>4</td><td>301</td><td>1100000</td><td>1200000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Khách Nguyễn An đã thuê phòng ở những tầng nào? Liệt kê mã lượt thuê, số phòng và tầng theo mã lượt thuê tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14">
+            <table><thead><tr><th scope="col">id</th><th scope="col">so_phong</th><th scope="col">tang</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>101</td><td>1</td></tr>
+          <tr><td>3</td><td>201</td><td>2</td></tr>
+          <tr><td>8</td><td>203</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Thêm loại phòng “Phòng cao cấp”, mã deluxe, giá thuê 1500000 đồng một ngày.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead>
+              <tbody>
+          <tr><td>deluxe</td><td>Phòng cao cấp</td><td>1500000</td></tr>
+          <tr><td>double</td><td>Phòng đôi</td><td>700000</td></tr>
+          <tr><td>family</td><td>Phòng gia đình</td><td>1200000</td></tr>
+          <tr><td>single</td><td>Phòng đơn</td><td>400000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Thêm phòng 204 ở tầng 2, loại phòng đôi (mã double), trạng thái “Trống”.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16">
+            <table><thead><tr><th scope="col">id</th><th scope="col">loai_phong_id</th><th scope="col">tang</th><th scope="col">trang_thai</th></tr></thead>
+              <tbody>
+          <tr><td>201</td><td>double</td><td>2</td><td>Trống</td></tr>
+          <tr><td>202</td><td>double</td><td>2</td><td>Đang bảo trì</td></tr>
+          <tr><td>203</td><td>double</td><td>2</td><td>Trống</td></tr>
+          <tr><td>204</td><td>double</td><td>2</td><td>Trống</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Phòng 202 đã bảo trì xong. Cập nhật trạng thái thành “Trống”.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17">
+            <table><thead><tr><th scope="col">id</th><th scope="col">loai_phong_id</th><th scope="col">tang</th><th scope="col">trang_thai</th></tr></thead>
+              <tbody>
+          <tr><td>202</td><td>double</td><td>2</td><td>Trống</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Đổi giá thuê hiện tại của phòng đơn (mã single) thành 450000 đồng một ngày.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten_phong</th><th scope="col">gia_phong</th></tr></thead>
+              <tbody>
+          <tr><td>double</td><td>Phòng đôi</td><td>700000</td></tr>
+          <tr><td>family</td><td>Phòng gia đình</td><td>1200000</td></tr>
+          <tr><td>single</td><td>Phòng đơn</td><td>450000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xóa phòng 104 khỏi danh sách phòng của khách sạn.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+            <table><thead><tr><th scope="col">id</th><th scope="col">loai_phong_id</th><th scope="col">tang</th><th scope="col">trang_thai</th></tr></thead>
+              <tbody>
+          <tr><td>101</td><td>single</td><td>1</td><td>Trống</td></tr>
+          <tr><td>102</td><td>single</td><td>1</td><td>Đang thuê</td></tr>
+          <tr><td>103</td><td>single</td><td>1</td><td>Trống</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xóa lượt thuê số 3 vì được ghi nhận nhầm. Kiểm tra các lượt thuê còn lại của phòng 201.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20">
+            <table><thead><tr><th scope="col">id</th><th scope="col">phong_id</th><th scope="col">tong_tien</th></tr></thead>
+              <tbody>
+          <tr><td colspan="3">Không còn lượt thuê nào của phòng 201.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+    </ol></section>
   </section>
 
   <section class="chapter sql-practice" aria-labelledby="luyen-tap-4">
@@ -1070,27 +1537,272 @@ CREATE TABLE hoa_don (
 <text x="473" y="142" font-size="13">Đi</text>
 <text x="420" y="188" font-size="13">Đến</text>
 </g>
-<g transform="translate(20,20)"><rect width="350" height="120" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">san_bay</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#426738">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(3)</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#426738"></text><text x="48" y="108" font-size="14">ten</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(560,20)"><rect width="350" height="336" rx="10" fill="white" stroke="#8c5c14"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#8c5c14">chuyen_bay</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#8c5c14">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(10)</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#8c5c14"></text><text x="48" y="108" font-size="14">ngay_bay</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="120" x2="350" y2="120" stroke="#e6ded4"/><text x="8" y="144" font-size="10" fill="#8c5c14">FK</text><text x="48" y="144" font-size="14">san_bay_di</text><text x="340" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(3)</text><line x1="0" y1="156" x2="350" y2="156" stroke="#e6ded4"/><text x="8" y="180" font-size="10" fill="#8c5c14">FK</text><text x="48" y="180" font-size="14">san_bay_den</text><text x="340" y="180" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(3)</text><line x1="0" y1="192" x2="350" y2="192" stroke="#e6ded4"/><text x="8" y="216" font-size="10" fill="#8c5c14"></text><text x="48" y="216" font-size="14">gio_khoi_hanh</text><text x="340" y="216" text-anchor="end" font-size="11" fill="#6b635d">TIME</text><line x1="0" y1="228" x2="350" y2="228" stroke="#e6ded4"/><text x="8" y="252" font-size="10" fill="#8c5c14"></text><text x="48" y="252" font-size="14">gio_den</text><text x="340" y="252" text-anchor="end" font-size="11" fill="#6b635d">TIME</text><line x1="0" y1="264" x2="350" y2="264" stroke="#e6ded4"/><text x="8" y="288" font-size="10" fill="#8c5c14"></text><text x="48" y="288" font-size="14">gia_ve</text><text x="340" y="288" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="300" x2="350" y2="300" stroke="#e6ded4"/><text x="8" y="324" font-size="10" fill="#8c5c14"></text><text x="48" y="324" font-size="14">so_ve_toi_da</text><text x="340" y="324" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(20,440)"><rect width="350" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">khach_hang</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#28567b">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#28567b"></text><text x="48" y="108" font-size="14">ho_ten</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="120" x2="350" y2="120" stroke="#e6ded4"/><text x="8" y="144" font-size="10" fill="#28567b">UQ</text><text x="48" y="144" font-size="14">so_dien_thoai</text><text x="340" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(15)</text><line x1="0" y1="156" x2="350" y2="156" stroke="#e6ded4"/><text x="8" y="180" font-size="10" fill="#28567b">UQ</text><text x="48" y="180" font-size="14">email</text><text x="340" y="180" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(560,440)"><rect width="350" height="264" rx="10" fill="white" stroke="#6a4386"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#f2eafa"/><text x="16" y="30" font-size="19" font-weight="700" fill="#6a4386">dat_ve</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#6a4386">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#6a4386">FK</text><text x="48" y="108" font-size="14">khach_hang_id</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="350" y2="120" stroke="#e6ded4"/><text x="8" y="144" font-size="10" fill="#6a4386">FK</text><text x="48" y="144" font-size="14">chuyen_bay_id</text><text x="340" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(10)</text><line x1="0" y1="156" x2="350" y2="156" stroke="#e6ded4"/><text x="8" y="180" font-size="10" fill="#6a4386"></text><text x="48" y="180" font-size="14">ngay_dat</text><text x="340" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="192" x2="350" y2="192" stroke="#e6ded4"/><text x="8" y="216" font-size="10" fill="#6a4386"></text><text x="48" y="216" font-size="14">so_luong</text><text x="340" y="216" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="228" x2="350" y2="228" stroke="#e6ded4"/><text x="8" y="252" font-size="10" fill="#6a4386"></text><text x="48" y="252" font-size="14">tong_tien</text><text x="340" y="252" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g></svg></div></figure></section><section aria-labelledby="ticket-queries"><div class="section-head"><h3 id="ticket-queries">3. Bài tập truy vấn</h3><nav class="downloads" aria-label="Tải SQL cho bài tập"><a href="https://luong.github.io/code/sql">SQL Tool</a><a href="ticket-data.sql" download>SQL dữ liệu mẫu</a></nav></div><ol><li>Liệt kê tất cả sân bay, sắp xếp theo mã sân bay.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1"><table><thead><tr><th scope="col">id</th><th scope="col">ten</th></tr></thead><tbody><tr><td>CXR</td><td>Cam Ranh</td></tr><tr><td>DAD</td><td>Đà Nẵng</td></tr><tr><td>HAN</td><td>Nội Bài</td></tr><tr><td>SGN</td><td>Tân Sơn Nhất</td></tr></tbody></table></div></details></li>
-<li>Liệt kê chuyến bay khởi hành từ HAN, sắp xếp theo thời gian khởi hành rồi id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2"><table><thead><tr><th scope="col">id</th><th scope="col">ngay_bay</th><th scope="col">san_bay_di</th><th scope="col">san_bay_den</th><th scope="col">gio_khoi_hanh</th><th scope="col">gio_den</th><th scope="col">gia_ve</th><th scope="col">so_ve_toi_da</th></tr></thead><tbody><tr><td>VN101</td><td>2026-12-01</td><td>HAN</td><td>SGN</td><td>08:00:00</td><td>10:10:00</td><td>1500000</td><td>180</td></tr><tr><td>VN201</td><td>2026-12-02</td><td>HAN</td><td>DAD</td><td>09:00:00</td><td>10:20:00</td><td>900000</td><td>150</td></tr><tr><td>VN103</td><td>2026-12-03</td><td>HAN</td><td>SGN</td><td>23:00:00</td><td>01:10:00</td><td>1400000</td><td>180</td></tr></tbody></table></div></details></li>
-<li>Liệt kê chuyến bay có giá vé không quá 1000000 đồng, sắp xếp giá tăng dần rồi id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3"><table><thead><tr><th scope="col">id</th><th scope="col">ngay_bay</th><th scope="col">san_bay_di</th><th scope="col">san_bay_den</th><th scope="col">gio_khoi_hanh</th><th scope="col">gio_den</th><th scope="col">gia_ve</th><th scope="col">so_ve_toi_da</th></tr></thead><tbody><tr><td>VN301</td><td>2026-12-02</td><td>SGN</td><td>CXR</td><td>11:00:00</td><td>12:00:00</td><td>800000</td><td>150</td></tr><tr><td>VN201</td><td>2026-12-02</td><td>HAN</td><td>DAD</td><td>09:00:00</td><td>10:20:00</td><td>900000</td><td>150</td></tr><tr><td>VN202</td><td>2027-01-05</td><td>DAD</td><td>HAN</td><td>15:00:00</td><td>16:20:00</td><td>1000000</td><td>150</td></tr></tbody></table></div></details></li>
-<li>Tìm khách có họ tên chứa “An”, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4"><table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th><th scope="col">email</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>0900000001</td><td>an@example.com</td></tr></tbody></table></div></details></li>
-<li>Liệt kê chuyến bay ngày 01/12/2026, sắp xếp theo giờ khởi hành rồi id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5"><table><thead><tr><th scope="col">id</th><th scope="col">ngay_bay</th><th scope="col">san_bay_di</th><th scope="col">san_bay_den</th><th scope="col">gio_khoi_hanh</th><th scope="col">gio_den</th><th scope="col">gia_ve</th><th scope="col">so_ve_toi_da</th></tr></thead><tbody><tr><td>VN101</td><td>2026-12-01</td><td>HAN</td><td>SGN</td><td>08:00:00</td><td>10:10:00</td><td>1500000</td><td>180</td></tr><tr><td>VN102</td><td>2026-12-01</td><td>SGN</td><td>HAN</td><td>14:00:00</td><td>16:10:00</td><td>1600000</td><td>180</td></tr></tbody></table></div></details></li>
-<li>Liệt kê lần đặt từ 2 vé trở lên, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6"><table><thead><tr><th scope="col">id</th><th scope="col">khach_hang_id</th><th scope="col">chuyen_bay_id</th><th scope="col">ngay_dat</th><th scope="col">so_luong</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>1</td><td>1</td><td>VN101</td><td>2026-11-01</td><td>2</td><td>3000000</td></tr><tr><td>3</td><td>1</td><td>VN102</td><td>2026-11-03</td><td>2</td><td>3200000</td></tr><tr><td>4</td><td>3</td><td>VN201</td><td>2026-11-05</td><td>3</td><td>2700000</td></tr><tr><td>5</td><td>2</td><td>VN301</td><td>2026-11-10</td><td>2</td><td>1600000</td></tr></tbody></table></div></details></li>
-<li>Liệt kê 3 chuyến bay có giá cao nhất; cùng giá thì ưu tiên id nhỏ hơn.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7"><table><thead><tr><th scope="col">id</th><th scope="col">ngay_bay</th><th scope="col">san_bay_di</th><th scope="col">san_bay_den</th><th scope="col">gio_khoi_hanh</th><th scope="col">gio_den</th><th scope="col">gia_ve</th><th scope="col">so_ve_toi_da</th></tr></thead><tbody><tr><td>VN102</td><td>2026-12-01</td><td>SGN</td><td>HAN</td><td>14:00:00</td><td>16:10:00</td><td>1600000</td><td>180</td></tr><tr><td>VN101</td><td>2026-12-01</td><td>HAN</td><td>SGN</td><td>08:00:00</td><td>10:10:00</td><td>1500000</td><td>180</td></tr><tr><td>VN103</td><td>2026-12-03</td><td>HAN</td><td>SGN</td><td>23:00:00</td><td>01:10:00</td><td>1400000</td><td>180</td></tr></tbody></table></div></details></li>
-<li>Thống kê tổng số chuyến bay, giá vé thấp nhất, cao nhất và trung bình; làm tròn trung bình đến đồng.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8"><table><thead><tr><th scope="col">so_chuyen</th><th scope="col">gia_thap_nhat</th><th scope="col">gia_cao_nhat</th><th scope="col">gia_trung_binh</th></tr></thead><tbody><tr><td>6</td><td>800000</td><td>1600000</td><td>1200000.0</td></tr></tbody></table></div></details></li>
-<li>Liệt kê mã chuyến bay, tên sân bay đi, tên sân bay đến và ngày bay; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9"><table><thead><tr><th scope="col">id</th><th scope="col">san_bay_di</th><th scope="col">san_bay_den</th><th scope="col">ngay_bay</th></tr></thead><tbody><tr><td>VN101</td><td>Nội Bài</td><td>Tân Sơn Nhất</td><td>2026-12-01</td></tr><tr><td>VN102</td><td>Tân Sơn Nhất</td><td>Nội Bài</td><td>2026-12-01</td></tr><tr><td>VN103</td><td>Nội Bài</td><td>Tân Sơn Nhất</td><td>2026-12-03</td></tr><tr><td>VN201</td><td>Nội Bài</td><td>Đà Nẵng</td><td>2026-12-02</td></tr><tr><td>VN202</td><td>Đà Nẵng</td><td>Nội Bài</td><td>2027-01-05</td></tr><tr><td>VN301</td><td>Tân Sơn Nhất</td><td>Cam Ranh</td><td>2026-12-02</td></tr></tbody></table></div></details></li>
-<li>Liệt kê id đặt vé, tên khách, mã chuyến bay, ngày bay, số lượng và tổng tiền; sắp xếp theo id đặt vé.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10"><table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">chuyen_bay_id</th><th scope="col">ngay_bay</th><th scope="col">so_luong</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>VN101</td><td>2026-12-01</td><td>2</td><td>3000000</td></tr><tr><td>2</td><td>Trần Bình</td><td>VN101</td><td>2026-12-01</td><td>1</td><td>1500000</td></tr><tr><td>3</td><td>Nguyễn An</td><td>VN102</td><td>2026-12-01</td><td>2</td><td>3200000</td></tr><tr><td>4</td><td>Lê Chi</td><td>VN201</td><td>2026-12-02</td><td>3</td><td>2700000</td></tr><tr><td>5</td><td>Trần Bình</td><td>VN301</td><td>2026-12-02</td><td>2</td><td>1600000</td></tr><tr><td>6</td><td>Nguyễn An</td><td>VN103</td><td>2026-12-03</td><td>1</td><td>1400000</td></tr><tr><td>7</td><td>Lê Chi</td><td>VN101</td><td>2026-12-01</td><td>1</td><td>1500000</td></tr><tr><td>8</td><td>Trần Bình</td><td>VN201</td><td>2026-12-02</td><td>1</td><td>900000</td></tr></tbody></table></div></details></li>
-<li>Tính thời gian bay theo phút của mỗi chuyến, sắp xếp theo id; xử lý cả chuyến đến vào ngày hôm sau.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11"><table><thead><tr><th scope="col">id</th><th scope="col">so_phut</th></tr></thead><tbody><tr><td>VN101</td><td>130</td></tr><tr><td>VN102</td><td>130</td></tr><tr><td>VN103</td><td>130</td></tr><tr><td>VN201</td><td>80</td></tr><tr><td>VN202</td><td>80</td></tr><tr><td>VN301</td><td>60</td></tr></tbody></table></div></details></li>
-<li>Thống kê số lần đặt, tổng số vé và tổng tiền đặt của từng khách, kể cả khách chưa đặt; sắp xếp theo id khách.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12"><table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_lan_dat</th><th scope="col">so_ve</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>3</td><td>5</td><td>7600000</td></tr><tr><td>2</td><td>Trần Bình</td><td>3</td><td>4</td><td>4000000</td></tr><tr><td>3</td><td>Lê Chi</td><td>2</td><td>4</td><td>4200000</td></tr><tr><td>4</td><td>Phạm Mai</td><td>0</td><td>0</td><td>0</td></tr></tbody></table></div></details></li>
-<li>Thống kê tổng số vé và tổng tiền đặt của từng chuyến, kể cả chuyến chưa có người đặt; hiển thị mã chuyến, ngày bay và hai tổng; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13"><table><thead><tr><th scope="col">id</th><th scope="col">ngay_bay</th><th scope="col">so_ve</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>VN101</td><td>2026-12-01</td><td>4</td><td>6000000</td></tr><tr><td>VN102</td><td>2026-12-01</td><td>2</td><td>3200000</td></tr><tr><td>VN103</td><td>2026-12-03</td><td>1</td><td>1400000</td></tr><tr><td>VN201</td><td>2026-12-02</td><td>4</td><td>3600000</td></tr><tr><td>VN202</td><td>2027-01-05</td><td>0</td><td>0</td></tr><tr><td>VN301</td><td>2026-12-02</td><td>2</td><td>1600000</td></tr></tbody></table></div></details></li>
-<li>Thống kê số lần đặt, tổng số vé và tổng tiền theo từng ngày đặt; sắp xếp ngày tăng dần.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14"><table><thead><tr><th scope="col">ngay_dat</th><th scope="col">so_lan_dat</th><th scope="col">so_ve</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>2026-11-01</td><td>1</td><td>2</td><td>3000000</td></tr><tr><td>2026-11-02</td><td>1</td><td>1</td><td>1500000</td></tr><tr><td>2026-11-03</td><td>1</td><td>2</td><td>3200000</td></tr><tr><td>2026-11-05</td><td>1</td><td>3</td><td>2700000</td></tr><tr><td>2026-11-10</td><td>1</td><td>2</td><td>1600000</td></tr><tr><td>2026-11-15</td><td>1</td><td>1</td><td>1400000</td></tr><tr><td>2026-11-20</td><td>1</td><td>1</td><td>1500000</td></tr><tr><td>2026-11-25</td><td>1</td><td>1</td><td>900000</td></tr></tbody></table></div></details></li>
-<li>Thống kê số chuyến khởi hành từ từng sân bay, kể cả sân bay chưa có chuyến đi; sắp xếp mã sân bay.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15"><table><thead><tr><th scope="col">id</th><th scope="col">ten</th><th scope="col">so_chuyen</th></tr></thead><tbody><tr><td>CXR</td><td>Cam Ranh</td><td>0</td></tr><tr><td>DAD</td><td>Đà Nẵng</td><td>1</td></tr><tr><td>HAN</td><td>Nội Bài</td><td>3</td></tr><tr><td>SGN</td><td>Tân Sơn Nhất</td><td>2</td></tr></tbody></table></div></details></li>
-<li>Tìm khách có ít nhất 3 lần đặt vé, hiển thị id, họ tên và số lần đặt; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16"><table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_lan_dat</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>3</td></tr><tr><td>2</td><td>Trần Bình</td><td>3</td></tr></tbody></table></div></details></li>
-<li>Tìm chuyến bay chưa có lượt đặt vé nào, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17"><table><thead><tr><th scope="col">id</th><th scope="col">ngay_bay</th><th scope="col">san_bay_di</th><th scope="col">san_bay_den</th><th scope="col">gio_khoi_hanh</th><th scope="col">gio_den</th><th scope="col">gia_ve</th><th scope="col">so_ve_toi_da</th></tr></thead><tbody><tr><td>VN202</td><td>2027-01-05</td><td>DAD</td><td>HAN</td><td>15:00:00</td><td>16:20:00</td><td>1000000</td><td>150</td></tr></tbody></table></div></details></li>
-<li>Tìm khách chưa từng đặt vé, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18"><table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th><th scope="col">email</th></tr></thead><tbody><tr><td>4</td><td>Phạm Mai</td><td>0900000004</td><td>mai@example.com</td></tr></tbody></table></div></details></li>
-<li>Tìm khách có tổng tiền đặt vé cao nhất; liệt kê tất cả người đồng hạng, sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19"><table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">tong_tien</th></tr></thead><tbody><tr><td>1</td><td>Nguyễn An</td><td>7600000</td></tr></tbody></table></div></details></li>
-<li>Tìm chuyến bay có tổng số vé đặt nhiều nhất; liệt kê tất cả chuyến đồng hạng, hiển thị mã chuyến, ngày bay và tổng vé; sắp xếp theo id.<details class="exercise-result"><summary>Kết quả</summary><div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20"><table><thead><tr><th scope="col">id</th><th scope="col">ngay_bay</th><th scope="col">so_ve</th></tr></thead><tbody><tr><td>VN101</td><td>2026-12-01</td><td>4</td></tr><tr><td>VN201</td><td>2026-12-02</td><td>4</td></tr></tbody></table></div></details></li>
-</ol></section>
+<g transform="translate(20,20)"><rect width="350" height="120" rx="10" fill="white" stroke="#426738"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#e9f2e5"/><text x="16" y="30" font-size="19" font-weight="700" fill="#426738">san_bay</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#426738">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(3)</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#426738"></text><text x="48" y="108" font-size="14">ten</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(560,20)"><rect width="350" height="336" rx="10" fill="white" stroke="#8c5c14"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#fff1d9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#8c5c14">chuyen_bay</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#8c5c14">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(10)</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#8c5c14"></text><text x="48" y="108" font-size="14">ngay_bay</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="120" x2="350" y2="120" stroke="#e6ded4"/><text x="8" y="144" font-size="10" fill="#8c5c14">FK</text><text x="48" y="144" font-size="14">san_bay_di</text><text x="340" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(3)</text><line x1="0" y1="156" x2="350" y2="156" stroke="#e6ded4"/><text x="8" y="180" font-size="10" fill="#8c5c14">FK</text><text x="48" y="180" font-size="14">san_bay_den</text><text x="340" y="180" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(3)</text><line x1="0" y1="192" x2="350" y2="192" stroke="#e6ded4"/><text x="8" y="216" font-size="10" fill="#8c5c14"></text><text x="48" y="216" font-size="14">gio_khoi_hanh</text><text x="340" y="216" text-anchor="end" font-size="11" fill="#6b635d">TIME</text><line x1="0" y1="228" x2="350" y2="228" stroke="#e6ded4"/><text x="8" y="252" font-size="10" fill="#8c5c14"></text><text x="48" y="252" font-size="14">gio_den</text><text x="340" y="252" text-anchor="end" font-size="11" fill="#6b635d">TIME</text><line x1="0" y1="264" x2="350" y2="264" stroke="#e6ded4"/><text x="8" y="288" font-size="10" fill="#8c5c14"></text><text x="48" y="288" font-size="14">gia_ve</text><text x="340" y="288" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="300" x2="350" y2="300" stroke="#e6ded4"/><text x="8" y="324" font-size="10" fill="#8c5c14"></text><text x="48" y="324" font-size="14">so_ve_toi_da</text><text x="340" y="324" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g><g transform="translate(20,440)"><rect width="350" height="192" rx="10" fill="white" stroke="#28567b"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#e8eff9"/><text x="16" y="30" font-size="19" font-weight="700" fill="#28567b">khach_hang</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#28567b">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#28567b"></text><text x="48" y="108" font-size="14">ho_ten</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text><line x1="0" y1="120" x2="350" y2="120" stroke="#e6ded4"/><text x="8" y="144" font-size="10" fill="#28567b">UQ</text><text x="48" y="144" font-size="14">so_dien_thoai</text><text x="340" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(15)</text><line x1="0" y1="156" x2="350" y2="156" stroke="#e6ded4"/><text x="8" y="180" font-size="10" fill="#28567b">UQ</text><text x="48" y="180" font-size="14">email</text><text x="340" y="180" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(100)</text></g><g transform="translate(560,440)"><rect width="350" height="264" rx="10" fill="white" stroke="#6a4386"/><path d="M10 0 H340 Q350 0 350 10 V48 H0 V10 Q0 0 10 0" fill="#f2eafa"/><text x="16" y="30" font-size="19" font-weight="700" fill="#6a4386">dat_ve</text><line x1="0" y1="48" x2="350" y2="48" stroke="#e6ded4"/><text x="8" y="72" font-size="10" fill="#6a4386">PK</text><text x="48" y="72" font-size="14">id</text><text x="340" y="72" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="84" x2="350" y2="84" stroke="#e6ded4"/><text x="8" y="108" font-size="10" fill="#6a4386">FK</text><text x="48" y="108" font-size="14">khach_hang_id</text><text x="340" y="108" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="120" x2="350" y2="120" stroke="#e6ded4"/><text x="8" y="144" font-size="10" fill="#6a4386">FK</text><text x="48" y="144" font-size="14">chuyen_bay_id</text><text x="340" y="144" text-anchor="end" font-size="11" fill="#6b635d">VARCHAR(10)</text><line x1="0" y1="156" x2="350" y2="156" stroke="#e6ded4"/><text x="8" y="180" font-size="10" fill="#6a4386"></text><text x="48" y="180" font-size="14">ngay_dat</text><text x="340" y="180" text-anchor="end" font-size="11" fill="#6b635d">DATE</text><line x1="0" y1="192" x2="350" y2="192" stroke="#e6ded4"/><text x="8" y="216" font-size="10" fill="#6a4386"></text><text x="48" y="216" font-size="14">so_luong</text><text x="340" y="216" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text><line x1="0" y1="228" x2="350" y2="228" stroke="#e6ded4"/><text x="8" y="252" font-size="10" fill="#6a4386"></text><text x="48" y="252" font-size="14">tong_tien</text><text x="340" y="252" text-anchor="end" font-size="11" fill="#6b635d">INTEGER</text></g></svg></div></figure></section><section aria-labelledby="ticket-queries"><div class="section-head"><h3 id="ticket-queries">3. Bài tập truy vấn</h3><nav class="downloads" aria-label="Tải SQL cho bài tập"><a href="https://luong.github.io/code/sql">SQL Tool</a><a href="ticket-data.sql" download>SQL dữ liệu mẫu</a></nav></div><ol>
+      <li>Liệt kê mã và tên tất cả sân bay theo mã sân bay tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 1">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten</th></tr></thead>
+              <tbody>
+          <tr><td>CXR</td><td>Cam Ranh</td></tr>
+          <tr><td>DAD</td><td>Đà Nẵng</td></tr>
+          <tr><td>HAN</td><td>Nội Bài</td></tr>
+          <tr><td>SGN</td><td>Tân Sơn Nhất</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê mã chuyến và giá vé của những chuyến có giá không quá 1000000 đồng, từ rẻ đến đắt.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 2">
+            <table><thead><tr><th scope="col">id</th><th scope="col">gia_ve</th></tr></thead>
+              <tbody>
+          <tr><td>VN301</td><td>800000</td></tr>
+          <tr><td>VN201</td><td>900000</td></tr>
+          <tr><td>VN202</td><td>1000000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm tên và số điện thoại của khách có họ Nguyễn.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 3">
+            <table><thead><tr><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th></tr></thead>
+              <tbody>
+          <tr><td>Nguyễn An</td><td>0900000001</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê mã lần đặt, mã chuyến và số vé của những lần đặt từ 2 vé trở lên, theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 4">
+            <table><thead><tr><th scope="col">id</th><th scope="col">chuyen_bay_id</th><th scope="col">so_luong</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>VN101</td><td>2</td></tr>
+          <tr><td>3</td><td>VN102</td><td>2</td></tr>
+          <tr><td>4</td><td>VN201</td><td>3</td></tr>
+          <tr><td>5</td><td>VN301</td><td>2</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Tìm ba chuyến có giá vé cao nhất. Hiển thị mã chuyến và giá vé, từ cao đến thấp. Nếu bằng giá, xếp mã chuyến tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 5">
+            <table><thead><tr><th scope="col">id</th><th scope="col">gia_ve</th></tr></thead>
+              <tbody>
+          <tr><td>VN102</td><td>1600000</td></tr>
+          <tr><td>VN101</td><td>1500000</td></tr>
+          <tr><td>VN103</td><td>1400000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Mỗi chuyến khởi hành từ sân bay nào? Liệt kê mã chuyến và tên sân bay đi theo mã chuyến tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 6">
+            <table><thead><tr><th scope="col">id</th><th scope="col">san_bay_di</th></tr></thead>
+              <tbody>
+          <tr><td>VN101</td><td>Nội Bài</td></tr>
+          <tr><td>VN102</td><td>Tân Sơn Nhất</td></tr>
+          <tr><td>VN103</td><td>Nội Bài</td></tr>
+          <tr><td>VN201</td><td>Nội Bài</td></tr>
+          <tr><td>VN202</td><td>Đà Nẵng</td></tr>
+          <tr><td>VN301</td><td>Tân Sơn Nhất</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Ai đã đặt vé chuyến VN101? Liệt kê mã lần đặt, tên khách và số vé theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 7">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_luong</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Nguyễn An</td><td>2</td></tr>
+          <tr><td>2</td><td>Trần Bình</td><td>1</td></tr>
+          <tr><td>7</td><td>Lê Chi</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Chuyến nào hạ cánh tại Nội Bài? Liệt kê mã chuyến và giá vé theo mã chuyến tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 8">
+            <table><thead><tr><th scope="col">id</th><th scope="col">gia_ve</th></tr></thead>
+              <tbody>
+          <tr><td>VN102</td><td>1600000</td></tr>
+          <tr><td>VN202</td><td>1000000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Trần Bình đã đặt những chuyến nào? Liệt kê mã lần đặt, mã chuyến và tổng tiền theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 9">
+            <table><thead><tr><th scope="col">id</th><th scope="col">chuyen_bay_id</th><th scope="col">tong_tien</th></tr></thead>
+              <tbody>
+          <tr><td>2</td><td>VN101</td><td>1500000</td></tr>
+          <tr><td>5</td><td>VN301</td><td>1600000</td></tr>
+          <tr><td>8</td><td>VN201</td><td>900000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Với những lần đặt vé trên chuyến có sức chứa 150 vé, liệt kê mã lần đặt, mã chuyến và số vé đã đặt theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 10">
+            <table><thead><tr><th scope="col">id</th><th scope="col">chuyen_bay_id</th><th scope="col">so_luong</th></tr></thead>
+              <tbody>
+          <tr><td>4</td><td>VN201</td><td>3</td></tr>
+          <tr><td>5</td><td>VN301</td><td>2</td></tr>
+          <tr><td>8</td><td>VN201</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Ai đã đặt vé các chuyến khởi hành từ HAN? Liệt kê mã lần đặt, tên khách, mã chuyến và số vé theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 11">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">chuyen_bay_id</th><th scope="col">so_luong</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Nguyễn An</td><td>VN101</td><td>2</td></tr>
+          <tr><td>2</td><td>Trần Bình</td><td>VN101</td><td>1</td></tr>
+          <tr><td>4</td><td>Lê Chi</td><td>VN201</td><td>3</td></tr>
+          <tr><td>6</td><td>Nguyễn An</td><td>VN103</td><td>1</td></tr>
+          <tr><td>7</td><td>Lê Chi</td><td>VN101</td><td>1</td></tr>
+          <tr><td>8</td><td>Trần Bình</td><td>VN201</td><td>1</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Với mỗi lần đặt từ 2 vé trở lên, cho biết mã lần đặt, mã chuyến và tên sân bay đến, theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 12">
+            <table><thead><tr><th scope="col">id</th><th scope="col">chuyen_bay_id</th><th scope="col">san_bay_den</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>VN101</td><td>Tân Sơn Nhất</td></tr>
+          <tr><td>3</td><td>VN102</td><td>Nội Bài</td></tr>
+          <tr><td>4</td><td>VN201</td><td>Đà Nẵng</td></tr>
+          <tr><td>5</td><td>VN301</td><td>Cam Ranh</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Nguyễn An đã đặt vé đến những sân bay nào? Liệt kê mã lần đặt, mã chuyến và mã sân bay đến theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 13">
+            <table><thead><tr><th scope="col">id</th><th scope="col">chuyen_bay_id</th><th scope="col">san_bay_den</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>VN101</td><td>SGN</td></tr>
+          <tr><td>3</td><td>VN102</td><td>HAN</td></tr>
+          <tr><td>6</td><td>VN103</td><td>SGN</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Liệt kê các lần đặt vé cho chuyến khởi hành từ Tân Sơn Nhất. Hiển thị mã lần đặt, mã chuyến, số vé và tổng tiền theo mã lần đặt tăng dần.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 14">
+            <table><thead><tr><th scope="col">id</th><th scope="col">chuyen_bay_id</th><th scope="col">so_luong</th><th scope="col">tong_tien</th></tr></thead>
+              <tbody>
+          <tr><td>3</td><td>VN102</td><td>2</td><td>3200000</td></tr>
+          <tr><td>5</td><td>VN301</td><td>2</td><td>1600000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Thêm sân bay Phú Quốc với mã PQC.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 15">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ten</th></tr></thead>
+              <tbody>
+          <tr><td>CXR</td><td>Cam Ranh</td></tr>
+          <tr><td>DAD</td><td>Đà Nẵng</td></tr>
+          <tr><td>HAN</td><td>Nội Bài</td></tr>
+          <tr><td>PQC</td><td>Phú Quốc</td></tr>
+          <tr><td>SGN</td><td>Tân Sơn Nhất</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Thêm khách hàng Hạ Vy, số điện thoại 0900000005 và email vy@example.com. Để hệ thống tự cấp mã.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 16">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th><th scope="col">email</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Nguyễn An</td><td>0900000001</td><td>an@example.com</td></tr>
+          <tr><td>2</td><td>Trần Bình</td><td>0900000002</td><td>binh@example.com</td></tr>
+          <tr><td>3</td><td>Lê Chi</td><td>0900000003</td><td>chi@example.com</td></tr>
+          <tr><td>4</td><td>Phạm Mai</td><td>0900000004</td><td>mai@example.com</td></tr>
+          <tr><td>5</td><td>Hạ Vy</td><td>0900000005</td><td>vy@example.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Đổi số điện thoại của Phạm Mai (mã 4) thành 0910000004.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 17">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th><th scope="col">email</th></tr></thead>
+              <tbody>
+          <tr><td>4</td><td>Phạm Mai</td><td>0910000004</td><td>mai@example.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Cập nhật giá vé chuyến VN202 thành 950000 đồng.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 18">
+            <table><thead><tr><th scope="col">id</th><th scope="col">gia_ve</th></tr></thead>
+              <tbody>
+          <tr><td>VN202</td><td>950000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Xóa hồ sơ khách Phạm Mai (mã 4), người chưa đặt vé.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 19">
+            <table><thead><tr><th scope="col">id</th><th scope="col">ho_ten</th><th scope="col">so_dien_thoai</th><th scope="col">email</th></tr></thead>
+              <tbody>
+          <tr><td>1</td><td>Nguyễn An</td><td>0900000001</td><td>an@example.com</td></tr>
+          <tr><td>2</td><td>Trần Bình</td><td>0900000002</td><td>binh@example.com</td></tr>
+          <tr><td>3</td><td>Lê Chi</td><td>0900000003</td><td>chi@example.com</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+      <li>Hủy lần đặt vé số 1. Kiểm tra các lần đặt còn lại của chuyến VN101.
+        <details class="exercise-result"><summary>Kết quả</summary>
+          <div class="result-scroll" tabindex="0" role="region" aria-label="Kết quả bài 20">
+            <table><thead><tr><th scope="col">id</th><th scope="col">chuyen_bay_id</th><th scope="col">khach_hang_id</th><th scope="col">so_luong</th><th scope="col">tong_tien</th></tr></thead>
+              <tbody>
+          <tr><td>2</td><td>VN101</td><td>2</td><td>1</td><td>1500000</td></tr>
+          <tr><td>7</td><td>VN101</td><td>3</td><td>1</td><td>1500000</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </li>
+    </ol></section>
   </section>
 </main>
 
