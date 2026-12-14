@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="180" viewBox="0 0 720 180" role="img" aria-labelledby="title desc">
+  <title id="title">Cấu tạo phần tử HTML</title>
+  <desc id="desc">Một phần tử HTML gồm thẻ bắt đầu, nội dung và thẻ kết thúc.</desc>
+  <g font-family="Arial, sans-serif" font-size="20" fill="#182b43" text-anchor="middle">
+    <text text-anchor="middle" x="101" y="28">Vị trí bắt đầu</text>
+    <text text-anchor="middle" x="360" y="28">Nội dung</text>
+    <text text-anchor="middle" x="619" y="28">Vị trí kết thúc</text>
+  </g>
+  <g fill="none" stroke="#41a8c2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M23 64v-9q0-6 6-6h60q12 0 12-12 0 12 12 12h60q6 0 6 6v9"/>
+    <path d="M188 64v-9q0-6 6-6h154q12 0 12-12 0 12 12 12h154q6 0 6 6v9"/>
+    <path d="M541 64v-9q0-6 6-6h60q12 0 12-12 0 12 12 12h60q6 0 6 6v9"/>
+    <path d="M23 109v8q0 7 7 7h318q12 0 12 14 0-14 12-14h318q7 0 7-7v-8"/>
+  </g>
+  <rect x="16" y="65" width="688" height="44" fill="white" stroke="#263746" stroke-width="2"/>
+  <g font-family="Arial, sans-serif" font-size="22" text-anchor="middle">
+    <text text-anchor="middle" x="101" y="94" fill="#b54f5c">&lt;tên thẻ&gt;</text>
+    <text text-anchor="middle" x="360" y="94" fill="#182b43">nội dung của phần tử HTML</text>
+    <text text-anchor="middle" x="619" y="94" fill="#b54f5c">&lt;/tên thẻ&gt;</text>
+    <text text-anchor="middle" x="360" y="167" fill="#182b43" font-size="21">Phần tử HTML</text>
+  </g>
+</svg>

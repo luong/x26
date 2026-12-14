@@ -1,0 +1,103 @@
+#sidebar { padding-top: 12px; }
+#search { width: clamp(120px, 25vw, 280px); padding: 6px 8px; }
+.topbar .tools { margin-left: auto; gap: 12px; }
+.page-title { font-size: 22px; margin: 0 0 8px; line-height: 1.4; }
+.intro, footer { color: var(--muted); font-size: 14px; }
+.intro { margin-bottom: 24px; }
+.eyebrow { letter-spacing: .7px; margin: 0 0 6px; }
+.chapter-heading { display: block; }
+.chapter h3 { font-size: 20px; margin: 28px 0 10px; }
+.chapter ul { padding-left: 23px; list-style-type: disc; }
+.chapter ul ul { list-style-type: circle; }
+.chapter li { margin: 7px 0; }
+.chapter li::marker { color: #000; }
+code { font: .88em/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: var(--soft); padding: 2px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.example { margin: 16px 0; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+pre { margin: 0; padding: 16px; background: var(--code); color: #f5f8fc; overflow-x: auto; font-size: 14px; line-height: 1.7; }
+pre code { padding: 0; background: none; color: inherit; overflow-wrap: normal; }
+.note { margin: 16px 0; padding: 12px 16px; border-left: 3px solid var(--accent); background: var(--soft); font-size: 15px; overflow-wrap: anywhere; }
+.chapter a:not(button) { text-decoration: underline; text-underline-offset: 3px; }
+.review { padding: 12px 0; border-top: 1px solid var(--line); }
+.review summary { cursor: pointer; color: var(--accent); font-weight: 600; }
+.review p { margin-bottom: 0; }
+.sample-link { display: inline-block; margin: 4px 12px 4px 0; font-weight: 600; }
+@media (max-width: 720px) {
+  .home-link { display: none; }
+  #search { width: clamp(104px, 33vw, 210px); }
+  .topbar { gap: 8px; }
+  .brand { font-size: 18px; letter-spacing: -.5px; white-space: nowrap; }
+  .topbar .tools { gap: 8px; }
+  .chapter h3 { font-size: 18px; }
+  .chapter { padding-inline: 16px; }
+  th, td { padding: 9px 10px; }
+}
+@media print {
+  .chapter[hidden] { display: block !important; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f3f3f3; color: #111; }
+  .review { break-inside: avoid; }
+}
+.html-intro-figure { margin: 20px 0; }
+.html-intro-figure img { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; }
+.html-intro-figure figcaption { margin-top: 8px; text-align: center; color: var(--muted); font-size: 14px; }
+
+.term-label { font-weight: 400; text-decoration: underline; text-underline-offset: 3px; }
+
+.html-element-figure img { max-width: 520px; }
+
+.html-tree-figure img { max-width: 380px; }
+
+.html-structure { container-type: inline-size; }
+.html-sample-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 14px; align-items: start; margin: 16px 0; }
+.html-sample-grid .example { min-width: 0; margin: 0; }
+.html-result-window { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.html-result-title { padding: 8px 12px; border-bottom: 1px solid var(--line); background: var(--bg); color: var(--muted); font-size: 13px; }
+.html-result-window iframe { display: block; width: 100%; height: auto; border: 0; background: #fff; }
+@container (max-width: 600px) { .html-sample-grid { grid-template-columns: 1fr; } }
+@media (max-width: 720px) { .html-sample-grid { grid-template-columns: 1fr; } }
+
+.html-result-title { display: flex; align-items: center; gap: 12px; }
+.window-dots { display: inline-flex; gap: 5px; flex-shrink: 0; }
+.window-dot { width: 10px; height: 10px; border-radius: 50%; background: #b8bec5; }
+
+
+
+
+.html-intro-examples { container-type: inline-size; }
+.html-inline-sample pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.html-image-result { padding: 12px; }
+.html-image-result img { display: block; max-width: 100%; height: auto; }
+
+
+.html-first-result { padding: 12px; font: 16px/normal "Times New Roman", serif; color: #000; }
+.html-first-result h1 { margin: 8px 0 16px; font-size: 32px; line-height: normal; letter-spacing: normal; }
+.html-first-result p { margin: 16px 0; }
+
+.html-text-format { container-type: inline-size; }
+.html-format-sample pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.html-exercise-figure { margin: 16px 0; }
+.html-exercise-figure img { display: block; width: 100%; max-width: 720px; height: auto; }
+
+.copy-code { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; width: 28px; height: 26px; margin-inline-start: auto; padding: 4px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); }
+.copy-code:hover { background: var(--soft); color: var(--accent); }
+.copy-code svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.copy-code .copy-check, .copy-code.copied .copy-icon { display: none; }
+.copy-code.copied .copy-check { display: block; }
+.copy-code.copied { color: var(--accent); }
+.copy-feedback, .copy-fallback { position: fixed; width: 1px; height: 1px; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media print { .copy-code, .copy-feedback { display: none; } }
+
+.html-code-input { display: block; width: 100%; min-height: 90px; margin: 0; padding: 16px; resize: vertical; border: 0; border-radius: 0; background: var(--code); color: #f5f8fc; font: 14px/1.7 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; overflow-wrap: anywhere; }
+.html-code-input:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+@media print { .html-code-input { display: none; } .example pre[hidden] { display: block !important; } }
+
+.html-club-list-figure img { max-width: 320px; }
+
+.html-club-table-figure img { max-width: 720px; }
+
+.editor-console-icon { width: 19px; height: 19px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+
+.html-result-viewport { min-height: 24px; overflow: hidden; resize: vertical; }
+.html-result-viewport iframe { height: 100%; }
+@media print { .html-result-viewport { resize: none; } }
