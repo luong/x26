@@ -85,39 +85,43 @@
   }
 
   document.querySelectorAll('.html-sample-grid').forEach((grid, index) => {
-    const pre = grid.querySelector('.example pre');
-    const editor = document.createElement('textarea');
-    editor.className = 'html-code-input';
-    editor.value = pre.querySelector('code').textContent;
-    editor.rows = Math.max(3, editor.value.split('\n').length);
-    editor.spellcheck = false;
-    editor.setAttribute('aria-label', 'Sửa code HTML ví dụ ' + (index + 1));
-    editor.setAttribute('autocapitalize', 'off');
-    editor.setAttribute('autocomplete', 'off');
-    pre.before(editor);
-    pre.hidden = true;
-    let autoEditorHeight = '';
-    function fitEditor(force = false) {
-      if (!editor.getClientRects().length) return;
-      if (!force && editor.style.height !== autoEditorHeight) return;
-      editor.style.height = '0px';
-      autoEditorHeight = Math.max(90, editor.scrollHeight) + 'px';
-      editor.style.height = autoEditorHeight;
-    }
-    editorFitters.push(() => fitEditor());
-    window.addEventListener('resize', () => fitEditor());
-    if (window.ResizeObserver) {
-      let lastWidth;
-      new ResizeObserver(entries => {
-        const width = entries[0].contentRect.width;
-        if (width !== lastWidth) {
-          lastWidth = width;
-          fitEditor();
-        }
-      }).observe(editor);
-    }
-    document.fonts?.ready.then(() => fitEditor());
-
+    const sourceEditors = [...grid.querySelectorAll('.example')].map(example => {
+      const pre = example.querySelector('pre');
+      const language = example.dataset.language || 'html';
+      const editor = document.createElement('textarea');
+      editor.className = 'html-code-input';
+      editor.value = pre.querySelector('code').textContent;
+      editor.rows = Math.max(3, editor.value.split('\n').length);
+      editor.spellcheck = false;
+      editor.setAttribute('aria-label', 'Sửa code ' + language.toUpperCase() + ' ví dụ ' + (index + 1));
+      editor.setAttribute('autocapitalize', 'off');
+      editor.setAttribute('autocomplete', 'off');
+      pre.before(editor);
+      pre.hidden = true;
+      let autoEditorHeight = '';
+      function fitEditor(force = false) {
+        if (!editor.getClientRects().length) return;
+        if (!force && editor.style.height !== autoEditorHeight) return;
+        editor.style.height = '0px';
+        autoEditorHeight = Math.max(90, editor.scrollHeight) + 'px';
+        editor.style.height = autoEditorHeight;
+      }
+      editorFitters.push(() => fitEditor());
+      window.addEventListener('resize', () => fitEditor());
+      if (window.ResizeObserver) {
+        let lastWidth;
+        new ResizeObserver(entries => {
+          const width = entries[0].contentRect.width;
+          if (width !== lastWidth) {
+            lastWidth = width;
+            fitEditor();
+          }
+        }).observe(editor);
+      }
+      document.fonts?.ready.then(() => fitEditor());
+      return {editor, fitEditor, language, file: example.dataset.cssFile};
+    });
+    const htmlEditor = sourceEditors.find(entry => entry.language === 'html').editor;
 
     const result = grid.querySelector('.html-result-window');
     result.querySelector('iframe, .html-image-result, .html-first-result')?.remove();
@@ -153,6 +157,7 @@
       observer?.disconnect();
       fitResult();
       frame.contentDocument?.fonts?.ready.then(fitResult);
+      frame.contentDocument?.addEventListener('submit', event => event.preventDefault());
       frame.contentDocument?.addEventListener('click', event => {
         const link = event.target.closest('a[href^="#"]');
         if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -166,13 +171,18 @@
         img.addEventListener('load', fitResult);
         img.addEventListener('error', fitResult);
       });
+      frame.contentDocument?.querySelectorAll('audio, video').forEach(media => {
+        media.addEventListener('loadedmetadata', fitResult);
+        media.addEventListener('loadeddata', fitResult);
+        media.addEventListener('error', fitResult);
+      });
       if (window.ResizeObserver && frame.contentDocument?.body) {
         observer = new ResizeObserver(fitResult);
         observer.observe(frame.contentDocument.body);
       }
     });
     function render() {
-      const doc = new DOMParser().parseFromString(editor.value, 'text/html');
+      const doc = new DOMParser().parseFromString(htmlEditor.value, 'text/html');
       doc.querySelectorAll('base, meta[http-equiv]').forEach(node => node.remove());
       const base = doc.createElement('base');
       base.href = new URL(grid.dataset.previewBase || document.baseURI, document.baseURI).href;
@@ -183,15 +193,42 @@
       robots.content = 'noindex';
       const policy = doc.createElement('meta');
       policy.httpEquiv = 'Content-Security-Policy';
-      policy.content = "default-src 'none'; img-src data: blob: file: http: https:; style-src 'unsafe-inline'; form-action 'none'";
+      policy.content = "default-src 'none'; img-src data: blob: file: http: https:; media-src data: blob: file: http: https:; frame-src 'self' file: http: https:; style-src 'unsafe-inline'; form-action 'none'";
+      // Inline the editable companion stylesheet in the isolated result document.
+      const stylesheets = sourceEditors.filter(entry => entry.language === 'css');
+      for (const entry of stylesheets) {
+        if (grid.hasAttribute('data-css-inline')) {
+          const style = doc.createElement('style');
+          style.textContent = entry.editor.value;
+          doc.head.append(style);
+          continue;
+        }
+        const sheetURL = new URL(entry.file, base.href).href;
+        doc.querySelectorAll('link[rel="stylesheet"][href]').forEach(link => {
+          if (new URL(link.getAttribute('href'), base.href).href !== sheetURL) return;
+          const style = doc.createElement('style');
+          style.textContent = entry.editor.value;
+          link.replaceWith(style);
+        });
+        doc.querySelectorAll('style').forEach(style => {
+          style.textContent = style.textContent.replace(
+            /@import\s+(?:url\(\s*)?(?:"([^"]+)"|'([^']+)'|([^\s;)]+))\s*\)?\s*;/g,
+            (match, doubleQuoted, singleQuoted, bare) => {
+              const href = doubleQuoted || singleQuoted || bare;
+              return new URL(href, base.href).href === sheetURL ? entry.editor.value : match;
+            });
+        });
+      }
       doc.head.prepend(charset, policy, robots, base);
       frame.srcdoc = '<!doctype html>' + doc.documentElement.outerHTML;
     }
     let refresh;
-    editor.addEventListener('input', () => {
-      fitEditor(true);
-      clearTimeout(refresh);
-      refresh = setTimeout(render, 120);
+    sourceEditors.forEach(({editor, fitEditor}) => {
+      editor.addEventListener('input', () => {
+        fitEditor(true);
+        clearTimeout(refresh);
+        refresh = setTimeout(render, 120);
+      });
     });
     render();
   });

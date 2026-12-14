@@ -101,3 +101,7 @@ pre code { padding: 0; background: none; color: inherit; overflow-wrap: normal; 
 .html-result-viewport { min-height: 24px; overflow: hidden; resize: vertical; }
 .html-result-viewport iframe { height: 100%; }
 @media print { .html-result-viewport { resize: none; } }
+
+.html-exam-form-figure img { max-width: 520px; }
+
+.html-editor-stack { display: grid; gap: 14px; min-width: 0; }

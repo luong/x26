@@ -1,0 +1,4 @@
+hoa.mp4: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4
+hoa.webm: https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm
+Video samples from MDN cc0-videos.
+am-thanh.wav: Original three-note synthesized example created for this lesson.

@@ -1,0 +1,22 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, sans-serif; line-height: 1.6; }
+a { color: #15735b; }
+.banner {
+  background: url("images/hoa-huong-duong.jpg") center / cover;
+  padding: 48px 16px;
+  text-align: center;
+  color: white;
+  text-shadow: 1px 1px 3px black;
+}
+.row { display: flex; flex-wrap: wrap; }
+.block-3 { width: 33.333%; padding: 12px; }
+.block-2 { width: 50%; padding: 12px; }
+.slogan { background-color: #eef6f1; text-align: center; }
+.content { max-width: 960px; margin: auto; }
+img { max-width: 100%; height: auto; }
+footer { padding: 16px; background-color: #eef6f1; }
+nav a { margin-right: 12px; }
+a:hover { color: red; }
+@media (max-width: 600px) {
+  .block-3, .block-2 { width: 100%; }
+}
