@@ -158,5 +158,8 @@
 .calculator-numeric .calc-key-blue,.calculator-numeric .calculate-key{border-color:#6d94db;background:#3563b5;color:white}
 .calculator-variable small{color:#e0e6db}
 .calculator-tool-form output{color:#f4f5ef}
-#lesson-body .applied-problem > h3{font-size:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.15em}
+#lesson-body .applied-problem > h3,#lesson-body h3.corollary-heading{font-size:inherit;font-weight:400;text-decoration:underline;text-underline-offset:.15em}
 #lesson-body .applied-problem th{font-weight:400}
+#lesson-body .prime-division{width:auto;margin:.45em 0;border-collapse:collapse}
+#lesson-body .prime-division td{min-width:0;padding:.05em .65em;border:0;background:transparent;text-align:center}
+#lesson-body .prime-division td+td{border-inline-start:1px solid currentColor}
