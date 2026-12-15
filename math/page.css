@@ -45,51 +45,6 @@
 #lesson-body .formula-wrap,.theory-dialog .formula-wrap{vertical-align:baseline}
 
 .practice-link{color:var(--accent)}
-.landing-practice{scroll-margin-top:72px}
-.landing-practice .hidden,.landing-practice .finish:not(.show){display:none}
-.landing-practice .stats{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:12px}
-.landing-practice .stat{display:flex;align-items:baseline;gap:6px;padding:4px 8px;background:var(--bg);border-radius:8px;font-size:13px;white-space:nowrap}
-.landing-practice .stat .label{color:var(--muted)}
-.landing-practice .stat .value{font-weight:750;font-size:15px}
-.stat-short{display:none}
-@media(max-width:520px){
- .stat-full{display:none}
- .stat-short{display:inline}
- .landing-practice .stats{gap:4px}
- .landing-practice .stat{gap:3px;padding:3px 5px;font-size:12px}
- .landing-practice .stat .value{font-size:13px}
-}
-.landing-practice .good .value,.landing-practice .feedback.ok,.landing-practice .tf-row[data-result="correct"]{color:#15735b}
-.landing-practice .bad .value,.landing-practice .feedback.no,.landing-practice .tf-row[data-result="wrong"]{color:#a73030}
-.landing-practice .question{font-size:inherit;font-weight:400;margin:14px 0;overflow-wrap:anywhere}
-.landing-practice .question :is(b,strong){font-weight:inherit}
-.landing-practice .options{display:grid;gap:8px}
-.landing-practice .option{display:flex;align-items:flex-start;gap:8px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
-.landing-practice .option.selected{background:var(--soft);border-color:var(--accent)}
-.landing-practice input[type=radio]{flex:none;accent-color:var(--accent);margin-top:.55em}
-.landing-practice .tf-head,.landing-practice .tf-row{display:grid;grid-template-columns:minmax(0,1fr) 42px 42px;gap:6px;border-bottom:1px solid var(--line);padding:6px 0}
-.landing-practice .tf-head{font-weight:650;font-size:14px}
-.landing-practice .tf-cell{text-align:center}
-.landing-practice .tf-mark{margin-inline-start:5px}
-.landing-practice .short-input{width:min(100%,240px);padding:6px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink)}
-.landing-practice .answer-help,.landing-practice .feedback{font-size:14px;color:var(--muted)}
-.landing-practice .action,.landing-practice .demo-nav button{padding:6px 10px;border:1px solid var(--line);border-radius:7px;background:var(--soft);color:var(--accent);font-size:14px}
-.landing-practice #check{margin-top:12px;padding:8px 16px;font-size:16px;font-weight:400}
-.landing-practice .action:disabled{opacity:.5;cursor:default}
-.landing-practice .actions,.landing-practice .demo-nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.landing-practice .demo-nav button[aria-pressed=true]{border-color:var(--accent)}
-.landing-practice img{display:block;max-width:100%;height:auto;margin:8px auto}
-.landing-practice .question,.landing-practice .option > span,.landing-practice .tf-statement{min-width:0}
-.landing-practice .option > span{flex:1}
-
-.practice-footer{display:flex;justify-content:flex-end;margin-top:16px}
-.reset-link{padding:0;border:0;background:none;color:var(--accent);font-size:14px;text-decoration:underline;text-underline-offset:3px}
-.reset-dialog{width:min(380px,calc(100% - 24px));padding:20px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
-.reset-dialog::backdrop{background:#182b4366}
-.reset-dialog h2{margin:0;font-size:21px}
-.reset-dialog .actions{justify-content:flex-end;margin-bottom:0}
-.reset-dialog .reset-confirm{background:var(--accent);color:white}
-
 .math-landing #calculator-open{white-space:nowrap;color:var(--accent)}
 .calculator{width:min(390px,calc(100% - 24px));max-height:90dvh;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--paper);color:var(--ink)}
 .calculator::backdrop{background:#182b4366}

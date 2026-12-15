@@ -14,6 +14,8 @@
     const chapter = target?.closest('.chapter') || chapters[0];
     const activeId = chapter.contains(target) ? target.id : chapter.id;
     chapters.forEach(item => { item.hidden = item !== chapter; });
+    if (chapter.id === "html-quiz") HtmlQuiz.open();
+    else HtmlQuiz.close();
     parents.forEach(link => {
       const expanded = link.hash === '#' + chapter.id;
       link.setAttribute('aria-expanded', String(expanded));

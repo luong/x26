@@ -105,3 +105,14 @@ pre code { padding: 0; background: none; color: inherit; overflow-wrap: normal; 
 .html-exam-form-figure img { max-width: 520px; }
 
 .html-editor-stack { display: grid; gap: 14px; min-width: 0; }
+
+.html-quiz-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-bottom:16px; }
+.html-quiz-heading .chapter-heading { margin:0; }
+.html-quiz-heading label { display:flex; align-items:center; gap:8px; margin-inline-start:auto; font-size:14px; }
+.html-quiz-heading select { font:inherit; color:var(--ink); background:var(--paper); border:1px solid var(--line); border-radius:7px; padding:4px 8px; }
+#html-quiz .stat { border:0; }
+#html-quiz .source { color:var(--muted); font-size:13px; }
+#html-quiz .tf-statement > p:first-of-type, #html-quiz .option > span > p:first-child { display:inline; margin:0; }
+#html-quiz pre { margin:6px 0; padding:10px; background:var(--bg); color:var(--ink); border-radius:8px; }
+#html-quiz .option pre:first-child { margin-block:0; }
+#html-quiz .option img { margin:0; }

@@ -25,12 +25,15 @@
       if (selected) link.setAttribute('aria-current', 'location');
       else link.removeAttribute('aria-current');
     }
+    if (active.section.id === 'sql-quiz-chapter') SqlQuiz.open();
+    else SqlQuiz.close();
   }
 
   const menuIds = new Set(topics.map(({heading}) => heading.id));
   const searchEntries = topics.flatMap(({link, heading, section}) => {
     const context = section.querySelector('.chapter-heading').textContent.trim();
     const entry = {id: heading.id, title: link.textContent.trim()};
+    if (heading.id === 'sql-quiz') return [entry];
     if (link.closest('.submenu')) return [{...entry, context, subheading: true}];
     return [entry, ...BookLayout.indexHeadings(section, heading.id)
       .filter(child => !menuIds.has(child.id))

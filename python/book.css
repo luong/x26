@@ -93,3 +93,11 @@
 #chuong-13-toan-hoc + h4{border-top:0;padding-top:0}
 
 .python-book .header-search .book-search{width:100%}
+
+#python-quiz .tf-row { display:grid; grid-template-columns:minmax(0,1fr) 42px 42px; gap:6px; align-items:start; padding:6px 0; border-bottom:1px solid var(--line); }
+#python-quiz .tf-row label, #python-quiz .tf-head span:not(:first-child) { text-align:center; }
+#python-quiz .tf-row label { cursor:pointer; }
+#python-quiz .tf-head { font-size:14px; font-weight:650; }
+#python-quiz .tf-statement { overflow-wrap:anywhere; }
+#python-quiz .tf-mark.ok { color:var(--accent); }
+#python-quiz .tf-mark.no { color:#a73030; }
