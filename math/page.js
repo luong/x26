@@ -33,7 +33,7 @@ function init() {
       template.innerHTML = item.html;
       lessonTemplates.set(item.id, template);
       const searchKey = item.searchAliasOf ?? item.id;
-      searchEntries.push({id: item.id, title: item.title, context: record.label, keywords: item.group, searchKey, grade: value});
+      searchEntries.push({id: item.id, title: item.title, context: record.label, keywords: item.menuGroup ?? item.group, searchKey, grade: value});
       destinations.set(item.id, {lessonId: item.id});
       for (const [index, {id, title}] of BookLayout.indexHeadings(template.content, item.id).entries()) {
         const hash = item.id + '/' + id;
@@ -47,6 +47,7 @@ function init() {
   document.body.append(dialogTemplate.content);
   grade.disabled = false;
   let current;
+  let currentSubtopic;
   let practicing = false;
 
   function showTheory() {
@@ -60,6 +61,7 @@ function init() {
     topics.replaceChildren();
     const records = [grades.get(grade.value)];
     const groups = new Map();
+    const menuGroups = new Map();
     for (const record of records) {
       for (const item of record.lessons) {
         const key = item.group || '';
@@ -81,7 +83,38 @@ function init() {
           link.classList.add('active');
           link.setAttribute('aria-current', 'location');
         }
-        groups.get(key).append(link);
+        let group = groups.get(key);
+        if (item.menuGroup) {
+          if (!menuGroups.has(item.menuGroup)) {
+            const parent = document.createElement('a');
+            parent.href = '#' + item.id;
+            parent.textContent = item.menuGroup;
+            const expanded = current?.menuGroup === item.menuGroup;
+            parent.classList.toggle('active', expanded);
+            const submenu = document.createElement('div');
+            submenu.className = 'submenu';
+            submenu.hidden = !expanded;
+            group.append(parent, submenu);
+            menuGroups.set(item.menuGroup, submenu);
+          }
+          group = menuGroups.get(item.menuGroup);
+        }
+        group.append(link);
+        if (item === current && item.subtopics?.length) {
+          const submenu = document.createElement('div');
+          submenu.className = 'submenu';
+          for (const subtopic of item.subtopics) {
+            const child = document.createElement('a');
+            child.href = '#' + item.id + '/' + subtopic.id;
+            child.textContent = subtopic.title;
+            if (currentSubtopic?.id === subtopic.id) {
+              child.classList.add('active');
+              child.setAttribute('aria-current', 'location');
+            }
+            submenu.append(child);
+          }
+          group.append(submenu);
+        }
       }
     }
     if (!groups.size) {
@@ -95,22 +128,33 @@ function init() {
   function show(id, updateHash = false) {
     showTheory();
     const entries = grades.get(grade.value).lessons;
-    current = entries.find(item => item.id === id) || entries[0];
+    const destination = destinations.get(id);
+    current = entries.find(item => item.id === (destination?.lessonId ?? id)) || entries[0];
+    currentSubtopic = undefined;
     save(gradeKey, grade.value);
     lesson.hidden = !current;
     status.hidden = !!current;
     if (current) {
-      title.textContent = current.title;
+      const content = lessonTemplates.get(current.id).content.cloneNode(true);
+      if (current.subtopics?.length) {
+        const heading = content.getElementById(destination?.headingId);
+        const sectionId = heading?.closest('.basic-section')?.querySelector('h2')?.id;
+        currentSubtopic = current.subtopics.find(item => item.id === sectionId) ?? current.subtopics[0];
+        const section = content.getElementById(currentSubtopic.id).closest('.basic-section');
+        section.querySelector('h2').remove();
+        body.replaceChildren(section);
+      } else {
+        body.replaceChildren(content);
+      }
+      title.textContent = currentSubtopic?.title ?? current.title;
       practiceLink.hidden = !current.practice;
-
-      body.replaceChildren(lessonTemplates.get(current.id).content.cloneNode(true));
-      save(lessonKey(grade.value), current.id);
+      save(lessonKey(grade.value), currentSubtopic ? current.id + '/' + currentSubtopic.id : current.id);
     } else {
       body.replaceChildren();
       status.textContent = 'Chưa có nội dung cho khối này.';
     }
     if (updateHash) {
-      const hash = current ? '#' + current.id : '';
+      const hash = current ? '#' + current.id + (id !== current.id && currentSubtopic ? '/' + currentSubtopic.id : '') : '';
       if (location.hash !== hash) history.pushState(null, '', location.pathname + location.search + hash);
     }
     renderTopics();
@@ -120,8 +164,12 @@ function init() {
     const destination = destinations.get(location.hash.slice(1));
     const saved = read(gradeKey);
     grade.value = lessonGrades.get(destination?.lessonId) || (grades.has(saved) ? saved : '11');
-    show(destination?.lessonId ?? read(lessonKey(grade.value)));
-    if (destination?.headingId) BookLayout.scrollToHeading(destination.headingId);
+    show(destination ? location.hash.slice(1) : read(lessonKey(grade.value)));
+    if (destination?.headingId && destination.headingId !== currentSubtopic?.id) {
+      BookLayout.scrollToHeading(destination.headingId);
+    } else if (currentSubtopic) {
+      window.scrollTo(0, 0);
+    }
   }
 
   const refreshSearch = BookLayout.mountSearch(searchEntries, ({id}) => {
@@ -152,8 +200,16 @@ function init() {
     if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     const id = link.hash.slice(1);
-    grade.value = lessonGrades.get(id);
-    show(id, true);
+    const destination = destinations.get(id);
+    if (!destination) return;
+    if (destination.headingId) {
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      restore();
+      BookLayout.setMenu(false);
+      return;
+    }
+    grade.value = lessonGrades.get(destination.lessonId);
+    show(destination.lessonId, true);
     BookLayout.setMenu(false);
     window.scrollTo(0, 0);
   });

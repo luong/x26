@@ -118,3 +118,8 @@
 #lesson-body .prime-division{width:auto;margin:.45em 0;border-collapse:collapse}
 #lesson-body .prime-division td{min-width:0;padding:.05em .65em;border:0;background:transparent;text-align:center}
 #lesson-body .prime-division td+td{border-inline-start:1px solid currentColor}
+
+
+#lesson-body .grouped-data-theory math{font-family:inherit;font-size:1em;font-weight:400}
+
+#lesson-body .grouped-mean-bar{transform:scaleX(2.31)}
