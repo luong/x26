@@ -26,7 +26,7 @@ window.SqlQuiz = (() => {
 
   const topics = TestCore.splitQuestionSets(
     [...thptQuestions, ...window.SQL_THPT_2026],
-    ['THPT-1', 'THPT-2', 'PHPT-3'],
+    ['THPT-1', 'THPT-2', 'THPT-3'],
     'sql-thpt'
   );
   const practice = mountBookQuiz({
