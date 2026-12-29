@@ -24,11 +24,16 @@ window.SqlQuiz = (() => {
     })
   );
 
-  const topics = TestCore.splitQuestionSets(
-    [...thptQuestions, ...window.SQL_THPT_2026],
-    ['THPT-1', 'THPT-2', 'THPT-3'],
-    'sql-thpt'
-  );
+  const questions = [...thptQuestions, ...window.SQL_THPT_2026];
+  const topics = SqlQuizSets.build(questions);
+  topics.push({
+    title: 'THPT-#',
+    orderGroup: question => Number(question.id.slice(0, 4)),
+    questions: questions.filter(question =>
+      /^(?:2025|2026)-chinh-thuc-/.test(question.id) ||
+      /^2026-bo-gd-dt-de-chinh-thuc-/.test(question.id)
+    ).sort((a, b) => Number(a.id.slice(0, 4)) - Number(b.id.slice(0, 4)))
+  });
   const practice = mountBookQuiz({
     host: document.getElementById('quiz'),
     showOptionLetters: false,

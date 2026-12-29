@@ -3,7 +3,21 @@ window.mountBookQuiz = ({host, topics: DATA, difficulty: questionDifficulty, ear
 const el=id=>host.querySelector('#'+id);
 let partIndex=0,order=[],pos=0,correctIds=new Set(),wrongIds=new Set(),locked=false,reviewMode=false,moveTimer,choice=null,currentOptions=[];
 function shuffle(a){return TestCore.shuffle(a)}
-function groupOrder(ids){return TestCore.ordered(ids,id=>questionDifficulty[partIndex][id],id=>DATA[partIndex].questions[id].type||'mcq')}
+const groupValue = id => DATA[partIndex].orderGroup?.(DATA[partIndex].questions[id]) ?? 0;
+function groupOrder(ids){
+ return TestCore.ordered(ids,id=>questionDifficulty[partIndex][id],id=>DATA[partIndex].questions[id].type||'mcq')
+  .sort((a,b)=>groupValue(a)-groupValue(b));
+}
+function reorderSavedProgress(v){
+ const grouped=TestCore.reorderProgress(v.order,v.pos,id=>questionDifficulty[partIndex][id],id=>DATA[partIndex].questions[id].type||'mcq');
+ if(!DATA[partIndex].orderGroup)return grouped;
+ const order=grouped.order.sort((a,b)=>groupValue(a)-groupValue(b));
+ const changed=order.some((id,i)=>id!==v.order[i]);
+ if(!changed)return {order,position:v.pos,changed};
+ const done=new Set(v.order.slice(0,v.pos));
+ const next=order.findIndex(id=>!done.has(id));
+ return {order,position:next<0?order.length:next,changed};
+}
 function stats(){el('right').textContent=correctIds.size;el('wrong').textContent=wrongIds.size}
 function start(i){
  clearTimeout(moveTimer);partIndex=i;
@@ -88,7 +102,7 @@ function finish(){el('score').hidden=true;el('area').classList.add('hidden');el(
  const index=()=>partIndex,sig=()=>signature(DATA[partIndex].questions),clearTimer=()=>clearTimeout(moveTimer);
  const capture=()=>({order,pos,correct:[...correctIds],wrong:[...wrongIds],reviewMode,currentOptions,choice,locked, inputs:[...el('options').querySelectorAll('input')].map(x=>({value:x.value,checked:x.checked}))});
  function restore(v){
-  const grouped=TestCore.reorderProgress(v.order,v.pos,id=>questionDifficulty[partIndex][id],id=>DATA[partIndex].questions[id].type||'mcq');
+  const grouped=reorderSavedProgress(v);
   if(grouped.changed){const oldId=v.order[v.pos],newId=grouped.order[grouped.position];const answer=newId===oldId?v:store.tests[String(partIndex)]?.answers?.[newId];v={...v,order:grouped.order,pos:grouped.position,currentOptions:answer?.currentOptions?.length?answer.currentOptions:undefined,choice:answer?.choice??null,locked:answer?.locked||false,inputs:answer?.inputs||[]};}
   clearTimeout(moveTimer);order=v.order;pos=v.pos;correctIds=new Set(v.correct);wrongIds=new Set(v.wrong);reviewMode=v.reviewMode;
   el('finish').classList.remove('show');el('area').classList.remove('hidden');render(v.currentOptions);
