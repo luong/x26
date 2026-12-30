@@ -2497,7 +2497,7 @@ Một Phòng khám bệnh xây dựng CSDL quản lý hoạt động khám bện
 
 • Bảng BENHNHAN (MaBN, TenBN, NgSinh, GioiTinh, DiaChi, DienThoai): lưu các thông tin về Bệnh nhân bao gồm: Mã bệnh nhân, Họ tên bệnh nhân, Ngày sinh, Giới tính, Địa chỉ, Số điện thoại. Mỗi Bệnh nhân có một Mã bệnh nhân duy nhất.
 
-• Bảng BACSI (MaBS, TenBS, Ngsinh, GioiTinh, Chuyenkhoa): lưu các thông tin về Bác sĩ bao gồm: Mã bác sĩ, Họ tên bác sĩ, Ngày sinh, Giới tính, Chuyên khoa. Mỗi Bác sĩ có một Mã bác sĩ duy nhất.
+• Bảng BACSI (MaBS, TenBS, NgSinh, GioiTinh, ChuyenKhoa): lưu các thông tin về Bác sĩ bao gồm: Mã bác sĩ, Họ tên bác sĩ, Ngày sinh, Giới tính, Chuyên khoa. Mỗi Bác sĩ có một Mã bác sĩ duy nhất.
 
 • Bảng KHAMBENH (MaKB, MaBN, MaBS, NgayKham, YeuCauKham, KetLuan, VienPhi): lưu các thông tin về Khám bệnh bao gồm: Mã khám bệnh, Mã bệnh nhân, Mã bác sĩ, Ngày khám, Yêu cầu khám của Bệnh nhân, Kết luận của Bác sĩ, Viện phí. Mỗi Mã khám bệnh chỉ thuộc về một Bệnh nhân, một Bác sĩ có thể có nhiều Mã khám bệnh và một Bệnh nhân cũng có thể có nhiều Mã khám bệnh. Sau khi tìm hiểu các phần mềm để quản trị cơ sở dữ liệu trên, một số học sinh đưa ra các ý kiến sau:
 

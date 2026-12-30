@@ -7,7 +7,7 @@ INSERT INTO BENHNHAN (MaBN, TenBN, NgSinh, GioiTinh, DiaChi, DienThoai) VALUES
 ('BN03', 'Lê Chi', '2008-11-05', 'Nữ', 'Hải Phòng', '0901000003'),
 ('BN04', 'Phạm Dũng', '2006-01-18', 'Nam', 'Đà Nẵng', '0901000004'),
 ('BN05', 'Hoàng Hà', '2009-09-09', 'Nữ', 'Hà Nội', '0901000005');
-INSERT INTO BACSI (MaBS, TenBS, Ngsinh, GioiTinh, Chuyenkhoa) VALUES
+INSERT INTO BACSI (MaBS, TenBS, NgSinh, GioiTinh, ChuyenKhoa) VALUES
 ('BS01', 'Nguyễn Minh', '1980-05-10', 'Nam', 'Nội tổng quát'),
 ('BS02', 'Trần Lan', '1985-08-22', 'Nữ', 'Nhi'),
 ('BS03', 'Lê Hùng', '1978-02-14', 'Nam', 'Tai Mũi Họng'),
