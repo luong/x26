@@ -1166,7 +1166,7 @@ Câu lệnh sau dùng để hiển thị toàn bộ dữ liệu của bảng HAN
 
 ```sql
 SELECT TenHang
-FROM 1  HANGHOA;
+FROM HANGHOA;
 ```
 
 **Đáp án đang lưu: Sai**
