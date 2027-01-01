@@ -1932,7 +1932,7 @@ window.TEST_DATA = {
               "answer": false
             },
             {
-              "html": "<p>Để xác định học sinh thuộc câu lạc bộ nào, cần sử dụng hai bảng HOCSINH và CAULACBO trong truy vấn.</p>",
+              "html": "<p>Để liệt kê họ tên học sinh và tên câu lạc bộ mà học sinh tham gia, chỉ cần dùng hai bảng HOCSINH và CAULACBO, không cần khai thác bảng THAMGIA.</p>",
               "answer": false
             },
             {
@@ -3235,7 +3235,7 @@ window.TEST_DATA = {
             },
             {
               "html": "<p>Trong phần mềm quản trị cơ sở dữ liệu, để trích xuất được các tên thuốc mua bởi bệnh nhân có MaBN xác định thì phải thực hiện thao tác truy vấn có liên kết cả 3 bảng trên thông qua các trường khóa.</p>",
-              "answer": true
+              "answer": false
             }
           ]
         }

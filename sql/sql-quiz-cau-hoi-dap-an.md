@@ -252,7 +252,7 @@ WHERE TenMH LIKE '%ten_can_tim%';
 
 **Ý d.**
 
-Người dùng có thể xoá bản ghi trong KHACHHANG ngay cả khi dữ liệu đó đang được tham chiếu trong bảng HOADON.
+Giả sử HOADON.MaKH là khóa ngoại tham chiếu KHACHHANG.MaKH và được đặt chế độ chặn xóa bản ghi đang được tham chiếu. Người dùng vẫn có thể xóa trực tiếp khách hàng đang có hóa đơn mà không cần xử lý các hóa đơn liên quan.
 
 **Đáp án đang lưu: Sai**
 
@@ -448,9 +448,13 @@ Quản lý hệ thống thư viện của trường THPT sử dụng CSDL quan h
 
 **Ý a.**
 
-Câu lệnh INNER JOIN giữa bảng DOCGIA và MUON_TRA sẽ giúp thống kê rất chính xác tổng số sách đã mượn của toàn bộ các học sinh.
+Câu lệnh sau trả về một số duy nhất là tổng số lượt mượn sách đã được lưu trong MUON_TRA:```sql
+SELECT MaDG, MaS
+FROM MUON_TRA;
+```
 
 **Đáp án đang lưu: Sai**
+
 
 **Ý b.**
 
@@ -466,7 +470,7 @@ Câu lệnh INNER JOIN giữa bảng DOCGIA và MUON_TRA sẽ giúp thống kê 
 
 **Ý d.**
 
-Thao tác xóa trực tiếp một độc giả khỏi bảng DOCGIA sẽ luôn bị hệ thống từ chối nếu người này vẫn còn dữ liệu trong bảng MUON_TRA.
+Giả sử MUON_TRA.MaDG là khóa ngoại tham chiếu DOCGIA.MaDG và được đặt chế độ chặn xóa bản ghi đang được tham chiếu. Khi một độc giả vẫn còn lượt mượn trong MUON_TRA, hệ quản trị sẽ từ chối thao tác xóa trực tiếp độc giả đó khỏi DOCGIA.
 
 **Đáp án đang lưu: Đúng**
 
@@ -826,17 +830,13 @@ Trong ngôn ngữ SQL, câu lệnh nào dưới đây được sử dụng để
 
 **A.** DELETE
 
-**B.** ```sql
-SELECT
-```
+**B.** SELECT
 
 **C.** UPDATE
 
 **D.** INSERT
 
-**Đáp án đang lưu: B.** ```sql
-SELECT
-```
+**Đáp án đang lưu: B.** SELECT
 
 ---
 
@@ -996,7 +996,7 @@ Trường maTruong là khóa chính của bảng TRUONG, đồng thời đóng v
 
 • Điều kiện lọc: Chọn các bản ghi có trường DANG KY.thuTuNV = 1.
 
-**Đáp án đang lưu: Đúng**
+**Đáp án đang lưu: Sai**
 
 ---
 
@@ -1048,9 +1048,10 @@ HOIVIEN(MaHV, TenHV, SoDienThoai): lưu trữ các thông tin mã hội viên, t
 
 **Ý a.**
 
-Bảng MUONTRA có 5 bản ghi.
+Theo cấu trúc đã cho, bảng MUONTRA có 5 trường: MaMuon, MaDG, MaSach, NgayMuon và NgayTra.
 
-**Đáp án đang lưu: Sai**
+**Đáp án đang lưu: Đúng**
+
 
 **Ý b.**
 
@@ -1249,9 +1250,10 @@ BANHANG (maMH, maGD, soLuong) lưu các mặt hàng đã được bán theo từ
 
 **Ý a.**
 
-Trường soTien trong bảng GIAODICH vi phạm tính dư thừa dữ liệu.
+Giả sử giá bán của mỗi mặt hàng không thay đổi theo thời gian, không có giảm giá hay phụ phí, và soTien luôn bằng tổng số lượng nhân giá bán của các mặt hàng trong giao dịch. Khi đó, soTien trong GIAODICH là dữ liệu có thể tính lại từ BANHANG và MATHANG, nên việc lưu thêm trường này tạo dữ liệu dư thừa.
 
 **Đáp án đang lưu: Đúng**
+
 
 **Ý b.**
 
@@ -1356,9 +1358,10 @@ WHERE HOCSINH.lop = '10A1';
 
 **Ý b.**
 
-Để xác định học sinh thuộc câu lạc bộ nào, cần sử dụng hai bảng HOCSINH và CAULACBO trong truy vấn.
+Để liệt kê họ tên học sinh và tên câu lạc bộ mà học sinh tham gia, chỉ cần dùng hai bảng HOCSINH và CAULACBO, không cần khai thác bảng THAMGIA.
 
 **Đáp án đang lưu: Sai**
+
 
 **Ý c.**
 
@@ -1476,7 +1479,7 @@ Phần mềm quản trị cơ sở dữ liệu có thể tính được tổng s
 
 Trong phần mềm quản trị cơ sở dữ liệu, để trích xuất được các tên thuốc mua bởi bệnh nhân có MaBN xác định thì phải thực hiện thao tác truy vấn có liên kết cả 3 bảng trên thông qua các trường khóa.
 
-**Đáp án đang lưu: Đúng**
+**Đáp án đang lưu: Sai**
 
 ---
 
@@ -1500,9 +1503,10 @@ Việc bổ sung trường SoNgay_Qua_Han vào bảng PHIEU_MUON khi đã có Ng
 
 **Ý b.**
 
-Nếu xóa một bản ghi trong bảng SACH khi cuốn sách đó đang được lưu vết trong bảng PHIEU_MUON, hệ quản trị CSDL sẽ từ chối thao tác hoặc cảnh báo vi phạm ràng buộc toàn vẹn.
+Giả sử khóa ngoại PHIEU_MUON.MaSach tham chiếu SACH.MaSach được đặt chế độ chặn xóa bản ghi đang được tham chiếu. Hệ quản trị sẽ từ chối xóa trực tiếp một sách nếu vẫn còn phiếu mượn tham chiếu đến mã sách đó.
 
 **Đáp án đang lưu: Đúng**
+
 
 **Ý c.**
 
@@ -1761,9 +1765,10 @@ Một hệ thống cơ sở dữ liệu quản lý sinh viên gồm các bảng:
 
 **Ý a.**
 
-Bảng SINHVIEN không đảm bảo mỗi sinh viên là duy nhất nếu không có khóa chính ID_SV.
+Nếu không có ràng buộc duy nhất hoặc cơ chế kiểm tra thay thế đối với ID_SV, bảng SINHVIEN có thể chấp nhận nhiều bản ghi cùng ID_SV.
 
 **Đáp án đang lưu: Đúng**
+
 
 **Ý b.**
 
@@ -1852,7 +1857,7 @@ Trong cơ sở dữ liệu quan hệ này, mỗi loại vàng có thể liên k�
 
 **Ý c.**
 
-Giá niêm yết của các sản phẩm đã bán có thể xác định từ mối liên hệ giữa bảng SAN_PHAM và LOAI_VANG.
+Giả sử GiaNiemYet trong LOAI_VANG chỉ lưu giá hiện tại và có thể thay đổi theo thời gian, không lưu lịch sử giá. Chỉ dùng hai bảng SAN_PHAM và LOAI_VANG vẫn có thể xác định chính xác giá niêm yết tại thời điểm bán của mọi sản phẩm đã bán trước đây.
 
 **Đáp án đang lưu: Sai**
 
@@ -1916,7 +1921,7 @@ Một cửa hàng sử dụng hệ quản trị cơ sở dữ liệu (DBMS) đ�
 
 • SAN_PHAM (MaSP, TenSP)
 
-• DOANH_THU (MaNV, MaSP, SoLuong, NgayBan) Nhóm nhân viên muốn truy vấn để tìm tất cả nhân viên bán sản phẩm “Sữa tươi” trên 50 đơn trong tháng 11 năm 2025, hiển thị các thông tin: Mã NV, Họ tên, Phòng ban, Sản phẩm, Số lượng, Ngày bán. Các ý kiến được đưa ra:
+• DOANH_THU (MaNV, MaSP, SoLuong, NgayBan) Nhóm nhân viên muốn tìm các lần bán sản phẩm “Sữa tươi” có số lượng trên 50 trong tháng 11 năm 2025, hiển thị các thông tin: Mã NV, Họ tên, Phòng ban, Sản phẩm, Số lượng, Ngày bán. Các ý kiến được đưa ra:
 
 **Ý a.**
 
@@ -1938,9 +1943,14 @@ Biểu thức dùng liên kết giữa 3 bảng là: NHAN_VIEN.MaNV = DOANH_THU.
 
 **Ý d.**
 
-Điều kiện lọc dữ liệu nào là gần đúng để tìm nhân viên bán sản phẩm “Sữa tươi” trên 50 đơn là:
+Giả sử NgayBan lưu ngày theo dạng YYYY-MM-DD. Khi truy vấn đã liên kết đủ ba bảng như ý c, điều kiện sau lọc đúng các lần bán sản phẩm “Sữa tươi” có số lượng trên 50 trong tháng 11 năm 2025:```sql
+SAN_PHAM.TenSP = 'Sữa tươi'
+AND DOANH_THU.SoLuong > 50
+AND DOANH_THU.NgayBan >= '2025-11-01'
+AND DOANH_THU.NgayBan < '2025-12-01'
+```
 
-**Đáp án đang lưu: Sai**
+**Đáp án đang lưu: Đúng**
 
 ---
 
@@ -1996,9 +2006,10 @@ PHANCONG(MaDA, MaNV, TrangThai). Đánh giá các thiết kế kỹ thuật và 
 
 **Ý a.**
 
-Để tìm tên những nhân viên đang thực hiện dự án mã DA01, hệ thống bắt buộc phải thực hiện phép kết nối giữa hai bảng dữ liệu.
+Để liệt kê tên nhân viên đã được phân công tham gia dự án có mã DA01, cần khai thác dữ liệu của hai bảng NHANVIEN và PHANCONG, liên hệ qua MaNV.
 
 **Đáp án đang lưu: Đúng**
+
 
 **Ý b.**
 
@@ -2298,12 +2309,10 @@ SELECT maSP, tenSP, donGia FROM SANPHAM WHERE donGia >= 500000;
 
 **Ý d.**
 
-Để hiển thị danh sách gồm họ tên khách hàng và số điện thoại của những khách hàng mua hàng vào ngày 15/03/2025, thực hiện truy vấn sau:
-
-```sql
+Giả sử ngayMua lưu ngày theo dạng YYYY-MM-DD. Để hiển thị danh sách gồm họ tên khách hàng và số điện thoại của những khách hàng mua hàng vào ngày 15/03/2025, thực hiện truy vấn sau:```sql
 SELECT KHACHHANG.hoTen, KHACHHANG.dienThoai
 FROM KHACHHANG INNER JOIN HOADON ON KHACHHANG.maKH = HOADON.maKH
-WHERE ngayMua = '15/03/2025';
+WHERE ngayMua = '2025-03-15';
 ```
 
 **Đáp án đang lưu: Đúng**
@@ -2659,9 +2668,10 @@ Trung tâm muốn khai thác dữ liệu để xem kết quả học tập và t
 
 **Ý a.**
 
-Cần sử dụng phép JOIN giữa bảng hocvien và ketqua theo idHocvien để hiển thị họ tên học viên kèm điểm.
+Để hiển thị họ tên học viên kèm điểm của từng lần thi, cần khai thác dữ liệu từ cả hocvien và ketqua, liên hệ qua idHocvien.
 
 **Đáp án đang lưu: Đúng**
+
 
 **Ý b.**
 
@@ -2992,9 +3002,7 @@ Sử dụng phần mềm quản trị cơ sở dữ liệu sẽ giúp quản lý
 
 **Ý b.**
 
-Để đưa ra báo cáo tổng hợp lượng rác “Nhựa” đã thu gom được trong năm 2025, có thể thực hiện câu truy vấn SQL như sau:
-
-```sql
+Để liệt kê tên từng đơn vị phụ trách loại rác “Nhựa” và khối lượng đơn vị đó đã thu gom trong năm 2025, có thể thực hiện câu truy vấn SQL như sau:```sql
 SELECT DON_VI.tenDV, THONG_KE.khoiLuong
 FROM PHAN_LOAI INNER JOIN (DON_VI INNER JOIN THONG_KE
 ON DON_VI.maDV = THONG_KE.maDV)
@@ -3003,6 +3011,7 @@ WHERE PHAN_LOAI.tenLoai = 'Nhựa' AND THONG_KE.nam = 2025
 ```
 
 **Đáp án đang lưu: Đúng**
+
 
 **Ý c.**
 
@@ -3426,9 +3435,10 @@ MaSuat là khóa chính của bảng LICH_CHIEU, đảm bảo mỗi suất chi�
 
 **Ý b.**
 
-Với hệ thống trên, việc triển khai cơ sở dữ liệu theo mô hình phân tán là phù hợp để tối ưu hiệu suất truy cập dữ liệu.
+Giả sử toàn bộ dữ liệu của hệ thống chỉ được lưu tập trung trên một máy chủ duy nhất, không phân bố dữ liệu sang máy chủ khác. Hệ thống đó vẫn được gọi là cơ sở dữ liệu phân tán.
 
 **Đáp án đang lưu: Sai**
+
 
 **Ý c.**
 
@@ -3478,7 +3488,7 @@ Quan hệ giữa lớp học và học sinh là quan hệ một – nhiều.
 
 **Ý d.**
 
-Không cần sử dụng khóa ngoại vẫn có thể đảm bảo mối liên hệ chính xác giữa các bảng trong cơ sở dữ liệu.
+Nếu không khai báo khóa ngoại và cũng không có cơ chế kiểm tra thay thế, hệ thống vẫn tự động ngăn mọi trường hợp gán học sinh vào mã lớp không tồn tại.
 
 **Đáp án đang lưu: Sai**
 
@@ -3596,9 +3606,10 @@ MUON_TRA (MaMuon, MaDG, MaSach, NgayMuon, TrangThai) Đánh giá tính Đúng/Sa
 
 **Ý a.**
 
-Ràng buộc toàn vẹn khóa ngoài sẽ chặn việc xóa sách khỏi bảng SACH nếu mã sách đó đang tồn tại trong bảng MUON_TRA.
+Giả sử MUON_TRA.MaSach là khóa ngoại tham chiếu SACH.MaSach và được đặt chế độ chặn xóa bản ghi đang được tham chiếu. Khi mã sách còn tồn tại trong MUON_TRA, hệ quản trị sẽ từ chối xóa trực tiếp sách đó khỏi SACH.
 
 **Đáp án đang lưu: Đúng**
+
 
 **Ý b.**
 
@@ -3923,7 +3934,7 @@ Mối quan hệ giữa bảng PHONG và NHANVIEN được thiết lập thông q
 
 **Ý d.**
 
-Để tính tổng lương tháng 1/2026 cho tất cả nhân viên, ta không cần thực hiện bất kỳ phép liên kết bảng nào.
+Giả sử trường thang trong LUONG lưu cả năm và tháng theo dạng YYYY-MM. Để tính tổng lương tháng 1/2026 của tất cả nhân viên, chỉ cần lọc các bản ghi có thang = '2026-01' và cộng soTien trong bảng LUONG, không cần liên kết bảng.
 
 **Đáp án đang lưu: Đúng**
 
